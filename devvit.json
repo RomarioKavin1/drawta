@@ -54,5 +54,8 @@
         "cron": "0 12 * * *"
       }
     }
+  },
+  "dev": {
+    "subreddit": "drawta"
   }
 }
