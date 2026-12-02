@@ -1,0 +1,197 @@
+/** Wikimedia pageviews (English Wikipedia, human readers, monthly). CC0. */
+import { createHash } from 'node:crypto';
+import { cachedText } from './fetch';
+import { at, list, num, str } from './json';
+import { makeBar, makeLine, makePie, scaleCounts } from './make';
+import type { Candidate } from './build';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FROM = 2022;
+const TO = 2025;
+
+/** Articles people look up at certain times of the year. Drawn as 36 months. */
+const LINES = `Pumpkin|Groundhog Day|Daylight saving time|Perseids|Cherry blossom|Tulip|Oktoberfest|Aurora|Eggnog|Snowman|Sunflower|Watermelon|Strawberry|Asparagus|Mango|Cicada|Monarch butterfly|Firefly|Reindeer|Summer solstice|Winter solstice|Equinox|Meteor shower|April Fools' Day|Pi Day|Gingerbread|Mulled wine|Pumpkin pie|Cranberry sauce|Lemonade|Chestnut|Scarecrow|Fireworks|Alpine skiing|Photosynthesis|Pythagorean theorem|Periodic table|Water cycle|Mitosis|Plate tectonics|Leap year|Bonfire|Hibernation|Monsoon|Snowboarding|Maple syrup`.split('|');
+
+/** Same idea, drawn as the twelve months of one year. Kept apart from LINES so no article appears twice. */
+const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb|Igloo|Sled dog|Corn maze|Cross-country skiing|Ski jumping|Surfing|Quadratic formula|Food chain|Wasp|Hot chocolate|Iced tea|Blizzard|Sledding|Nutcracker|Geminids|Orionids|Supermoon|Holly`.split('|');
+
+/** Twelve articles side by side. `Article>Label` renames an article. */
+const THEMES: readonly (readonly [string, string])[] = [
+  ['Dinosaurs', 'Tyrannosaurus|Triceratops|Velociraptor|Stegosaurus|Spinosaurus|Brachiosaurus|Ankylosaurus|Allosaurus|Diplodocus|Iguanodon|Parasaurolophus|Carnotaurus'],
+  ['Fruits', 'Apple|Banana|Orange (fruit)>Orange|Mango|Durian|Pineapple|Kiwifruit|Papaya|Lychee|Pomegranate|Jackfruit|Blueberry'],
+  ['Cheeses', 'Mozzarella|Cheddar cheese>Cheddar|Feta|Parmesan|Gouda cheese>Gouda|Brie|Camembert|Gruyère cheese>Gruyère|Halloumi|Ricotta|Manchego|Paneer'],
+  ['Dog breeds', 'Labrador Retriever|German Shepherd|Poodle|Border Collie|Dachshund|Beagle|Pug|Dalmatian dog>Dalmatian|Greyhound|Shiba Inu|Chihuahua (dog)>Chihuahua|Great Dane'],
+  ['Musical instruments', 'Piano|Violin|Guitar|Accordion|Theremin|Bagpipes|Harp|Cello|Trumpet|Saxophone|Banjo|Didgeridoo'],
+  ['Pasta shapes', 'Spaghetti|Penne|Fusilli|Farfalle|Tagliatelle|Ravioli|Rigatoni|Orecchiette|Gnocchi|Linguine|Macaroni|Orzo'],
+  ['Gemstones', 'Diamond|Ruby|Emerald|Sapphire|Opal|Amethyst|Topaz|Garnet|Turquoise|Jade|Aquamarine (gem)>Aquamarine|Moonstone (gemstone)>Moonstone'],
+  ['Board games', 'Chess|Go (game)>Go|Backgammon|Mahjong|Checkers|Shogi|Dominoes|Xiangqi|Reversi|Mancala|Nine men\'s morris|Ludo'],
+  ['Chess openings', 'Sicilian Defence|Queen\'s Gambit|King\'s Gambit|Ruy Lopez|Italian Game|French Defence|Caro–Kann Defence|English Opening|London System|Scandinavian Defense>Scandinavian Defence|Dutch Defence|King\'s Indian Defence'],
+  ['Sharks', 'Great white shark|Whale shark|Hammerhead shark|Tiger shark|Bull shark|Basking shark|Goblin shark|Greenland shark|Nurse shark|Megamouth shark|Blue shark|Shortfin mako shark'],
+  ['Birds', 'Bald eagle|Peregrine falcon|Emu|Ostrich|Shoebill|Kiwi (bird)>Kiwi|Flamingo|Hummingbird|Puffin|Toucan|Kakapo|Magpie'],
+  ['Chemical elements', 'Gold|Silver|Uranium|Helium|Lithium|Mercury (element)>Mercury|Titanium|Neon|Plutonium|Bismuth|Gallium|Sodium'],
+  ['Mythical creatures', 'Dragon|Unicorn|Phoenix (mythology)>Phoenix|Kraken|Minotaur|Griffin|Basilisk|Mermaid|Werewolf|Banshee|Cyclopes|Sphinx'],
+  ['Mountains', 'Mount Everest>Everest|K2|Kilimanjaro|Matterhorn|Mont Blanc|Denali|Mount Fuji>Fuji|Kangchenjunga|Aconcagua|Mount Elbrus>Elbrus|Mount Olympus>Olympus|Annapurna'],
+];
+
+/** Five or six articles shown as shares of their combined views. */
+const PIES: readonly (readonly [string, string])[] = [
+  ['Big cats', 'Lion|Tiger|Leopard|Jaguar|Snow leopard'],
+  ['Planets close to the Sun', 'Mercury (planet)>Mercury|Venus|Earth|Mars'],
+  ['Gas and ice giants', 'Jupiter|Saturn|Uranus|Neptune'],
+  ['Citrus fruits', 'Lemon|Lime (fruit)>Lime|Grapefruit|Yuzu|Pomelo'],
+  ['Nuts', 'Almond|Cashew|Pistachio|Walnut|Hazelnut|Macadamia'],
+  ['String instruments', 'Violin|Viola|Cello|Double bass|Harp'],
+  ['Bears', 'Polar bear|Brown bear|Giant panda|American black bear|Sun bear|Sloth bear'],
+  ['Pets', 'Dog|Cat|Hamster|Rabbit|Goldfish'],
+  ['Oceans', 'Pacific Ocean>Pacific|Atlantic Ocean>Atlantic|Indian Ocean>Indian|Arctic Ocean>Arctic|Southern Ocean>Southern'],
+  ['Great Lakes', 'Lake Superior>Superior|Lake Michigan>Michigan|Lake Huron>Huron|Lake Erie>Erie|Lake Ontario>Ontario'],
+  ['Noodles', 'Ramen|Udon|Soba|Pho|Pad thai'],
+  ['Classic strategy games', 'Chess|Go (game)>Go|Checkers|Backgammon|Shogi'],
+  ['Famous towers', 'Eiffel Tower|Leaning Tower of Pisa|CN Tower|Tokyo Tower|Space Needle'],
+  ['Primates', 'Chimpanzee|Gorilla|Orangutan|Bonobo|Gibbon'],
+  ['Racket sports', 'Tennis|Badminton|Squash (sport)>Squash|Table tennis|Pickleball|Padel'],
+  ['Metals', 'Gold|Silver|Copper|Platinum|Zinc'],
+  ['Continents', 'Europe|Asia|Africa|South America|Antarctica|North America'],
+  ['Sea creatures', 'Octopus|Jellyfish|Seahorse|Starfish|Squid'],
+];
+
+const parse = (text: string): { article: string; label: string }[] =>
+  text.split('|').map((t) => {
+    const [article = '', label = article] = t.split('>');
+    return { article, label: label.replace(/ \(.*\)$/, '') };
+  });
+
+/**
+ * Pageviews count redirects separately, so a redirect's own count is far too low. This maps each title to the article
+ * it leads to, and leaves out missing and disambiguation pages.
+ */
+const resolveTitles = async (titles: readonly string[]): Promise<Map<string, string>> => {
+  const out = new Map<string, string>();
+  for (let i = 0; i < titles.length; i += 50) {
+    const batch = titles.slice(i, i + 50);
+    const name = `wikimedia-titles/${createHash('sha1').update(batch.join('|')).digest('hex').slice(0, 12)}.json`;
+    const url =
+      'https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&prop=pageprops' +
+      `&ppprop=disambiguation&titles=${encodeURIComponent(batch.join('|'))}`;
+    const query = at(JSON.parse((await cachedText(name, url, 6500)) ?? '{}'), 'query');
+    const step = new Map(
+      [...list(at(query, 'normalized')), ...list(at(query, 'redirects'))].map((r) => [str(at(r, 'from')), str(at(r, 'to'))])
+    );
+    const good = new Set(
+      list(at(query, 'pages'))
+        .filter((x) => at(x, 'missing') === undefined && at(x, 'pageprops', 'disambiguation') === undefined)
+        .map((x) => str(at(x, 'title')))
+    );
+    for (const t of batch) {
+      let to = t;
+      for (let hop = 0; hop < 3; hop++) to = step.get(to) ?? to;
+      if (good.has(to)) out.set(t, to);
+      else console.warn(`No single Wikipedia article for "${t}"`);
+      if (good.has(to) && to !== t) console.warn(`"${t}" is now "${to}"`);
+    }
+  }
+  return out;
+};
+
+let canonical = new Map<string, string>();
+
+/** Views keyed by "YYYY-MM"; null when the article has no data. */
+const loadViews = async (article: string): Promise<Map<string, number> | null> => {
+  const title = canonical.get(article);
+  if (title === undefined) return null;
+  const slug = title.replace(/ /g, '_');
+  const url =
+    'https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/' +
+    `${encodeURIComponent(slug)}/monthly/${FROM}010100/${TO}123100`;
+  const body = await cachedText(`wikimedia/${encodeURIComponent(slug)}.json`, url, 6500);
+  if (body === null) return null;
+  return new Map(
+    list(at(JSON.parse(body), 'items')).map((x) => {
+      const t = str(at(x, 'timestamp'));
+      return [`${t.slice(0, 4)}-${t.slice(4, 6)}`, num(at(x, 'views'))];
+    })
+  );
+};
+
+const key = (y: number, m: number): string => `${y}-${String(m).padStart(2, '0')}`;
+const slugOf = (s: string): string =>
+  s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const pageviewsUrl = (articles: readonly string[], from: string, to: string): string =>
+  `https://pageviews.wmcloud.org/?project=en.wikipedia.org&platform=all-access&agent=user&redirects=0&start=${from}&end=${to}` +
+  `&pages=${articles.slice(0, 10).map((a) => encodeURIComponent((canonical.get(a) ?? a).replace(/ /g, '_'))).join('|')}`;
+const common = { source: 'Wikimedia Foundation, Analytics API', license: 'CC0 1.0' };
+/** NaN when a month is missing or far below the rest, which is what a renamed article looks like. */
+const yearTotal = (v: Map<string, number> | null, y: number): number => {
+  const views = MONTHS.map((_, i) => v?.get(key(y, i + 1)) ?? NaN).sort((a, b) => a - b);
+  if ((views[0] ?? 0) < 0.05 * (views[6] ?? 0)) return NaN;
+  return views.reduce((s, x) => s + x, 0);
+};
+
+export const wikimediaCandidates = async (): Promise<Candidate[]> => {
+  const out: Candidate[] = [];
+  const listed = [...THEMES, ...PIES].flatMap(([, text]) => parse(text).map((x) => x.article));
+  canonical = await resolveTitles([...new Set([...LINES, ...MONTH_BARS, ...listed])]);
+  for (const a of LINES) {
+    const v = await loadViews(a);
+    const run = [TO - 2, TO - 1, TO].flatMap((y) => MONTHS.map((m, i) => ({ label: `${m} ${y}`, k: key(y, i + 1) })));
+    const { values, unit } = scaleCounts(run.map(({ k }) => v?.get(k) ?? NaN), 'views');
+    const id = `wiki-line-${slugOf(a)}`;
+    out.push({
+      source: 'wikimedia', series: 'wiki-line', entity: a,
+      chart: makeLine(
+        {
+          ...common, id, unit, title: `${a}: Wikipedia views per month`,
+          sourceUrl: pageviewsUrl([a], `${TO - 2}-01`, `${TO}-12`), tags: ['wikipedia', 'season'],
+        },
+        run.map((r) => r.label), values
+      ),
+    });
+  }
+  for (const [i, a] of MONTH_BARS.entries()) {
+    const v = await loadViews(a);
+    const year = TO - (i % 3);
+    const { values, unit } = scaleCounts(MONTHS.map((_, m) => v?.get(key(year, m + 1)) ?? NaN), 'views');
+    out.push({
+      source: 'wikimedia', series: 'wiki-month-bars', entity: a,
+      chart: makeBar(
+        {
+          ...common, id: `wiki-bar-month-${slugOf(a)}`, unit, title: `${a}: Wikipedia views by month, ${year}`,
+          sourceUrl: pageviewsUrl([a], `${year}-01`, `${year}-12`), tags: ['wikipedia', 'season'],
+        },
+        MONTHS, values
+      ),
+    });
+  }
+  for (const [theme, text] of THEMES) {
+    const items = parse(text).sort((a, b) => (a.label < b.label ? -1 : 1));
+    const raw: number[] = [];
+    for (const { article } of items) raw.push(yearTotal(await loadViews(article), TO));
+    const { values, unit } = scaleCounts(raw, 'views');
+    out.push({
+      source: 'wikimedia', series: 'wiki-theme-bars', entity: theme,
+      chart: makeBar(
+        {
+          ...common, id: `wiki-bar-${slugOf(theme)}`, unit, title: `${theme}: Wikipedia views in ${TO}`,
+          sourceUrl: pageviewsUrl(items.map((x) => x.article), `${TO}-01`, `${TO}-12`), tags: ['wikipedia', 'theme'],
+        },
+        items.map((x) => x.label), values
+      ),
+    });
+  }
+  for (const [theme, text] of PIES) {
+    const items = parse(text);
+    const slices: { label: string; value: number }[] = [];
+    for (const { article, label } of items) slices.push({ label, value: yearTotal(await loadViews(article), TO) });
+    out.push({
+      source: 'wikimedia', series: 'wiki-pie', entity: theme,
+      chart: makePie(
+        {
+          ...common, id: `wiki-pie-${slugOf(theme)}`, unit: '% of views', title: `${theme}: share of Wikipedia views, ${TO}`,
+          sourceUrl: pageviewsUrl(items.map((x) => x.article), `${TO}-01`, `${TO}-12`), tags: ['wikipedia', 'theme'],
+        },
+        slices, null
+      ),
+    });
+  }
+  return out;
+};
