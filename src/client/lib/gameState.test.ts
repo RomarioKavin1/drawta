@@ -11,7 +11,7 @@ const result = (round: ChartKind, score = 10): RoundResult => ({
   round, score, max: 30, answer: [1], truth: [2], crowd: null,
 });
 const day = (over: Partial<DayResponse> = {}): DayResponse => ({
-  day: 4, charts: ROUNDS.map(chart), rounds: [], loggedIn: true, streak: 2, players: 5, summary: null, ...over,
+  day: 4, charts: ROUNDS.map(chart), rounds: [], loggedIn: true, streak: 2, players: 5, shared: false, summary: null, ...over,
 });
 const load = (d: DayResponse, seenHowTo = true) =>
   reduce(initialGame, { type: 'loaded', day: d, seenHowTo });

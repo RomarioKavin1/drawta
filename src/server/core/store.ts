@@ -54,6 +54,10 @@ export const getPlay = async (day: number, userId: string): Promise<Play> => {
   return play;
 };
 
+/** Whether the player's share comment for `day` was posted. */
+export const hasShared = async (day: number, userId: string): Promise<boolean> =>
+  (await redis.hGet(keys.play(day, userId), 'shared')) === '1';
+
 /** Total score once all three rounds are locked, else null. */
 export const totalOf = (play: Play): number | null => {
   let total = 0;

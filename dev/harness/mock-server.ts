@@ -13,6 +13,7 @@ import {
   type LeaderboardResponse,
   type LockRequest,
   type LockResponse,
+  type PreviousResponse,
   type PublicChart,
   type RoundResult,
   type ShareResponse,
@@ -87,7 +88,7 @@ const handle = (path: string, body: string): Response => {
     case '/api/day': {
       const out: DayResponse = {
         day: DAY, charts: charts.map(publicChart), rounds: world.rounds,
-        loggedIn: !world.loggedOut, streak: world.loggedOut ? 0 : 3, players: 24, summary: summaryOf(world),
+        loggedIn: !world.loggedOut, streak: world.loggedOut ? 0 : 3, players: 24, shared: false, summary: summaryOf(world),
       };
       return reply(out);
     }
@@ -95,6 +96,15 @@ const handle = (path: string, body: string): Response => {
       return lock(world, JSON.parse(body));
     case '/api/share': {
       const out: ShareResponse = { ok: true };
+      return reply(out);
+    }
+    case '/api/previous': {
+      const out: PreviousResponse = {
+        days: [
+          { day: DAY - 1, url: 'https://example.com/6', score: 71 },
+          { day: DAY - 2, url: 'https://example.com/5', score: null },
+        ],
+      };
       return reply(out);
     }
     case '/api/leaderboard': {

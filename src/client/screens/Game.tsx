@@ -6,13 +6,14 @@ import { useGame } from '../lib/useGame';
 import { About } from './About';
 import { HowTo } from './HowTo';
 import { Leaderboard } from './Leaderboard';
+import { Previous } from './Previous';
 import { Result } from './Result';
 import { Reveal } from './Reveal';
 import { Round } from './Round';
 import { Sheet } from './Sheet';
 import { ErrorState, LoadingState, LoggedOutState } from './States';
 
-type Open = 'how-to' | 'about' | 'leaderboard' | null;
+type Open = 'how-to' | 'about' | 'leaderboard' | 'previous' | null;
 
 const close = (event: MouseEvent): void => {
   try {
@@ -57,6 +58,7 @@ export const Game = () => {
           summary={summaryOf(game)}
           alreadyPlayed={phase === 'already-played'}
           onLeaderboard={() => setOpen('leaderboard')}
+          onPrevious={() => setOpen('previous')}
         />
       );
     }
@@ -96,6 +98,11 @@ export const Game = () => {
       {open === 'leaderboard' && (
         <Sheet title="Leaderboard" onClose={() => setOpen(null)}>
           <Leaderboard />
+        </Sheet>
+      )}
+      {open === 'previous' && (
+        <Sheet title="Previous days" onClose={() => setOpen(null)}>
+          <Previous />
         </Sheet>
       )}
     </main>

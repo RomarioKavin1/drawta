@@ -11,9 +11,10 @@ type ResultProps = {
   summary: DaySummary;
   alreadyPlayed: boolean;
   onLeaderboard: () => void;
+  onPrevious: () => void;
 };
 
-export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard }: ResultProps) => (
+export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, onPrevious }: ResultProps) => (
   <section className="result">
     {alreadyPlayed && <p>You already played this day. Here is your result.</p>}
     <p className="total">{summary.total} of 100</p>
@@ -47,12 +48,12 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard }: 
       </p>
     )}
     <footer className="bar">
-      {day.loggedIn && <Share day={day.day} total={summary.total} />}
+      {day.loggedIn && <Share day={day.day} total={summary.total} shared={day.shared} />}
       <button type="button" onClick={onLeaderboard}>
         Leaderboard
       </button>
-      <button type="button" disabled>
-        Previous days (not ready)
+      <button type="button" onClick={onPrevious}>
+        Previous days
       </button>
     </footer>
   </section>

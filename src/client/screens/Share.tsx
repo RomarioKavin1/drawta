@@ -5,8 +5,8 @@ import { api, messageOf } from '../lib/api';
 type Status = 'idle' | 'confirm' | 'sending' | 'done' | 'failed';
 
 /** Posts only after a second, explicit tap. */
-export const Share = ({ day, total }: { day: number; total: number }) => {
-  const [status, setStatus] = useState<Status>('idle');
+export const Share = ({ day, total, shared }: { day: number; total: number; shared: boolean }) => {
+  const [status, setStatus] = useState<Status>(shared ? 'done' : 'idle');
   const [message, setMessage] = useState('');
 
   const fail = (text: string): void => {

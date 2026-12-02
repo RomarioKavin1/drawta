@@ -66,6 +66,8 @@ export type DayResponse = {
   loggedIn: boolean;
   streak: number;
   players: number;
+  /** The player already posted this day's score as a comment. */
+  shared: boolean;
   /** Non-null once all three rounds are locked. */
   summary: DaySummary | null;
 };
@@ -80,6 +82,9 @@ export type LockRequest = { round: ChartKind; answer: number[] };
 export type LockResponse = { result: RoundResult; summary: DaySummary | null };
 export type LeaderboardRow = { rank: number; username: string; score: number };
 export type LeaderboardResponse = { day: number; rows: LeaderboardRow[]; me: LeaderboardRow | null };
+/** A past daily post; score is null until the player finished that day. */
+export type PreviousDay = { day: number; url: string; score: number | null };
+export type PreviousResponse = { days: PreviousDay[] };
 export type SplashResponse = { day: number; players: number; streak: number; played: boolean };
 export type ShareResponse = { ok: boolean };
 export type ErrorResponse = { status: 'error'; message: string };

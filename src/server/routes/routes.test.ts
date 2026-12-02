@@ -17,7 +17,7 @@ const fake = await vi.hoisted(async () => {
     },
     posts: [] as { title: string; postData: unknown }[],
     comments: [] as { id: string; text: string; runAs: string }[],
-    flags: { postFails: false, commentFails: false, sticky: true },
+    flags: { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false },
   };
 });
 
@@ -27,6 +27,10 @@ vi.mock('@devvit/web/server', () => ({
   context: fake.context,
   reddit: {
     getCurrentUsername: async () => fake.context.username,
+    getPostById: async () => {
+      if (fake.flags.lookupFails) throw new Error('reddit down');
+      return { removed: fake.flags.gone, removedByCategory: fake.flags.gone ? 'moderator' : undefined };
+    },
     submitCustomPost: async (o: { title: string; postData: unknown }) => {
       if (fake.flags.postFails) throw new Error('reddit down');
       fake.posts.push(o);
@@ -91,7 +95,7 @@ beforeEach(() => {
   fake.redis.clear();
   fake.posts.length = 0;
   fake.comments.length = 0;
-  Object.assign(fake.flags, { postFails: false, commentFails: false, sticky: true });
+  Object.assign(fake.flags, { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false });
   as('t2_a', 'alice');
   onPost(5, 't3_p5');
 });
@@ -230,6 +234,25 @@ describe('crowd, percentile and leaderboard', () => {
   });
 });
 
+describe('previous days', () => {
+  it('lists earlier posts newest first, with only finished scores', async () => {
+    await fake.redis.set(keys.posted(4), 't3_p4');
+    await fake.redis.set(keys.posted(2), 't3_p2');
+    await fake.redis.set(keys.posted(3), 'claim:x');
+    onPost(4, 't3_p4');
+    for (const r of chartsForDay(fallbackBank, 4)) {
+      await lock(r.chart.kind, r.hidden.map((i) => r.chart.values[i] ?? 0));
+    }
+    onPost(5, 't3_p5');
+    expect(await (await api.request('/previous')).json()).toEqual({
+      days: [
+        { day: 4, url: 'https://www.reddit.com/r/test/comments/p4', score: 100 },
+        { day: 2, url: 'https://www.reddit.com/r/test/comments/p2', score: null },
+      ],
+    });
+  });
+});
+
 describe('streak', () => {
   it('follows post days, once per day', () => {
     expect(nextStreak(null, 5)).toEqual({ day: 5, count: 1 });
@@ -286,6 +309,22 @@ describe('daily post', () => {
     expectTtls();
   });
 
+  it('lets the menu replace a removed post, but never the scheduler', async () => {
+    const press = async () => (await menu.request('/post-today', { method: 'POST' })).json();
+    await run();
+    fake.flags.gone = true;
+    await run();
+    expect(fake.posts).toHaveLength(1);
+    fake.flags.lookupFails = true;
+    expect((await press()).navigateTo).toContain('t3_new1');
+    fake.flags.lookupFails = false;
+    expect((await press()).navigateTo).toContain('t3_new2');
+    fake.flags.gone = false;
+    expect((await press()).navigateTo).toContain('t3_new2');
+    expect(fake.posts).toHaveLength(2);
+    expectTtls();
+  });
+
   it('posts once when two runs overlap', async () => {
     const both = await Promise.all([run(), run()]);
     expect(both.map((r) => r.status)).toEqual([200, 200]);
@@ -332,7 +371,9 @@ describe('share', () => {
     expect(await share()).toEqual({ ok: false });
     await playAll();
     expect(fake.comments).toHaveLength(0);
+    expect((await getDay()).shared).toBe(false);
     expect(await share()).toEqual({ ok: true });
+    expect((await getDay()).shared).toBe(true);
     expect(await share()).toEqual({ ok: true });
     expect(fake.comments).toHaveLength(1);
     expect(fake.comments[0]).toMatchObject({ id: 't1_c1', runAs: 'USER' });

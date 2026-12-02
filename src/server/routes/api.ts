@@ -5,11 +5,12 @@ import type {
   ErrorResponse,
   LeaderboardResponse,
   LockResponse,
+  PreviousResponse,
   ShareResponse,
   SplashResponse,
 } from '../../shared/types';
 import { dayOf } from '../core/day';
-import { GameError, getDay, getLeaderboard, getSplash, lock, type Session } from '../core/game';
+import { GameError, getDay, getLeaderboard, getPrevious, getSplash, lock, type Session } from '../core/game';
 import { shareScore } from '../core/post';
 
 export const api = new Hono();
@@ -47,6 +48,8 @@ api.get('/result', async (c) => {
 api.get('/leaderboard', async (c) =>
   c.json<LeaderboardResponse>(await getLeaderboard(session()))
 );
+
+api.get('/previous', async (c) => c.json<PreviousResponse>(await getPrevious(session())));
 
 api.post('/lock', async (c) => {
   const body: unknown = await c.req.json().catch(() => null);

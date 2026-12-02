@@ -1,10 +1,12 @@
-import { reddit } from '@devvit/web/server';
+import { context, reddit, redis } from '@devvit/web/server';
+import { isT3 } from '@devvit/web/shared';
 import type {
   ChartKind,
   DayResponse,
   DaySummary,
   LeaderboardResponse,
   LockResponse,
+  PreviousResponse,
   RoundResult,
   SplashResponse,
 } from '../../shared/types';
@@ -76,10 +78,11 @@ export const getDay = async (session: Session): Promise<DayResponse> => {
     const locked = play[c.chart.kind];
     if (locked) rounds.push(roundResult(day, c, locked));
   }
-  const [results, streak, players, summary] = await Promise.all([
+  const [results, streak, players, shared, summary] = await Promise.all([
     Promise.all(rounds),
     store.getStreak(userId, day),
     store.getPlayers(day),
+    userId ? store.hasShared(day, userId) : false,
     summaryOf(session, play),
   ]);
   return {
@@ -89,8 +92,28 @@ export const getDay = async (session: Session): Promise<DayResponse> => {
     loggedIn: Boolean(userId),
     streak,
     players,
+    shared,
     summary,
   };
+};
+
+const PREVIOUS_DAYS = 14;
+
+/** The daily posts before this one, newest first. Days without a post are skipped. */
+export const getPrevious = async ({ day, userId }: Session): Promise<PreviousResponse> => {
+  const wanted = Array.from({ length: PREVIOUS_DAYS }, (_, i) => day - 1 - i).filter((d) => d >= 0);
+  const found = await Promise.all(
+    wanted.map(async (d) => {
+      const postId = await redis.get(store.keys.posted(d));
+      if (!isT3(postId)) return null;
+      return {
+        day: d,
+        url: `https://www.reddit.com/r/${context.subredditName}/comments/${postId.slice(3)}`,
+        score: userId ? store.totalOf(await store.getPlay(d, userId)) : null,
+      };
+    })
+  );
+  return { days: found.filter((d) => d !== null) };
 };
 
 export const getSplash = async (session: Session): Promise<SplashResponse> => {

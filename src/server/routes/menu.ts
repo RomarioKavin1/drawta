@@ -2,13 +2,13 @@ import { Hono } from 'hono';
 import type { UiResponse } from '@devvit/web/shared';
 import { context } from '@devvit/web/server';
 import { dayOf } from '../core/day';
-import { createDailyPost } from '../core/post';
+import { createOrReplaceDailyPost } from '../core/post';
 
 export const menu = new Hono();
 
 menu.post('/post-today', async (c) => {
   try {
-    const result = await createDailyPost(dayOf(Date.now()));
+    const result = await createOrReplaceDailyPost(dayOf(Date.now()));
     if (result.status === 'busy') {
       return c.json<UiResponse>({ showToast: "Today's post is being created" }, 200);
     }

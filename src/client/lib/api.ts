@@ -3,6 +3,7 @@ import type {
   LeaderboardResponse,
   LockRequest,
   LockResponse,
+  PreviousResponse,
   ShareResponse,
   SplashResponse,
 } from '../../shared/types';
@@ -82,6 +83,7 @@ export const api = {
   splash: () => request<SplashResponse>('/api/splash'),
   day: () => request<DayResponse>('/api/day'),
   leaderboard: () => request<LeaderboardResponse>('/api/leaderboard'),
+  previous: () => request<PreviousResponse>('/api/previous'),
   /** Safe to retry: the server keeps only the first lock of a round. */
   lock: (body: LockRequest) => request<LockResponse>('/api/lock', post(body)),
   /** Never retried: a lost answer could otherwise post the comment twice. */

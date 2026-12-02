@@ -52,6 +52,25 @@ const addComment = async (postId: T3, day: number): Promise<void> => {
   });
 };
 
+/** Whether the post was deleted or removed. A failed lookup counts as still there. */
+const isGone = async (postId: T3): Promise<boolean> => {
+  try {
+    const post = await reddit.getPostById(postId);
+    return post.removed || post.removedByCategory !== undefined;
+  } catch (error) {
+    console.error('post lookup failed:', error);
+    return false;
+  }
+};
+
+/** For the moderator menu: lets a deleted or removed post of `day` be made again. */
+export const createOrReplaceDailyPost = async (day: number): Promise<DailyPost> => {
+  const result = await createDailyPost(day);
+  if (result.status !== 'exists' || !(await isGone(result.postId))) return result;
+  await redis.del(store.keys.posted(day));
+  return createDailyPost(day);
+};
+
 /**
  * Creates the post of `day` once. The claim is taken with SET NX and read back, so
  * it holds whatever Devvit returns for a refused NX. Throws if Reddit refuses the post.
