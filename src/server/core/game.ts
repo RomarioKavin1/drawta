@@ -1,0 +1,148 @@
+import { reddit } from '@devvit/web/server';
+import type {
+  ChartKind,
+  DayResponse,
+  DaySummary,
+  LeaderboardResponse,
+  LockResponse,
+  RoundResult,
+  SplashResponse,
+} from '../../shared/types';
+import { MAX_SCORE, ROUNDS } from '../../shared/types';
+import { hiddenTruth, score } from '../../shared/scoring';
+import { bank } from './bank';
+import { chartsForDay, cleanAnswer, rangeOf, toPublic, type DayChart } from './day';
+import * as store from './store';
+
+/** Who is playing which post. */
+export type Session = {
+  day: number;
+  postId: string | undefined;
+  userId: string | undefined;
+  username: string | undefined;
+};
+
+type ErrorStatus = 400 | 409 | 503;
+
+/** An error the client should see, with its HTTP status. */
+export class GameError extends Error {
+  readonly status: ErrorStatus;
+  constructor(status: ErrorStatus, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const isRound = (x: unknown): x is ChartKind => ROUNDS.some((r) => r === x);
+
+const usernameOf = async ({ userId, username }: Session): Promise<string | undefined> =>
+  username ?? (userId ? await reddit.getCurrentUsername() : undefined);
+
+const playOf = async ({ day, userId }: Session): Promise<store.Play> =>
+  userId ? await store.getPlay(day, userId) : {};
+
+const roundResult = async (
+  day: number,
+  { chart, hidden }: DayChart,
+  locked: store.Locked
+): Promise<RoundResult> => ({
+  round: chart.kind,
+  score: locked.score,
+  max: MAX_SCORE[chart.kind],
+  answer: locked.answer,
+  truth: hiddenTruth(chart, hidden),
+  crowd: await store.getCrowd(day, chart.kind, rangeOf(chart), hidden.length),
+});
+
+const summaryOf = async (
+  { day, userId }: Session,
+  play: store.Play
+): Promise<DaySummary | null> => {
+  const total = store.totalOf(play);
+  if (total === null) return null;
+  const [hist, streak] = await Promise.all([
+    store.getHistogram(day),
+    store.getStreak(userId, day),
+  ]);
+  return { total, beats: store.beats(hist, total), players: store.countPlayers(hist), streak };
+};
+
+export const getDay = async (session: Session): Promise<DayResponse> => {
+  const { day, userId } = session;
+  const charts = chartsForDay(bank, day);
+  const play = await playOf(session);
+  const rounds: Promise<RoundResult>[] = [];
+  for (const c of charts) {
+    const locked = play[c.chart.kind];
+    if (locked) rounds.push(roundResult(day, c, locked));
+  }
+  const [results, streak, players, summary] = await Promise.all([
+    Promise.all(rounds),
+    store.getStreak(userId, day),
+    store.getPlayers(day),
+    summaryOf(session, play),
+  ]);
+  return {
+    day,
+    charts: charts.map(({ chart, hidden }) => toPublic(chart, hidden, Boolean(play[chart.kind]))),
+    rounds: results,
+    loggedIn: Boolean(userId),
+    streak,
+    players,
+    summary,
+  };
+};
+
+export const getSplash = async (session: Session): Promise<SplashResponse> => {
+  const { day, userId } = session;
+  const [players, streak, play] = await Promise.all([
+    store.getPlayers(day),
+    store.getStreak(userId, day),
+    playOf(session),
+  ]);
+  return { day, players, streak, played: store.totalOf(play) !== null };
+};
+
+export const getLeaderboard = async (session: Session): Promise<LeaderboardResponse> => ({
+  day: session.day,
+  ...(await store.getLeaderboard(session.day, await usernameOf(session))),
+});
+
+export const lock = async (session: Session, body: unknown): Promise<LockResponse> => {
+  const { day, userId, postId } = session;
+  if (typeof body !== 'object' || body === null || !('round' in body) || !('answer' in body)) {
+    throw new GameError(400, 'Bad request');
+  }
+  const { round } = body;
+  const dayChart = chartsForDay(bank, day).find((c) => c.chart.kind === round);
+  if (!isRound(round) || !dayChart) throw new GameError(400, 'Unknown round');
+  const { chart, hidden } = dayChart;
+  const answer = cleanAnswer(chart, hidden, body.answer);
+  if (!answer) throw new GameError(400, 'Bad answer');
+  const locked = { answer, score: score(chart, hidden, answer) };
+
+  if (!userId) return { result: await roundResult(day, dayChart, locked), summary: null };
+
+  const latest = await store.getLatest();
+  const outcome = await store.lockRound({
+    day,
+    userId,
+    username: await usernameOf(session),
+    round,
+    locked,
+    countsForStreak: latest !== null && latest.day === day && latest.postId === postId,
+  });
+  if (outcome === 'already') throw new GameError(409, 'This round is already locked');
+  if (outcome === 'order') throw new GameError(409, 'Lock the earlier rounds first');
+  if (outcome === 'busy') throw new GameError(503, 'Please try again');
+
+  try {
+    await store.addToCrowd(day, round, rangeOf(chart), locked);
+  } catch (error) {
+    console.error('crowd update failed:', error);
+  }
+  return {
+    result: await roundResult(day, dayChart, locked),
+    summary: await summaryOf(session, await playOf(session)),
+  };
+};
