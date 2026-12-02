@@ -1,0 +1,164 @@
+/*
+ * Placeholder styling for both entries: just enough to play. Replace freely.
+ * Keep: .chart-box needs a width and a height (the SVG is drawn to fit it), and chart
+ * shapes need a fill or stroke. Never set touch-action or overscroll-behavior here:
+ * the splash runs inline in the feed. The game's charts set their own (usePointerDrag).
+ */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font: 16px/1.3 system-ui, sans-serif;
+  color: #000;
+  background: #fff;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+h2,
+h3 {
+  font-size: 1rem;
+}
+button {
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+}
+
+.splash {
+  padding: 8px;
+  text-align: center;
+}
+.splash button {
+  min-width: 160px;
+}
+.preview {
+  width: 220px;
+  max-width: 100%;
+}
+
+.game {
+  padding: 8px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.bar:is(header, footer) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.top-bar > span {
+  flex: 1;
+}
+.chart-header p {
+  font-size: 0.8rem;
+}
+.chart-box {
+  width: 100%;
+  height: 55vh;
+  min-height: 240px;
+  max-height: 480px;
+}
+/* Room for the legend, with Reset and Lock still on screen. */
+:is(.round, .reveal):has(.legend) .chart-box {
+  height: 42vh;
+}
+:is(.round, .reveal) > footer {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+}
+.chart-box-small {
+  height: 240px;
+}
+.legend {
+  width: 100%;
+  font-size: 0.85rem;
+}
+.legend th {
+  text-align: left;
+  font-weight: normal;
+}
+.legend td {
+  text-align: right;
+}
+.total {
+  font-size: 2rem;
+}
+.sheet {
+  width: calc(100% - 16px);
+  max-width: 600px;
+  max-height: 90vh;
+  padding: 8px;
+}
+
+.chart {
+  display: block;
+}
+svg text {
+  font-size: 11px;
+  paint-order: stroke;
+  stroke: #fff;
+  stroke-width: 3px;
+}
+.grid {
+  stroke: #ccc;
+}
+.axis,
+.series,
+.answer,
+.ghost,
+.crowd,
+.cursor {
+  fill: none;
+  stroke: #000;
+}
+.series,
+.answer {
+  stroke-width: 2;
+}
+.answer {
+  stroke-width: 3;
+}
+.ghost {
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.crowd {
+  stroke-width: 2;
+  stroke-dasharray: 1 4;
+}
+.cursor {
+  stroke: #999;
+}
+.draw-area {
+  fill: #f2f2f2;
+  stroke: #999;
+  stroke-dasharray: 3 3;
+}
+svg .bar {
+  fill: #999;
+}
+svg .bar-answer {
+  fill: #ccc;
+  stroke: #000;
+}
+.slice {
+  fill: #fff;
+  stroke: #000;
+}
+.slice-odd {
+  fill: #ddd;
+}
+.handle {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 2;
+}

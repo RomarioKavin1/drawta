@@ -1,15 +1,8 @@
-import './index.css';
+import './ui.css';
 
-import { requestExpandedMode } from '@devvit/web/client';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-
-export const Splash = () => (
-  <main>
-    <h1>drawta</h1>
-    <button onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>Play</button>
-  </main>
-);
+import { Splash } from './screens/Splash';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
