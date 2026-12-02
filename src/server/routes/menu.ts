@@ -1,27 +1,25 @@
 import { Hono } from 'hono';
 import type { UiResponse } from '@devvit/web/shared';
 import { context } from '@devvit/web/server';
-import { createPost } from '../core/post';
+import { dayOf } from '../core/day';
+import { createDailyPost } from '../core/post';
 
 export const menu = new Hono();
 
 menu.post('/post-today', async (c) => {
   try {
-    const post = await createPost();
-
+    const result = await createDailyPost(dayOf(Date.now()));
+    if (result.status === 'busy') {
+      return c.json<UiResponse>({ showToast: "Today's post is being created" }, 200);
+    }
     return c.json<UiResponse>(
       {
-        navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${post.id}`,
+        navigateTo: `https://reddit.com/r/${context.subredditName}/comments/${result.postId}`,
       },
       200
     );
   } catch (error) {
-    console.error(`Error creating post: ${error}`);
-    return c.json<UiResponse>(
-      {
-        showToast: 'Failed to create post',
-      },
-      400
-    );
+    console.error('menu post failed:', error);
+    return c.json<UiResponse>({ showToast: 'Failed to create post' }, 400);
   }
 });
