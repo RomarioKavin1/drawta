@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>drawta harness</title>
+  </head>
+  <body>
+    <p>
+      Harness (fixture data).
+      <label><input id="loggedOut" type="checkbox" /> Logged out</label>
+      <label><input id="offline" type="checkbox" /> Offline</label>
+      <label><input id="crowd" type="checkbox" /> 10+ players</label>
+      <label>
+        Width
+        <select id="width">
+          <option>375px</option>
+          <option>320px</option>
+          <option>700px</option>
+        </select>
+      </label>
+      <button id="reload">Reload game</button>
+      <button id="reset">Reset</button>
+    </p>
+    <iframe src="/splash.html" title="drawta" style="width: 375px; height: 660px; border: 1px solid"></iframe>
+    <script type="module" src="./panel.ts"></script>
+  </body>
+</html>
