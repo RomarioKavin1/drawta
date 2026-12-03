@@ -14,6 +14,7 @@ import { MAX_SCORE, ROUNDS } from '../../shared/types';
 import { hiddenTruth, score } from '../../shared/scoring';
 import { bank } from './bank';
 import { chartsForDay, cleanAnswer, rangeOf, toPublic, type DayChart } from './day';
+import { setStreakFlair, withAvatars } from './social';
 import * as store from './store';
 
 /** Who is playing which post. */
@@ -78,12 +79,13 @@ export const getDay = async (session: Session): Promise<DayResponse> => {
     const locked = play[c.chart.kind];
     if (locked) rounds.push(roundResult(day, c, locked));
   }
-  const [results, streak, players, shared, summary] = await Promise.all([
+  const [results, streak, players, shared, summary, recent] = await Promise.all([
     Promise.all(rounds),
     store.getStreak(userId, day),
     store.getPlayers(day),
     userId ? store.hasShared(day, userId) : false,
     summaryOf(session, play),
+    store.getRecent(userId),
   ]);
   return {
     day,
@@ -94,6 +96,7 @@ export const getDay = async (session: Session): Promise<DayResponse> => {
     players,
     shared,
     summary,
+    recent,
   };
 };
 
@@ -123,13 +126,22 @@ export const getSplash = async (session: Session): Promise<SplashResponse> => {
     store.getStreak(userId, day),
     playOf(session),
   ]);
-  return { day, players, streak, played: store.totalOf(play) !== null };
+  return {
+    day,
+    players,
+    streak,
+    played: store.totalOf(play) !== null,
+    charts: chartsForDay(bank, day).map(({ chart }) => ({ kind: chart.kind, title: chart.title })),
+  };
 };
 
-export const getLeaderboard = async (session: Session): Promise<LeaderboardResponse> => ({
-  day: session.day,
-  ...(await store.getLeaderboard(session.day, await usernameOf(session))),
-});
+/** Top rows carry snoovatars; my row too when it is one of them. */
+export const getLeaderboard = async (session: Session): Promise<LeaderboardResponse> => {
+  const board = await store.getLeaderboard(session.day, await usernameOf(session));
+  const rows = await withAvatars(board.rows);
+  const me = board.me && (rows.find((r) => r.username === board.me?.username) ?? board.me);
+  return { day: session.day, rows, me };
+};
 
 export const lock = async (session: Session, body: unknown): Promise<LockResponse> => {
   const { day, userId, postId } = session;
@@ -147,14 +159,11 @@ export const lock = async (session: Session, body: unknown): Promise<LockRespons
   if (!userId) return { result: await roundResult(day, dayChart, locked), summary: null };
 
   const latest = await store.getLatest();
-  const outcome = await store.lockRound({
-    day,
-    userId,
-    username: await usernameOf(session),
-    round,
-    locked,
-    countsForStreak: latest !== null && latest.day === day && latest.postId === postId,
-  });
+  const username = await usernameOf(session);
+  const countsForStreak = latest !== null && latest.day === day && latest.postId === postId;
+  const finishing = countsForStreak && round === ROUNDS[ROUNDS.length - 1];
+  const streakBefore = finishing ? await redis.get(store.keys.streak(userId)) : undefined;
+  const outcome = await store.lockRound({ day, userId, username, round, locked, countsForStreak });
   if (outcome === 'already') throw new GameError(409, 'This round is already locked');
   if (outcome === 'order') throw new GameError(409, 'Lock the earlier rounds first');
   if (outcome === 'busy') throw new GameError(503, 'Please try again');
@@ -163,6 +172,13 @@ export const lock = async (session: Session, body: unknown): Promise<LockRespons
     await store.addToCrowd(day, round, rangeOf(chart), locked);
   } catch (error) {
     console.error('crowd update failed:', error);
+  }
+  if (finishing && username) {
+    const streakAfter = await redis.get(store.keys.streak(userId));
+    const streak = store.parseStreak(streakAfter);
+    if (streakAfter !== streakBefore && streak?.day === day) {
+      await setStreakFlair(username, streak.count);
+    }
   }
   return {
     result: await roundResult(day, dayChart, locked),

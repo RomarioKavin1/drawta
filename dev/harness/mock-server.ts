@@ -82,7 +82,7 @@ const handle = (path: string, body: string): Response => {
   if (world.loggedOut) world.rounds = [];
   switch (path) {
     case '/api/splash': {
-      const out: SplashResponse = { day: DAY, players: 24, streak: 3, played: world.rounds.length === ROUNDS.length };
+      const out: SplashResponse = { day: DAY, players: 24, streak: 3, played: world.rounds.length === ROUNDS.length, charts: charts.map(({ kind, title }) => ({ kind, title })) };
       return reply(out);
     }
     case '/api/day': {

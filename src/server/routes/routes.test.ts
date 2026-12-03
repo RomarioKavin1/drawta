@@ -1,8 +1,23 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { DayResponse, LeaderboardResponse, LockResponse } from '../../shared/types';
-import { chartsForDay, dayOf, LAUNCH } from '../core/day';
+import type {
+  DayResponse,
+  LeaderboardResponse,
+  LockResponse,
+  SplashResponse,
+} from '../../shared/types';
+import { chartsForDay, dayOf, LAUNCH, titleForDay } from '../core/day';
 import { fallbackBank } from '../core/fallbackBank';
-import { beats, keys, lockRound, nextStreak, TTL } from '../core/store';
+import { flairText } from '../core/social';
+import {
+  addToRecent,
+  beats,
+  keys,
+  lockRound,
+  nextStreak,
+  parseRecent,
+  summarizeRecent,
+  TTL,
+} from '../core/store';
 
 const fake = await vi.hoisted(async () => {
   const { FakeRedis } = await import('../core/fakeRedis');
@@ -18,6 +33,10 @@ const fake = await vi.hoisted(async () => {
     posts: [] as { title: string; postData: unknown }[],
     comments: [] as { id: string; text: string; runAs: string }[],
     flags: { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false },
+    /** User flair by username, as Reddit would return it. */
+    flair: new Map<string, { flairText?: string; flairCssClass?: string }>(),
+    flairSets: [] as { subredditName: string; username: string; text?: string }[],
+    social: { flairFails: false, avatarFails: false, avatarLookups: 0 },
   };
 });
 
@@ -35,6 +54,21 @@ vi.mock('@devvit/web/server', () => ({
       if (fake.flags.postFails) throw new Error('reddit down');
       fake.posts.push(o);
       return { id: `t3_new${fake.posts.length}` };
+    },
+    getUserByUsername: async (username: string) => ({
+      getUserFlairBySubreddit: async () => {
+        if (fake.social.flairFails) throw new Error('reddit down');
+        return fake.flair.get(username);
+      },
+    }),
+    setUserFlair: async (o: { subredditName: string; username: string; text?: string }) => {
+      fake.flairSets.push(o);
+      fake.flair.set(o.username, { flairText: o.text });
+    },
+    getSnoovatarUrl: async (username: string) => {
+      fake.social.avatarLookups++;
+      if (fake.social.avatarFails) throw new Error('reddit down');
+      return username.startsWith('noav') ? undefined : `https://i.redd.it/snoo/${username}.png`;
     },
     submitComment: async (o: { id: string; text: string; runAs: string }) => {
       if (fake.flags.commentFails) throw new Error('reddit down');
@@ -95,6 +129,9 @@ beforeEach(() => {
   fake.redis.clear();
   fake.posts.length = 0;
   fake.comments.length = 0;
+  fake.flair.clear();
+  fake.flairSets.length = 0;
+  Object.assign(fake.social, { flairFails: false, avatarFails: false, avatarLookups: 0 });
   Object.assign(fake.flags, { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false });
   as('t2_a', 'alice');
   onPost(5, 't3_p5');
@@ -230,7 +267,7 @@ describe('crowd, percentile and leaderboard', () => {
     await fake.redis.zAdd(keys.lb(5), { member: 'alice', score: 12 });
     const lb: LeaderboardResponse = await (await api.request('/leaderboard')).json();
     expect(lb.rows).toHaveLength(50);
-    expect(lb.me).toEqual({ rank: 52, username: 'alice', score: 12 });
+    expect(lb.me).toEqual({ rank: 52, username: 'alice', score: 12, avatarUrl: null });
   });
 });
 
@@ -302,7 +339,7 @@ describe('daily post', () => {
     await triggers.request('/on-app-install', { method: 'POST' });
     expect(fake.posts).toHaveLength(1);
     expect(fake.posts[0]).toMatchObject({
-      title: `drawta Day ${day}: three charts to finish`,
+      title: titleForDay(fallbackBank, day),
       postData: { day },
     });
     expect(fake.comments).toHaveLength(1);
@@ -413,6 +450,7 @@ describe('expiry', () => {
         keys.hist(5),
         keys.lb(5),
         keys.streak('t2_a'),
+        keys.stats('t2_a'),
         keys.latest,
       ].sort()
     );
@@ -440,5 +478,148 @@ describe('expiry', () => {
     });
     expect(outcome).toBe('busy');
     spy.mockRestore();
+  });
+});
+
+describe('splash', () => {
+  it("names today's charts by kind and title, and nothing hidden", async () => {
+    const splash: SplashResponse = await (await api.request('/splash')).json();
+    expect(splash.charts).toEqual(
+      charts.map(({ chart }) => ({ kind: chart.kind, title: chart.title }))
+    );
+    const text = JSON.stringify(splash.charts);
+    for (const r of ['line', 'bar', 'pie']) {
+      for (const v of truth(r)) expect(text).not.toContain(`${v}`);
+    }
+  });
+});
+
+describe('streak flair', () => {
+  const finishDay = async (day: number) => {
+    onPost(day, `t3_p${day}`);
+    await setLatest(day, `t3_p${day}`);
+    for (const r of chartsForDay(fallbackBank, day)) {
+      await lock(r.chart.kind, r.hidden.map((i) => r.chart.values[i] ?? 0));
+    }
+  };
+
+  it('sets the streak as flair when a current day is finished', async () => {
+    await finishDay(5);
+    expect(fake.flairSets).toEqual([
+      { subredditName: 'test', username: 'alice', text: 'drawta streak: 1 day' },
+    ]);
+    await finishDay(6);
+    expect(fake.flairSets.at(-1)?.text).toBe('drawta streak: 2 days');
+    expect(fake.flairSets).toHaveLength(2);
+  });
+
+  it('is short plain text', () => {
+    expect(flairText(1)).toBe('drawta streak: 1 day');
+    expect(flairText(12345).length).toBeLessThanOrEqual(64);
+    expect(flairText(30)).toMatch(/^[ -~]+$/);
+  });
+
+  it("never overwrites the player's own flair", async () => {
+    fake.flair.set('alice', { flairText: 'Data nerd' });
+    await finishDay(5);
+    fake.flair.set('alice', { flairText: '', flairCssClass: 'mod-pick' });
+    await finishDay(6);
+    expect(fake.flairSets).toEqual([]);
+  });
+
+  it('skips old posts, other posts of the day and logged-out players', async () => {
+    await setLatest(6, 't3_p6');
+    await playAll();
+    await setLatest(5, 't3_other');
+    as('t2_b', 'bob');
+    await playAll();
+    as(undefined, undefined);
+    await setLatest(5, 't3_p5');
+    await playAll();
+    expect(fake.flairSets).toEqual([]);
+  });
+
+  it('never fails the lock', async () => {
+    fake.social.flairFails = true;
+    await setLatest(5, 't3_p5');
+    const last = await playAll();
+    expect(last?.summary).toMatchObject({ total: 100, streak: 1 });
+    expect(fake.flairSets).toEqual([]);
+  });
+});
+
+describe('snoovatars', () => {
+  const board = async (): Promise<LeaderboardResponse> =>
+    (await api.request('/leaderboard')).json();
+
+  it('looks up the top 10 only, caches them a day and marks missing ones null', async () => {
+    for (let i = 0; i < 12; i++) {
+      await fake.redis.zAdd(keys.lb(5), { member: `u${i}`, score: 90 - i });
+    }
+    await fake.redis.zAdd(keys.lb(5), { member: 'noav', score: 95 });
+    as('t2_n', 'noav');
+    const lb = await board();
+    expect(lb.rows).toHaveLength(13);
+    expect(lb.rows[0]).toMatchObject({ username: 'noav', avatarUrl: null });
+    expect(lb.rows[1]?.avatarUrl).toBe('https://i.redd.it/snoo/u0.png');
+    expect(lb.rows.slice(10).every((r) => r.avatarUrl === null)).toBe(true);
+    expect(lb.me).toMatchObject({ username: 'noav', avatarUrl: null });
+    expect(fake.social.avatarLookups).toBe(10);
+    await board();
+    expect(fake.social.avatarLookups).toBe(10);
+    const ttl = fake.redis.ttl(keys.avatar('u0')) ?? 0;
+    expect(ttl).toBeGreaterThan(0);
+    expect(ttl).toBeLessThanOrEqual(86_400);
+  });
+
+  it('gives my row the avatar when I am in the top 10', async () => {
+    await playAll();
+    expect((await board()).me?.avatarUrl).toBe('https://i.redd.it/snoo/alice.png');
+  });
+
+  it('returns null without caching when the lookup fails', async () => {
+    fake.social.avatarFails = true;
+    await playAll();
+    const lb = await board();
+    expect(lb.rows[0]?.avatarUrl).toBeNull();
+    expect(await fake.redis.get(keys.avatar('alice'))).toBeUndefined();
+  });
+});
+
+describe('recent stats', () => {
+  it('is null when logged out and empty before a finished day', async () => {
+    as(undefined, undefined);
+    expect((await getDay()).recent).toBeNull();
+    as('t2_a', 'alice');
+    await lock('line');
+    expect((await getDay()).recent).toEqual({ days: 0, best: null, average: null, bestStreak: 0 });
+  });
+
+  it('counts finished days, best and average total and the best streak', async () => {
+    await setLatest(5, 't3_p5');
+    await playAll();
+    onPost(4, 't3_p4');
+    for (const r of chartsForDay(fallbackBank, 4)) {
+      expect((await lock(r.chart.kind, r.hidden.map(() => 1))).status).toBe(200);
+    }
+    const { recent, summary } = await getDay();
+    expect(recent).toMatchObject({ days: 2, best: 100, bestStreak: 1 });
+    expect(recent?.average).toBe(Math.round((100 + (summary?.total ?? 0)) / 2));
+    const ttl = fake.redis.ttl(keys.stats('t2_a')) ?? 0;
+    expect(ttl).toBeGreaterThan(0);
+    expect(ttl).toBeLessThanOrEqual(TTL);
+    expect((await fake.redis.get(keys.stats('t2_a'))) ?? '').not.toContain('answer');
+  });
+
+  it('keeps only the last 30 days and counts a day once', () => {
+    let r = parseRecent(undefined);
+    r = addToRecent(r, 1, 50, 4, 10);
+    r = addToRecent(r, 9, 80, 2, 10);
+    r = addToRecent(r, 9, 70, 0, 10);
+    expect(summarizeRecent(r, 10)).toEqual({ days: 2, best: 70, average: 60, bestStreak: 4 });
+    expect(summarizeRecent(r, 31)).toEqual({ days: 1, best: 70, average: 70, bestStreak: 4 });
+    r = addToRecent(r, 40, 90, 1, 40);
+    expect(r.totals).toEqual([[40, 90]]);
+    expect(parseRecent('{bad')).toEqual({ totals: [], bestStreak: 0 });
   });
 });

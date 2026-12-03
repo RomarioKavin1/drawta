@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { hiddenIndexes, lazyQuality, score } from '../../shared/scoring';
 import { MAX_SCORE } from '../../shared/types';
 import { bank } from './bank';
-import { chartsForDay, toPublic } from './day';
+import { chartsForDay, titleForDay, TITLE_MAX, toPublic } from './day';
 
 describe('the real bank', () => {
   it('has at least 60 charts of each kind', () => {
@@ -30,5 +30,23 @@ describe('the real bank', () => {
         expect(hiddenIndexes(chart, 0).length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it('titles every post from chart titles only, never a hidden value', () => {
+    let topical = 0;
+    for (let day = 0; day < 400; day++) {
+      const title = titleForDay(bank, day);
+      expect(title.length).toBeLessThanOrEqual(TITLE_MAX);
+      const prefix = `drawta Day ${day}: `;
+      expect(title.startsWith(prefix)).toBe(true);
+      const rest = title.slice(prefix.length);
+      if (rest !== 'three charts to finish') topical++;
+      // No digits at all after the day number, so no value can be in the title.
+      expect(rest).not.toMatch(/\d/);
+      for (const { chart, hidden } of chartsForDay(bank, day)) {
+        for (const i of hidden) expect(rest).not.toContain(String(chart.values[i]));
+      }
+    }
+    expect(topical).toBeGreaterThan(350);
   });
 });
