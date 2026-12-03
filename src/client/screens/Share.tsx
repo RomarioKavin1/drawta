@@ -22,7 +22,7 @@ export const Share = ({ day, total, shared }: { day: number; total: number; shar
       }
       const { ok } = await api.share();
       if (ok) setStatus('done');
-      else fail('The comment could not be posted.');
+      else fail("The comment couldn't be posted. Try again in a moment.");
     } catch (err) {
       fail(messageOf(err));
     }
@@ -30,24 +30,22 @@ export const Share = ({ day, total, shared }: { day: number; total: number; shar
 
   if (status === 'idle') {
     return (
-      <button type="button" onClick={() => setStatus('confirm')}>
-        Share as comment
+      <button type="button" className="primary" onClick={() => setStatus('confirm')}>
+        Post my score in the comments
       </button>
     );
   }
-  if (status === 'done') return <p role="status">Your comment is posted.</p>;
+  if (status === 'done') return <p className="notice" role="status">Your score is in the comments.</p>;
   return (
-    <div className="confirm" role="group" aria-label="Share as comment">
+    <div className="confirm" role="group" aria-label="Post my score">
       <p role="status">
-        {status === 'failed'
-          ? message
-          : `Post a comment from your account with your Day ${day} score (${total} of 100)?`}
+        {status === 'failed' ? message : `Comment from your account: Day ${day}, ${total} out of 100?`}
       </p>
       <button type="button" disabled={status === 'sending'} onClick={() => setStatus('idle')}>
         Cancel
       </button>
-      <button type="button" disabled={status === 'sending'} onClick={(e) => void send(e.nativeEvent)}>
-        {status === 'sending' ? 'Posting…' : 'Post comment'}
+      <button type="button" className="primary" disabled={status === 'sending'} onClick={(e) => void send(e.nativeEvent)}>
+        {status === 'sending' ? 'Posting…' : 'Post it'}
       </button>
     </div>
   );

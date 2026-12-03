@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { CloseIcon } from './Icons';
 
 /** Modal overlay. Escape and the Close button both call onClose. */
 export const Sheet = ({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) => {
@@ -19,13 +20,13 @@ export const Sheet = ({ title, onClose, children }: { title: string; onClose: ()
         onClose();
       }}
     >
-      <header className="bar">
+      <header>
         <h2>{title}</h2>
-        <button type="button" onClick={onClose}>
-          Close
+        <button type="button" className="icon" aria-label="Close" onClick={onClose}>
+          <CloseIcon />
         </button>
       </header>
-      {children}
+      <div className="sheet-body">{children}</div>
     </dialog>
   );
 };

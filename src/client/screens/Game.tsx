@@ -1,10 +1,11 @@
 import { exitExpandedMode } from '@devvit/web/client';
 import { useState } from 'react';
-import { ROUNDS } from '../../shared/types';
+import { MAX_SCORE, ROUNDS, type ChartKind } from '../../shared/types';
 import { chartOf, summaryOf } from '../lib/gameState';
 import { useGame } from '../lib/useGame';
 import { About } from './About';
 import { HowTo } from './HowTo';
+import { ChalkDefs, CloseIcon, HelpIcon, InfoIcon } from './Icons';
 import { Leaderboard } from './Leaderboard';
 import { Previous } from './Previous';
 import { Result } from './Result';
@@ -14,6 +15,8 @@ import { Sheet } from './Sheet';
 import { ErrorState, LoadingState, LoggedOutState } from './States';
 
 type Open = 'how-to' | 'about' | 'leaderboard' | 'previous' | null;
+
+const NAMES: Record<ChartKind, string> = { line: 'Line', bar: 'Bars', pie: 'Pie' };
 
 const close = (event: MouseEvent): void => {
   try {
@@ -67,21 +70,37 @@ export const Game = () => {
 
   return (
     <main className="game" data-phase={phase}>
-      <header className="bar top-bar">
-        <span>
-          {day ? `Day ${day.day}` : 'drawta'}
-          {inRound && ` · ${round + 1}/${ROUNDS.length}`}
-        </span>
-        <button type="button" aria-label="How to play" onClick={() => setOpen('how-to')}>
-          ?
+      <ChalkDefs />
+      <header className="top-bar">
+        {inRound ? (
+          <ol className="innings" aria-label="Rounds">
+            {ROUNDS.map((k, i) => {
+              const done = game.results.find((r) => r.round === k);
+              const now = i === round;
+              return (
+                <li key={k} className={done && !now ? 'done' : undefined} aria-current={now ? 'step' : undefined}>
+                  <span className="label">{NAMES[k]}</span>
+                  <span className="num">{done && !now ? done.score : MAX_SCORE[k]}</span>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <span className="day-plate" style={{ flex: 1 }}>
+            {day ? `drawta · Day ${day.day}` : 'drawta'}
+          </span>
+        )}
+        {inRound && day && <span className="day-plate">Day {day.day}</span>}
+        <button type="button" className="painted icon" aria-label="How to play" onClick={() => setOpen('how-to')}>
+          <HelpIcon />
         </button>
         {day && (
-          <button type="button" onClick={() => setOpen('about')}>
-            About
+          <button type="button" className="painted icon" aria-label="About the data" onClick={() => setOpen('about')}>
+            <InfoIcon />
           </button>
         )}
-        <button type="button" onClick={(e) => close(e.nativeEvent)}>
-          Close
+        <button type="button" className="painted icon" aria-label="Close" onClick={(e) => close(e.nativeEvent)}>
+          <CloseIcon />
         </button>
       </header>
       {screen()}
@@ -91,17 +110,17 @@ export const Game = () => {
         </Sheet>
       )}
       {open === 'about' && day && (
-        <Sheet title="About" onClose={() => setOpen(null)}>
+        <Sheet title="The data" onClose={() => setOpen(null)}>
           <About charts={day.charts} />
         </Sheet>
       )}
       {open === 'leaderboard' && (
-        <Sheet title="Leaderboard" onClose={() => setOpen(null)}>
+        <Sheet title="League table" onClose={() => setOpen(null)}>
           <Leaderboard />
         </Sheet>
       )}
       {open === 'previous' && (
-        <Sheet title="Previous days" onClose={() => setOpen(null)}>
+        <Sheet title="Earlier days" onClose={() => setOpen(null)}>
           <Previous />
         </Sheet>
       )}

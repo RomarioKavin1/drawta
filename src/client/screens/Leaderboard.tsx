@@ -10,35 +10,37 @@ export const Leaderboard = () => {
   }
   const { rows, me, day } = state.data;
   return (
-    <section className="leaderboard">
-      <p>Day {day}</p>
+    <>
+      <p className="muted">Day {day}, best totals so far.</p>
       {rows.length === 0 ? (
-        <p>No scores yet.</p>
+        <p>Nobody has finished today's charts yet. Be the first on the board.</p>
       ) : (
-        <table>
+        <table className="league">
           <thead>
             <tr>
-              <th scope="col">Place</th>
+              <th scope="col">#</th>
               <th scope="col">Player</th>
-              <th scope="col">Score</th>
+              <th scope="col" className="pts">
+                Pts
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.username} aria-current={r.username === me?.username ? 'true' : undefined}>
-                <td>{r.rank}</td>
-                <td>{r.username}</td>
-                <td>{r.score}</td>
+                <td className="rank">{r.rank}</td>
+                <td className="name">{r.username}</td>
+                <td className="pts">{r.score}</td>
               </tr>
             ))}
           </tbody>
         </table>
       )}
-      {me && (
-        <p>
-          Your place: {me.rank}, score {me.score}
+      {me && !rows.some((r) => r.username === me.username) && (
+        <p className="me-line">
+          You: <span className="num">#{me.rank}</span> with <span className="num">{me.score}</span>
         </p>
       )}
-    </section>
+    </>
   );
 };

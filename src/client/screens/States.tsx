@@ -1,15 +1,15 @@
 import { showLoginPrompt } from '@devvit/web/client';
 
 export const LoadingState = () => (
-  <p className="state" role="status">
-    Loading…
-  </p>
+  <div className="state" role="status">
+    <p className="day-plate">Hanging today's charts…</p>
+  </div>
 );
 
 export const ErrorState = ({ message, onRetry }: { message: string; onRetry: () => void }) => (
   <div className="state" role="alert">
     <p>{message}</p>
-    <button type="button" onClick={onRetry}>
+    <button type="button" className="primary" onClick={onRetry}>
       Try again
     </button>
   </div>
@@ -17,8 +17,8 @@ export const ErrorState = ({ message, onRetry }: { message: string; onRetry: () 
 
 export const LoggedOutState = ({ onPlay }: { onPlay: () => void }) => (
   <div className="state">
-    <p>You are logged out. You can play, but your score won't be saved.</p>
-    <button type="button" onClick={() => showLoginPrompt()}>
+    <p>You're not logged in. You can play, but your score, streak and place won't be kept.</p>
+    <button type="button" className="primary" onClick={() => showLoginPrompt()}>
       Log in
     </button>
     <button type="button" onClick={onPlay}>

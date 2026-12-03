@@ -2,24 +2,27 @@ import { navigateTo } from '@devvit/web/client';
 import type { PublicChart } from '../../shared/types';
 
 export const About = ({ charts }: { charts: readonly PublicChart[] }) => (
-  <section className="about">
-    <h3>Data in this post</h3>
-    <ul>
+  <>
+    <p>Every chart is real, published data. Numbers may be rounded so they fit the board.</p>
+    <h3>Today's sources</h3>
+    <ul className="credits">
       {charts.map((c) => (
         <li key={c.id}>
-          <div>{c.title}</div>
-          <div>
-            {c.source} ({c.license}){' '}
-            {c.sourceUrl.startsWith('https://') && (
-              <button type="button" onClick={() => navigateTo(c.sourceUrl)}>
-                Open source
-              </button>
-            )}
-          </div>
+          <strong>{c.title}</strong>
+          <span className="muted">
+            {c.source} · {c.license}
+          </span>
+          {c.sourceUrl.startsWith('https://') ? (
+            <button type="button" onClick={() => navigateTo(c.sourceUrl)}>
+              Open the source
+            </button>
+          ) : (
+            <span className="muted">Link shows after you lock this chart.</span>
+          )}
         </li>
       ))}
     </ul>
-    <h3>Report a problem</h3>
-    <p>Is a chart wrong or is something broken? Leave a comment on this post with the chart's title.</p>
-  </section>
+    <h3>Something wrong?</h3>
+    <p>Leave a comment on this post with the chart's title and we'll check it.</p>
+  </>
 );

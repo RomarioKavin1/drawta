@@ -3,15 +3,19 @@ import { lerp, useTween } from '../lib/useTween';
 import { PieLegend, StaticView } from '../rounds/views';
 import { ChartBox, ChartHeader } from './ChartArea';
 
-const CROWD_NOTE: Record<RoundResult['round'], string> = {
-  line: 'The dotted line is the average of',
-  bar: 'The dotted marks are the average of',
-  pie: 'The last column is the average of',
+/** One line on how close it was, by share of the round's points. */
+const verdict = (score: number, max: number): string => {
+  const q = score / max;
+  if (q >= 0.9) return 'Spot on.';
+  if (q >= 0.7) return 'Close call.';
+  if (q >= 0.45) return 'In the right ballpark.';
+  if (q >= 0.2) return 'The data had other ideas.';
+  return 'Not even close. Nobody saw that coming.';
 };
 
 type RevealProps = { chart: PublicChart; result: RoundResult; last: boolean; onNext: () => void };
 
-/** Moves the player's answer to the real data, then shows the score. */
+/** The real numbers go up over the player's chalk, then the score plate is hung. */
 export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
   const { answer, truth, crowd, score, max, round } = result;
   const t = useTween(1200, 400);
@@ -25,17 +29,27 @@ export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
         {(size) => <StaticView chart={chart} size={size} values={values} ghost={answer} crowd={mean} />}
       </ChartBox>
       {round === 'pie' && <PieLegend chart={chart} values={values} ghost={answer} crowd={mean} />}
-      <p className="score" role="status">
-        {done ? `${score} of ${max} points` : ' '}
+      <div className="score-row" role="status">
+        {done && (
+          <>
+            <span className="plate score-plate hang">
+              {score}
+              <small>/{max}</small>
+            </span>
+            <span className="key-line">
+              <span>Real</span>
+              <span className="you">You</span>
+              {crowd && <span className="all">{crowd.players} players</span>}
+            </span>
+          </>
+        )}
+      </div>
+      <p className="verdict" aria-live="polite">
+        {done ? verdict(score, max) : '\u00a0'}
       </p>
-      {crowd && done && (
-        <p className="crowd-note">
-          {CROWD_NOTE[round]} {crowd.players} players.
-        </p>
-      )}
-      <footer className="bar">
-        <button type="button" onClick={onNext}>
-          {last ? 'See result' : 'Next'}
+      <footer className="actions single">
+        <button type="button" className="primary" disabled={!done} onClick={onNext}>
+          {last ? 'Full time' : 'Next chart'}
         </button>
       </footer>
     </section>

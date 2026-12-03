@@ -10,13 +10,14 @@ export const Previous = () => {
     return <ErrorState message={state.message} onRetry={() => void reload()} />;
   }
   const { days } = state.data;
-  if (days.length === 0) return <p>No earlier days yet.</p>;
+  if (days.length === 0) return <p>This is the first day. Earlier boards will show up here.</p>;
   return (
     <ul className="previous">
       {days.map((d) => (
         <li key={d.day}>
           <button type="button" onClick={() => navigateTo(d.url)}>
-            Day {d.day}: {d.score === null ? 'not finished' : `${d.score} of 100`}
+            <span>Day {d.day}</span>
+            {d.score === null ? <span className="muted">Not played</span> : <span className="num">{d.score}</span>}
           </button>
         </li>
       ))}

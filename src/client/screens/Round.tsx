@@ -38,21 +38,22 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
       {children}
     </div>
     {legend}
-    <p className="hint" role="status">
+    <p className={message ? 'hint error' : 'hint'} role="status">
       {message ?? hint}
     </p>
-    <footer className="bar">
+    <footer className="actions">
       <button type="button" disabled={locking} onClick={onReset}>
-        Reset
+        Wipe
       </button>
       <button
         type="button"
+        className="primary"
         disabled={locking || answer === null}
         onClick={() => {
           if (answer) onLock(answer);
         }}
       >
-        {locking ? 'Locking…' : 'Lock'}
+        {locking ? 'Locking…' : 'Lock it in'}
       </button>
     </footer>
   </section>
@@ -62,7 +63,7 @@ const LineRound = (props: PlayProps) => {
   const { chart, size } = props;
   const round = useLineRound(chart, size ?? UNMEASURED);
   return (
-    <RoundFrame {...props} hint="Draw the rest of the line, to the right edge." answer={round.answer} onReset={round.reset}>
+    <RoundFrame {...props} hint="Chalk the rest of the line, all the way to the right." answer={round.answer} onReset={round.reset}>
       {size && (
         <LineView chart={chart} size={size} values={round.values} cursor={round.cursor} svgProps={round.svgProps} />
       )}
@@ -74,7 +75,7 @@ const BarRound = (props: PlayProps) => {
   const { chart, size } = props;
   const round = useBarRound(chart, size ?? UNMEASURED);
   return (
-    <RoundFrame {...props} hint="Drag the top of every missing bar." answer={round.answer} onReset={round.reset}>
+    <RoundFrame {...props} hint="Drag each empty bar to where you think it is." answer={round.answer} onReset={round.reset}>
       {size && (
         <BarView
           chart={chart}
@@ -94,7 +95,7 @@ const PieRound = (props: PlayProps) => {
   return (
     <RoundFrame
       {...props}
-      hint="Drag the handles to size the slices."
+      hint="Drag the amber pegs to size the slices."
       answer={round.answer}
       onReset={round.reset}
       legend={<PieLegend chart={chart} values={round.values} />}

@@ -1,16 +1,30 @@
-/** Body of "How to play": shown as a screen on the first visit and in a sheet from "?". */
+/** How to play: the first screen on a first visit, and a sheet from the help button. */
+const STEPS = [
+  { pts: 40, name: 'Line', text: 'Chalk in the rest of the line. Go over any stretch again to fix it.' },
+  { pts: 30, name: 'Bars', text: 'Drag each empty bar up or down to where you think it is.' },
+  { pts: 30, name: 'Pie', text: 'Drag the amber pegs round the edge to size each slice.' },
+];
+
 export const HowTo = ({ onStart }: { onStart?: () => void }) => (
-  <section className="how-to">
-    <p>Three real charts, part of each is missing. Fill it in, then see the real data.</p>
-    <ol>
-      <li>Line (40 points): draw the rest of the line. Go over any part again to change it.</li>
-      <li>Bars (30 points): drag the top of each missing bar.</li>
-      <li>Pie (30 points): drag the handles on the edge to size the slices.</li>
+  <section className={onStart ? 'how-to-screen' : 'how-to'}>
+    {onStart && <h2>Three real charts. Half the numbers are missing.</h2>}
+    <ol className="steps">
+      {STEPS.map((s) => (
+        <li key={s.name}>
+          <span className="num">{s.pts}</span>
+          <p>
+            <strong>{s.name}</strong>
+            {s.text}
+          </p>
+        </li>
+      ))}
     </ol>
-    <p>You can lock each chart once. A new set appears every day.</p>
+    <p className={onStart ? 'muted' : undefined}>
+      Lock each chart once to see the real data. A new set goes up every day.
+    </p>
     {onStart && (
-      <button type="button" onClick={onStart}>
-        Start
+      <button type="button" className="primary" onClick={onStart}>
+        Start today's charts
       </button>
     )}
   </section>

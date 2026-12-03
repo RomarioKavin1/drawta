@@ -92,6 +92,15 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
       {cursor !== undefined && (
         <line className="cursor" x1={cursorX} x2={cursorX} y1={frame.top} y2={frame.bottom} />
       )}
+      {svgProps && values.every((v) => v === null) && joint[0] && (
+        <g className="cue" transform={`translate(${joint[0].x},${joint[0].y})`}>
+          <circle className="cue-ring" r={10} />
+          <circle className="cue-dot" r={5} />
+          <text x={14} y={-12}>
+            start here
+          </text>
+        </g>
+      )}
       {typeof cursorValue === 'number' && (
         <circle className="handle" r={6} cx={cursorX} cy={yAt(frame, chart, cursorValue)} />
       )}
@@ -214,7 +223,8 @@ export const PieLegend = ({ chart, values, ghost, crowd }: Omit<ViewProps, 'size
       {chart.labels.map((label, i) => (
         <tr key={i}>
           <th scope="row">
-            {i + 1}. {label}
+            <span className="key">{i + 1}</span>
+            {label}
           </th>
           <td>{(values[i] ?? 0).toFixed(1)}%</td>
           {ghost && <td>{(ghost[i] ?? 0).toFixed(1)}%</td>}
