@@ -58,12 +58,13 @@ export const Splash = () => {
       </header>
       <p className="tagline">Three real charts. Half the numbers are missing.</p>
       <ul className="fixtures" aria-label="Today's three charts">
-        {FIXTURES.map((f) => (
+        {FIXTURES.map((f, i) => (
           <li key={f.label} className="fixture">
             <svg viewBox="0 0 60 50" aria-hidden="true">
               {f.art}
             </svg>
             <span className="label">{f.label}</span>
+            {data?.charts[i] && <span className="title">{data.charts[i].title}</span>}
           </li>
         ))}
       </ul>

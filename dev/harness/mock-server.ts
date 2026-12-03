@@ -89,6 +89,7 @@ const handle = (path: string, body: string): Response => {
       const out: DayResponse = {
         day: DAY, charts: charts.map(publicChart), rounds: world.rounds,
         loggedIn: !world.loggedOut, streak: world.loggedOut ? 0 : 3, players: 24, shared: false, summary: summaryOf(world),
+        recent: world.loggedOut ? null : { days: 6, best: 81, average: 58, bestStreak: 4 },
       };
       return reply(out);
     }

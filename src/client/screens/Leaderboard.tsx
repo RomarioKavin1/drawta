@@ -29,7 +29,25 @@ export const Leaderboard = () => {
             {rows.map((r) => (
               <tr key={r.username} aria-current={r.username === me?.username ? 'true' : undefined}>
                 <td className="rank">{r.rank}</td>
-                <td className="name">{r.username}</td>
+                <td className="name">
+                  <span className="who">
+                    {r.avatarUrl ? (
+                      <img
+                        src={r.avatarUrl}
+                        alt=""
+                        width={28}
+                        height={28}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.visibility = 'hidden';
+                        }}
+                      />
+                    ) : (
+                      <span className="no-avatar" aria-hidden="true" />
+                    )}
+                    {r.username}
+                  </span>
+                </td>
                 <td className="pts">{r.score}</td>
               </tr>
             ))}

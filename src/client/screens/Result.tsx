@@ -61,6 +61,12 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
           ) : (
             <p className="tally">Not saved: you're logged out.</p>
           )}
+          {day.recent && day.recent.days > 1 && (
+            <p className="form-line">
+              Last 30 days: <span className="num">{day.recent.days}</span> played · best{' '}
+              <span className="num">{day.recent.best}</span> · average <span className="num">{day.recent.average}</span>
+            </p>
+          )}
           {alreadyPlayed && <p className="muted">You've played today. Here's your board.</p>}
         </div>
       </div>

@@ -217,8 +217,15 @@ button.icon {
 .innings {
   display: flex;
   gap: 4px;
-  flex: 1;
-  min-width: 0;
+  flex: 1 0 auto;
+}
+.innings + .day-plate {
+  margin-left: auto;
+}
+@media (max-width: 374px) {
+  .innings + .day-plate {
+    display: none;
+  }
 }
 .innings li {
   display: grid;
@@ -771,6 +778,28 @@ g > .slice ~ text {
 }
 .league .name {
   overflow-wrap: anywhere;
+}
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.who img,
+.no-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  background: var(--plate-edge);
+  object-fit: cover;
+}
+.form-line {
+  font-size: 0.8rem;
+  color: var(--board-ink);
+}
+.form-line .num {
+  font-size: 1rem;
+  color: var(--chalk);
 }
 .me-line {
   font-size: 0.9rem;
