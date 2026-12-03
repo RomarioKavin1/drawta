@@ -55,11 +55,21 @@ const pinned = (charts: readonly Chart[], id: string): DayChart => {
   return { chart, hidden: hiddenIndexes(chart, 0) };
 };
 
+/** Charts that belong to a pinned day never come up again on a shuffled day. */
+const unpinned = (bank: Bank, charts: readonly Chart[]): readonly Chart[] => {
+  const ids = new Set(Object.values(bank.pinned ?? {}).flat());
+  return ids.size === 0 ? charts : charts.filter((c) => !ids.has(c.id));
+};
+
 /** The three charts of a day, in ROUNDS order. Pure: same bank and day, same charts. */
 export const chartsForDay = (bank: Bank, day: number): DayChart[] => {
   const pin = bank.pinned?.[day];
   if (pin) return [pinned(bank.line, pin[0]), pinned(bank.bar, pin[1]), pinned(bank.pie, pin[2])];
-  return [pick(bank.line, 'line', day), pick(bank.bar, 'bar', day), pick(bank.pie, 'pie', day)];
+  return [
+    pick(unpinned(bank, bank.line), 'line', day),
+    pick(unpinned(bank, bank.bar), 'bar', day),
+    pick(unpinned(bank, bank.pie), 'pie', day),
+  ];
 };
 
 /** The range an answer is clamped to. */
@@ -114,6 +124,7 @@ export const TITLE_MAX = 120;
 export const topicOf = (title: string): string =>
   ((title.split(':')[0] ?? '').split(',')[0] ?? '')
     .replace(/\s+(in|since|from|by month in)\s+(19|20)\d\d\b.*$/, '')
+    .replace(/\s+(given to babies|per year|by month|by season)\b.*$/, '')
     .replace(/\s*\b(19|20)\d\d$/, '')
     .trim();
 

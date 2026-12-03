@@ -11,16 +11,29 @@ describe('the real bank', () => {
     }
   });
 
+  const pinnedIds = [...new Set(Object.values(bank.pinned ?? {}).flat())];
+
+  it('never shows a chart twice in the first ninety days', () => {
+    const seen = new Set<string>();
+    for (let day = 0; day < 90; day++) {
+      for (const { chart } of chartsForDay(bank, day)) {
+        expect(seen.has(chart.id), `${chart.id} again on day ${day}`).toBe(false);
+        seen.add(chart.id);
+      }
+    }
+  });
+
   it('gives a year of days with no repeat inside a cycle, no leak and no lazy win', () => {
     const seen = new Map<string, number>();
     for (let day = 0; day < 365; day++) {
       const charts = chartsForDay(bank, day);
       expect(charts.map((c) => c.chart.kind)).toEqual(['line', 'bar', 'pie']);
       for (const { chart, hidden } of charts) {
-        const size = bank[chart.kind].length;
+        // Shuffled days draw from the charts no pinned day uses.
+        const size = bank[chart.kind].length - pinnedIds.filter((id) => bank[chart.kind].some((c) => c.id === id)).length;
         const last = seen.get(chart.id);
         // Pinned days kept their charts when the bank changed; those may come round once more.
-        if (last !== undefined && !bank.pinned?.[last]) {
+        if (last !== undefined && !bank.pinned?.[last] && !bank.pinned?.[day]) {
           expect(Math.floor(day / size)).not.toBe(Math.floor(last / size));
         }
         if (!bank.pinned?.[day] || last === undefined) seen.set(chart.id, day);
