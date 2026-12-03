@@ -1540,21 +1540,11 @@ g > .slice ~ text {
     0 8px 16px rgb(120 60 85 / 0.2);
 }
 .wordmark .letters > .glaze {
-  color: transparent;
-  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.65) 45%, transparent 60%) no-repeat,
-    linear-gradient(170deg, #f6ab90 0%, var(--coral) 55%, var(--coral-deep) 100%);
-  background-size: 250% 100%, 100% 100%;
-  background-position: 150% 0, 0 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: none;
-  filter: drop-shadow(0 2px 0 rgb(255 255 255 / 0.8)) drop-shadow(0 6px 10px rgb(217 105 74 / 0.22));
-  animation: sheen-sweep 1600ms var(--ease) 500ms both;
-}
-@keyframes sheen-sweep {
-  from {
-    background-position: -60% 0, 0 0;
-  }
+  color: var(--coral);
+  text-shadow:
+    -1px -1px 0 rgb(255 255 255 / 0.6),
+    0 2px 0 rgb(255 255 255 / 0.8),
+    0 6px 12px rgb(217 105 74 / 0.25);
 }
 .wordmark .underline {
   width: 100%;
@@ -1584,9 +1574,7 @@ g > .slice ~ text {
   line-height: 1;
 }
 .wordmark.small .letters > .glaze {
-  animation: none;
-  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.7));
-  text-shadow: none;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
 }
 .wordmark.small .letters > span {
   text-shadow: 0 1px 0 rgb(255 255 255 / 0.7);
