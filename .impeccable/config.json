@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "var(--spring)",
+        "createdAt": "2026-12-03T12:36:00.953Z",
+        "reason": "user pinned 'soft clay fluid motion' (squash and spring) for the claymorphism redesign"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "var(--squish)",
+        "createdAt": "2026-12-03T12:36:00.973Z",
+        "reason": "user pinned 'soft clay fluid motion' (squash and spring) for the claymorphism redesign"
+      }
+    ]
+  }
+}

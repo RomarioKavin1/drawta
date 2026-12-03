@@ -15,7 +15,7 @@ const verdict = (score: number, max: number): string => {
 
 type RevealProps = { chart: PublicChart; result: RoundResult; last: boolean; onNext: () => void };
 
-/** The real numbers go up over the player's chalk, then the score plate is hung. */
+/** Fired: the real numbers glaze over the player's clay, then the score tag is pressed in. */
 export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
   const { answer, truth, crowd, score, max, round } = result;
   const t = useTween(1200, 400);
@@ -25,14 +25,14 @@ export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
   return (
     <section className="reveal">
       <ChartHeader chart={chart} />
-      <ChartBox>
+      <ChartBox kiln={!done}>
         {(size) => <StaticView chart={chart} size={size} values={values} ghost={answer} crowd={mean} />}
       </ChartBox>
       {round === 'pie' && <PieLegend chart={chart} values={values} ghost={answer} crowd={mean} />}
       <div className="score-row" role="status">
         {done && (
           <>
-            <span className="plate score-plate hang">
+            <span className="plate score-plate stamp">
               {score}
               <small>/{max}</small>
             </span>
@@ -49,7 +49,7 @@ export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
       </p>
       <footer className="actions single">
         <button type="button" className="primary" disabled={!done} onClick={onNext}>
-          {last ? 'Full time' : 'Next chart'}
+          {last ? 'See your shelf' : 'Next chart'}
         </button>
       </footer>
     </section>

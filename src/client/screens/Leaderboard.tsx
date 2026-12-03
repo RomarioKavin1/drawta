@@ -13,7 +13,7 @@ export const Leaderboard = () => {
     <>
       <p className="muted">Day {day}, best totals so far.</p>
       {rows.length === 0 ? (
-        <p>Nobody has finished today's charts yet. Be the first on the board.</p>
+        <p>Nobody has finished today's charts yet. Be the first on the table.</p>
       ) : (
         <table className="league">
           <thead>

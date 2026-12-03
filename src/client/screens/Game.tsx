@@ -5,7 +5,7 @@ import { chartOf, summaryOf } from '../lib/gameState';
 import { useGame } from '../lib/useGame';
 import { About } from './About';
 import { HowTo } from './HowTo';
-import { ChalkDefs, CloseIcon, HelpIcon, InfoIcon } from './Icons';
+import { ClayDefs, CloseIcon, HelpIcon, InfoIcon } from './Icons';
 import { Leaderboard } from './Leaderboard';
 import { Previous } from './Previous';
 import { Result } from './Result';
@@ -70,7 +70,7 @@ export const Game = () => {
 
   return (
     <main className="game" data-phase={phase}>
-      <ChalkDefs />
+      <ClayDefs />
       <header className="top-bar">
         {inRound ? (
           <ol className="innings" aria-label="Rounds">

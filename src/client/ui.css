@@ -1,50 +1,66 @@
 /*
- * drawta: a hand-hung stadium scoreboard. Painted green board, enamel number plates,
- * chalk for what the player draws, amber only for the truth, "now" and the main action.
+ * drawta: a pastel pottery studio. Every surface is soft clay; the player's guess is
+ * unfired bisque, Fire puts it in the kiln, and the truth comes out in coral glaze.
  * Never set touch-action or overscroll-behavior here: the splash runs inline in the feed.
  * The game's charts set their own (usePointerDrag).
  */
 @font-face {
-  font-family: 'Board';
-  src: url('@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2')
-    format('woff2-variations');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Stencil';
-  src: url('@fontsource-variable/big-shoulders-stencil-display/files/big-shoulders-stencil-display-latin-wght-normal.woff2')
-    format('woff2-variations');
-  font-weight: 100 900;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Plate';
-  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-family: 'Clay';
+  src: url('@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 800;
   font-display: swap;
 }
 
 :root {
-  --board: #17402f;
-  --board-deep: #10301f;
-  --board-line: #2b5a45;
-  --board-ink: #c3d4c8;
-  --plate: #e8ece5;
-  --plate-edge: #c9d0c6;
-  --plate-ink: #12261b;
-  --plate-ink-soft: #3f5a4a;
-  --chalk: #f4f6f0;
-  --amber: #f5b21d;
-  --amber-deep: #d48e06;
-  --amber-ink: #2b1b00;
+  /* Studio */
+  --studio: #f6e8e3;
+  --studio-deep: #ecd8d1;
+  --slab: #fbf3ee;
+  --ink: #4a3045;
+  --ink-soft: #77586e;
+  /* The restricted glaze set */
+  --celadon: #bfe3cf;
+  --sky: #c7d8f6;
+  --lilac: #ddcdf3;
+  --butter: #f6e2a6;
+  --bisque: #e9cdbb;
+  --bisque-deep: #b98d76;
+  /* Kiln coral: the truth and the one primary action */
+  --coral: #f08a68;
+  --coral-deep: #d9694a;
+  --coral-ink: #4a1c0e;
+  --crowd: #6f8fc8;
+
+  /* Clay light: highlight from the top left, shade bottom right, a soft long drop. */
+  --puff:
+    inset 3px 3px 6px rgb(255 255 255 / 0.7),
+    inset -5px -6px 12px rgb(110 55 80 / 0.14),
+    0 12px 24px -10px rgb(120 60 85 / 0.38),
+    0 2px 5px rgb(120 60 85 / 0.1);
+  --puff-lift:
+    inset 3px 3px 6px rgb(255 255 255 / 0.7),
+    inset -5px -6px 12px rgb(110 55 80 / 0.14),
+    0 18px 30px -12px rgb(120 60 85 / 0.42),
+    0 3px 7px rgb(120 60 85 / 0.12);
+  --puff-pressed:
+    inset 4px 5px 10px rgb(110 55 80 / 0.2),
+    inset -2px -2px 6px rgb(255 255 255 / 0.55),
+    0 2px 4px rgb(120 60 85 / 0.12);
+  --recess:
+    inset 5px 6px 12px rgb(120 60 85 / 0.13),
+    inset -5px -5px 12px rgb(255 255 255 / 0.85);
+
+  --r-s: 14px;
+  --r-m: 22px;
+  --r-l: 32px;
   --unit: 8px;
-  --rail: 52px;
-  --num: 'Board', 'Arial Narrow', sans-serif;
-  --stencil: 'Stencil', 'Board', 'Arial Narrow', sans-serif;
-  --word: 'Plate', system-ui, sans-serif;
+  --rail: 56px;
+  --face: 'Clay', ui-rounded, system-ui, sans-serif;
+  /* Springs: clay overshoots a little and settles. */
+  --spring: linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1);
+  --squish: linear(0, 0.5 10%, 1.18 30%, 0.94 52%, 1.03 70%, 1);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -57,21 +73,21 @@ body,
 }
 body {
   margin: 0;
-  font: 500 16px/1.35 var(--word);
-  color: var(--chalk);
-  background: var(--board);
-  /* The painted board: faint horizontal planks. */
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0 63px,
-    rgb(0 0 0 / 0.12) 63px 64px
-  );
+  overflow-x: clip;
+  font: 500 16px/1.4 var(--face);
+  color: var(--ink);
+  background-color: var(--studio);
+  /* Studio light falling from the top left onto the plaster. */
+  background-image:
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgb(221 205 243 / 0.45), transparent 70%);
+  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
 ::selection {
-  background: var(--amber);
-  color: var(--amber-ink);
+  background: var(--lilac);
+  color: var(--ink);
 }
 h1,
 h2,
@@ -85,6 +101,7 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  letter-spacing: -0.01em;
 }
 ul,
 ol {
@@ -92,89 +109,87 @@ ol {
   list-style: none;
 }
 :focus-visible {
-  outline: 3px solid var(--amber);
-  outline-offset: 2px;
+  outline: 3px solid var(--crowd);
+  outline-offset: 3px;
 }
 
-/* ---------- Plates: the one module everything snaps to ---------- */
+/* ---------- Clay pieces: the one material everything is made of ---------- */
 
 .plate,
 button {
-  font: 700 1rem/1 var(--word);
-  color: var(--plate-ink);
-  background-color: var(--plate);
-  border: 1px solid var(--plate-edge);
-  border-radius: 3px;
-  box-shadow:
-    0 2px 5px rgb(0 0 0 / 0.38),
-    inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-/* Four bolts, one in each corner of every plate. */
-.plate,
-button {
-  --bolt: var(--plate-ink-soft);
-  background-image:
-    radial-gradient(circle at 6px 6px, var(--bolt) 0 1.4px, transparent 2px),
-    radial-gradient(circle at calc(100% - 6px) 6px, var(--bolt) 0 1.4px, transparent 2px),
-    radial-gradient(circle at 6px calc(100% - 6px), var(--bolt) 0 1.4px, transparent 2px),
-    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), var(--bolt) 0 1.4px, transparent 2px);
+  font: 700 1rem/1 var(--face);
+  color: var(--ink);
+  background-color: var(--slab);
+  border: 0;
+  border-radius: var(--r-m);
+  box-shadow: var(--puff);
 }
 button {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 calc(var(--unit) * 2.5);
+  min-height: 48px;
+  min-width: 48px;
+  padding: 2px calc(var(--unit) * 2.5) 0;
   cursor: pointer;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-size: 0.86rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.005em;
   transition:
-    transform 160ms var(--ease),
-    box-shadow 160ms var(--ease),
-    background-color 160ms var(--ease);
+    transform 520ms var(--spring),
+    box-shadow 260ms var(--ease),
+    background-color 260ms var(--ease);
 }
 button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow:
-    0 4px 9px rgb(0 0 0 / 0.4),
-    inset 0 1px 0 rgb(255 255 255 / 0.7);
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: var(--puff-lift);
 }
+/* A press squashes the clay: wider and lower, sunk into its own shadow. */
 button:active:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.4),
-    inset 0 1px 0 rgb(255 255 255 / 0.5);
+  transform: scale(1.04, 0.92);
+  box-shadow: var(--puff-pressed);
+  transition-duration: 90ms;
 }
 button:disabled {
   cursor: default;
-  color: rgb(18 38 27 / 0.45);
-  background-color: #b8c2b9;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4);
+  color: rgb(74 48 69 / 0.42);
+  background-color: var(--studio-deep);
+  box-shadow: var(--recess);
 }
 button.primary {
-  color: var(--amber-ink);
-  background-color: var(--amber);
-  border-color: var(--amber-deep);
-  --bolt: rgb(43 27 0 / 0.55);
+  color: var(--coral-ink);
+  background-color: var(--coral);
+  box-shadow:
+    inset 3px 3px 7px rgb(255 230 215 / 0.75),
+    inset -5px -7px 14px rgb(140 40 20 / 0.22),
+    0 14px 26px -10px rgb(217 105 74 / 0.6),
+    0 2px 5px rgb(140 40 20 / 0.14);
+}
+button.primary:active:not(:disabled) {
+  box-shadow:
+    inset 5px 6px 12px rgb(140 40 20 / 0.28),
+    inset -2px -2px 6px rgb(255 230 215 / 0.5),
+    0 2px 4px rgb(140 40 20 / 0.14);
 }
 button.primary:disabled {
-  color: rgb(43 27 0 / 0.5);
-  background-color: #b99a54;
+  color: rgb(74 28 14 / 0.45);
+  background-color: #efc3b3;
+  box-shadow: var(--recess);
 }
-/* Quiet buttons painted straight onto the board. */
+/* Quiet buttons: pressed into the studio wall, no piece of their own. */
 button.painted {
-  color: var(--chalk);
+  color: var(--ink);
   background: none;
-  border-color: transparent;
   box-shadow: none;
   padding: 0 calc(var(--unit) * 1.25);
 }
 button.painted:hover:not(:disabled) {
-  background: rgb(255 255 255 / 0.08);
-  box-shadow: none;
+  background: rgb(255 255 255 / 0.5);
+  box-shadow: var(--puff);
 }
 button.icon {
   padding: 0;
   width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
 }
 .icon svg {
   display: block;
@@ -182,24 +197,12 @@ button.icon {
 }
 
 .num {
-  font-family: var(--num);
+  font-family: var(--face);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
 }
 .muted {
-  color: var(--board-ink);
-}
-/* Numbers hung on plates are stencil-cut, like a real scoreboard's. */
-.plate .num,
-.innings .num,
-.score-plate,
-.day-plate,
-.splash-head .plate,
-.league .rank,
-.league .pts,
-.league .streak {
-  font-family: var(--stencil);
+  color: var(--ink-soft);
 }
 .state {
   display: grid;
@@ -209,6 +212,14 @@ button.icon {
   flex: 1;
   padding: calc(var(--unit) * 3);
   text-align: center;
+}
+.state .day-plate {
+  animation: breathe 1.6s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    transform: scale(1.05, 0.96);
+  }
 }
 
 /* ---------- Game shell ---------- */
@@ -220,22 +231,38 @@ button.icon {
   max-width: 720px;
   margin: 0 auto;
   padding: var(--unit) calc(var(--unit) * 1.5) calc(var(--unit) * 1.5);
-  gap: var(--unit);
+  gap: calc(var(--unit) * 1.25);
 }
 .game[data-phase='result'],
 .game[data-phase='already-played'] {
   height: auto;
   min-height: 100dvh;
 }
+/* Each screen is kneaded into place: a soft squash that springs upright. */
+.round,
+.reveal,
+.result,
+.how-to-screen,
+.state {
+  animation: knead 640ms var(--spring) both;
+  transform-origin: 50% 100%;
+}
+@keyframes knead {
+  from {
+    transform: scale(1.03, 0.95);
+    opacity: 0.4;
+  }
+}
 .top-bar {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   min-height: var(--rail);
 }
+/* Three pebbles, one per chart: the one being shaped is coral. */
 .innings {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   flex: 1 0 auto;
 }
 .innings + .day-plate {
@@ -248,46 +275,55 @@ button.icon {
 }
 .innings li {
   display: grid;
-  grid-template-rows: auto auto;
   justify-items: center;
   align-content: center;
-  min-width: 44px;
-  height: 44px;
-  padding: 0 6px;
-  border: 1px solid var(--board-line);
-  border-radius: 3px;
-  color: var(--board-ink);
-  background: var(--board-deep);
+  min-width: 48px;
+  height: 46px;
+  padding: 2px 7px 0;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  background: var(--studio-deep);
+  box-shadow: var(--recess);
+  transition:
+    background-color 300ms var(--ease),
+    transform 600ms var(--spring);
 }
 .innings .label {
-  font: 700 0.58rem/1 var(--word);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
 }
 .innings .num {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1;
 }
 .innings .num.max {
-  font-size: 1rem;
-  opacity: 0.75;
+  font-size: 0.95rem;
+  opacity: 0.8;
 }
 .innings li[aria-current='step'] {
-  color: var(--amber-ink);
-  background: var(--amber);
-  border-color: var(--amber-deep);
+  color: var(--coral-ink);
+  background: var(--coral);
+  box-shadow: var(--puff);
+  transform: scale(1.06);
 }
 .innings li.done {
-  color: var(--plate-ink);
-  background: var(--plate);
-  border-color: var(--plate-edge);
+  color: var(--ink);
+  box-shadow: var(--puff);
+}
+.innings li.done:nth-child(1) {
+  background: var(--celadon);
+}
+.innings li.done:nth-child(2) {
+  background: var(--sky);
+}
+.innings li.done:nth-child(3) {
+  background: var(--lilac);
 }
 .day-plate {
-  font-family: var(--num);
   font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.02em;
-  padding: 0 4px;
+  font-size: 1.3rem;
+  padding: 0 6px;
   white-space: nowrap;
 }
 
@@ -303,32 +339,34 @@ button.icon {
 }
 .chart-header {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 .chart-header h2 {
-  font: 800 clamp(1.3rem, 5vw, 1.8rem) / 1.02 var(--num);
-  letter-spacing: 0.005em;
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.1;
 }
 .title-plate {
   justify-self: start;
-  padding: 7px 16px 5px;
-  text-transform: none;
+  padding: 9px 18px 7px;
+  background: var(--butter);
 }
 .chart-header p {
-  font-size: 0.78rem;
-  color: var(--board-ink);
+  padding-left: 6px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
 }
 .chart-header .source {
-  font-size: 0.7rem;
+  font-size: 0.74rem;
 }
+/* The slab: a recessed clay tray the chart is worked on. */
 .chart-box {
   position: relative;
   flex: 1;
   min-height: 200px;
-  border: 1px solid var(--board-line);
-  border-radius: 4px;
-  background: var(--board-deep);
-  box-shadow: inset 0 2px 10px rgb(0 0 0 / 0.35);
+  border-radius: var(--r-m);
+  background: var(--slab);
+  box-shadow: var(--recess);
   overflow: hidden;
 }
 .chart-box-small {
@@ -336,97 +374,122 @@ button.icon {
   height: 200px;
   min-height: 0;
 }
+/* Fired: the slab glows kiln-hot, then cools as the glaze sets. */
+.chart-box.kiln {
+  animation: kiln 1.5s var(--ease) both;
+}
+@keyframes kiln {
+  0% {
+    box-shadow:
+      var(--recess),
+      inset 0 0 0 0 rgb(240 138 104 / 0);
+  }
+  30% {
+    box-shadow:
+      var(--recess),
+      inset 0 0 60px 6px rgb(240 138 104 / 0.55);
+  }
+  100% {
+    box-shadow:
+      var(--recess),
+      inset 0 0 0 0 rgb(240 138 104 / 0);
+  }
+}
 .hint {
-  min-height: 1.35em;
-  font-size: 0.9rem;
-  color: var(--board-ink);
+  min-height: 1.4em;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
   text-align: center;
 }
 .hint.error {
-  color: var(--chalk);
+  color: var(--coral-ink);
   font-weight: 700;
-  text-decoration: underline wavy var(--board-ink) 1px;
+  text-decoration: underline wavy var(--coral) 1.5px;
   text-underline-offset: 4px;
 }
 .actions {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: var(--unit);
+  gap: calc(var(--unit) * 1.25);
 }
 .actions button {
-  min-height: 52px;
+  min-height: 56px;
+  border-radius: var(--r-l);
 }
 .actions.single {
   grid-template-columns: 1fr;
 }
 
-/* Score plate: hung on the board when the truth is up. */
+/* Score tag: pressed into the clay when the piece comes out of the kiln. */
 .score-row {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: calc(var(--unit) * 1.5);
-  min-height: 56px;
+  min-height: 60px;
 }
 .score-plate {
   display: inline-flex;
   align-items: baseline;
   gap: 4px;
-  padding: 6px 22px 4px;
-  font: 800 2.3rem/1 var(--num);
-  transform-origin: 50% -14px;
+  padding: 8px 22px 4px;
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 999px;
+  background: var(--slab);
+  transform-origin: 50% 100%;
 }
 .score-plate small {
   font-size: 1rem;
-  color: var(--plate-ink-soft);
+  color: var(--ink-soft);
 }
-.score-plate.hang {
-  animation: hang 900ms var(--ease) both;
+.score-plate.stamp {
+  animation: stamp 760ms var(--squish) both;
 }
-@keyframes hang {
+@keyframes stamp {
   0% {
-    transform: translateY(-22px) rotate(-9deg);
+    transform: translateY(-26px) scale(0.7, 1.25);
     opacity: 0;
   }
   35% {
+    transform: translateY(0) scale(1.22, 0.78);
     opacity: 1;
   }
-  55% {
-    transform: translateY(0) rotate(4deg);
-  }
-  78% {
-    transform: rotate(-1.5deg);
+  60% {
+    transform: scale(0.94, 1.06);
   }
   100% {
-    transform: rotate(0);
+    transform: scale(1);
   }
 }
 .tick-inside {
   paint-order: stroke;
-  stroke: var(--board-deep);
+  stroke: var(--slab);
   stroke-width: 4px;
   stroke-linejoin: round;
 }
 .verdict {
   min-height: 1.3em;
   text-align: center;
-  font: 800 1.2rem/1.1 var(--num);
-  letter-spacing: 0.02em;
-  color: var(--chalk);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ink);
 }
 .cue-ring {
   fill: none;
-  stroke: var(--amber);
-  stroke-width: 2;
+  stroke: var(--coral);
+  stroke-width: 2.5;
   transform-box: fill-box;
   transform-origin: center;
   animation: cue 1.6s var(--ease) infinite;
 }
 .cue-dot {
-  fill: var(--amber);
+  fill: var(--coral);
 }
 .cue text {
-  fill: var(--amber);
+  fill: var(--coral-ink);
+  font-weight: 800;
 }
 @keyframes cue {
   from {
@@ -434,49 +497,58 @@ button.icon {
     opacity: 1;
   }
   to {
-    transform: scale(2.2);
+    transform: scale(2.4);
     opacity: 0;
   }
 }
-
 
 /* ---------- Pie legend ---------- */
 
 .legend {
   width: 100%;
-  border-collapse: collapse;
-  font-size: 0.82rem;
+  border-collapse: separate;
+  border-spacing: 0 3px;
+  font-size: 0.86rem;
 }
 .legend th,
 .legend td {
-  padding: 3px 4px;
-  border-bottom: 1px solid var(--board-line);
+  padding: 3px 6px;
 }
 .legend th {
   text-align: left;
   font-weight: 600;
 }
 .legend thead th {
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--board-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-soft);
 }
 .legend td {
   text-align: right;
-  font: 800 1.05rem/1 var(--num);
+  font-size: 1.05rem;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 .legend .key {
-  display: inline-block;
-  min-width: 1.4em;
-  margin-right: 6px;
-  padding: 2px 4px 1px;
-  text-align: center;
-  font: 800 0.85rem/1 var(--num);
-  color: var(--plate-ink);
-  background: var(--plate);
-  border-radius: 2px;
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  margin-right: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  border-radius: 50%;
+  box-shadow: var(--puff);
+  background: var(--celadon);
+}
+.legend tbody tr:nth-child(4n + 2) .key {
+  background: var(--sky);
+}
+.legend tbody tr:nth-child(4n + 3) .key {
+  background: var(--lilac);
+}
+.legend tbody tr:nth-child(4n + 4) .key {
+  background: var(--butter);
 }
 
 /* ---------- Chart marks ---------- */
@@ -485,239 +557,311 @@ button.icon {
   display: block;
 }
 svg text {
-  font: 700 12px var(--num);
-  letter-spacing: 0.02em;
-  fill: var(--board-ink);
+  font: 700 12px var(--face);
+  fill: var(--ink-soft);
   paint-order: stroke;
-  stroke: var(--board-deep);
+  stroke: var(--slab);
   stroke-width: 3px;
 }
 .grid {
-  stroke: var(--board-line);
-  stroke-width: 1;
+  stroke: var(--studio-deep);
+  stroke-width: 1.5;
+  stroke-linecap: round;
 }
 .axis {
   fill: none;
-  stroke: var(--board-ink);
-  stroke-width: 1.5;
+  stroke: var(--ink-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
+/* What the chart already shows: plum ink, rolled smooth. */
 .series {
   fill: none;
-  stroke: var(--plate);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.answer {
-  fill: none;
-  stroke: var(--chalk);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: url(#chalk);
-}
-.ghost {
-  fill: none;
-  stroke: var(--chalk);
+  stroke: var(--ink);
   stroke-width: 3.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.92;
-  filter: url(#chalk);
+}
+/* The player's clay: a thick bisque coil. */
+.answer {
+  fill: none;
+  stroke: var(--bisque-deep);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#clay);
+}
+.ghost {
+  fill: none;
+  stroke: var(--bisque-deep);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+  filter: url(#clay);
 }
 .crowd {
   fill: none;
-  stroke: var(--board-ink);
-  opacity: 0.75;
-  stroke-width: 3;
-  stroke-dasharray: 0.1 7;
+  stroke: var(--crowd);
+  opacity: 0.85;
+  stroke-width: 3.5;
+  stroke-dasharray: 0.1 8;
   stroke-linecap: round;
 }
 .cursor {
-  stroke: var(--amber);
-  stroke-width: 1.5;
-  stroke-dasharray: 3 4;
+  stroke: var(--coral);
+  stroke-width: 2;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
 }
 .draw-area {
-  fill: rgb(255 255 255 / 0.035);
-  stroke: rgb(244 246 240 / 0.38);
-  stroke-dasharray: 4 5;
+  fill: rgb(233 205 187 / 0.16);
+  stroke: rgb(185 141 118 / 0.5);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+  rx: 12px;
 }
 svg .bar {
-  fill: var(--plate);
+  fill: var(--ink);
+  rx: 6px;
 }
 svg .bar-answer {
-  fill: rgb(244 246 240 / 0.06);
-  stroke: var(--chalk);
-  stroke-width: 3;
-  filter: url(#chalk);
+  fill: var(--bisque);
+  stroke: var(--bisque-deep);
+  stroke-width: 2;
+  filter: url(#clay);
 }
 .slice {
-  fill: var(--board-line);
-  stroke: var(--board-deep);
-  stroke-width: 2;
+  fill: var(--celadon);
+  stroke: var(--slab);
+  stroke-width: 3;
+  stroke-linejoin: round;
 }
-.slice-odd {
-  fill: #23503d;
+g:nth-of-type(4n + 2) > .slice {
+  fill: var(--sky);
+}
+g:nth-of-type(4n + 3) > .slice {
+  fill: var(--lilac);
+}
+g:nth-of-type(4n + 4) > .slice {
+  fill: var(--butter);
 }
 g > .slice ~ text {
   font-size: 16px;
-  fill: var(--chalk);
+  font-weight: 800;
+  fill: var(--ink);
+  stroke: none;
 }
 .handle {
-  fill: var(--amber);
-  stroke: var(--amber-ink);
-  stroke-width: 2;
+  fill: var(--coral);
+  stroke: var(--slab);
+  stroke-width: 3;
   cursor: grab;
+  filter: url(#glaze);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 420ms var(--spring);
+}
+.handle:hover {
+  transform: scale(1.15);
+}
+.handle:active {
+  cursor: grabbing;
+  transform: scale(1.3, 1.1);
 }
 
-/* The truth is amber: in the reveal it is what moves, in the result what stays. */
+/* The truth is coral glaze: in the reveal it is what pours in, in the result what stays. */
 :is(.reveal, .sub-score) .answer {
-  stroke: var(--amber);
-  filter: none;
+  stroke: var(--coral);
+  stroke-width: 5;
+  filter: url(#glaze);
 }
 :is(.reveal, .sub-score) svg .bar-answer {
-  fill: var(--amber);
-  stroke: var(--amber-deep);
+  fill: var(--coral);
+  stroke: var(--coral-deep);
   stroke-width: 1;
   filter: none;
 }
-:is(.reveal, .sub-score) .slice {
-  fill: var(--amber);
-  stroke: var(--board-deep);
+:is(.reveal, .sub-score) .slice,
+:is(.reveal, .sub-score) g:nth-of-type(n) > .slice {
+  fill: var(--coral);
+  stroke: var(--slab);
+  filter: none;
 }
-:is(.reveal, .sub-score) .slice-odd {
-  fill: var(--amber-deep);
+:is(.reveal, .sub-score) g:nth-of-type(even) > .slice {
+  fill: #f6a98d;
 }
 :is(.reveal, .sub-score) g > .slice ~ text {
-  fill: var(--amber-ink);
-  stroke: none;
+  fill: var(--coral-ink);
 }
 
-/* ---------- Result: the board at full time ---------- */
+/* ---------- Result: the shelf of the day ---------- */
 
 .result {
   display: grid;
-  gap: calc(var(--unit) * 2);
-  padding-bottom: calc(var(--unit) * 2);
+  gap: calc(var(--unit) * 2.25);
+  padding-bottom: calc(var(--unit) * 3);
 }
 .full-time {
   display: grid;
-  gap: calc(var(--unit) * 1.5);
-  padding: calc(var(--unit) * 1.5);
-  border: 1px solid var(--board-line);
-  border-radius: 4px;
-  background: var(--board-deep);
+  gap: calc(var(--unit) * 2);
+  padding: calc(var(--unit) * 2);
+  border-radius: var(--r-l);
+  background: var(--studio-deep);
+  box-shadow: var(--recess);
 }
 .linescore {
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.35fr;
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr) 1.25fr;
+  align-items: end;
+  gap: 8px;
 }
 .linescore li {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 4px;
+  gap: 2px;
   padding: 12px 4px 8px;
+  animation: knead 700ms var(--spring) both;
+}
+.linescore li:nth-child(1) {
+  background: var(--celadon);
+}
+.linescore li:nth-child(2) {
+  background: var(--sky);
+  animation-delay: 80ms;
+}
+.linescore li:nth-child(3) {
+  background: var(--lilac);
+  animation-delay: 160ms;
 }
 .linescore .label {
-  font: 700 0.62rem/1 var(--word);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--plate-ink-soft);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-soft);
 }
 .linescore .num {
-  font-size: clamp(1.7rem, 8vw, 2.3rem);
-  line-height: 0.9;
+  font-size: clamp(1.5rem, 7vw, 2.1rem);
+  line-height: 0.95;
 }
 .linescore .num small {
   font-size: 0.5em;
-  color: var(--plate-ink-soft);
+  color: var(--ink-soft);
 }
+/* The total: a round coral medallion, the one piece fired hardest. */
 .linescore .total-plate {
-  color: var(--amber-ink);
-  background-color: var(--amber);
-  border-color: var(--amber-deep);
-  --bolt: rgb(43 27 0 / 0.55);
+  justify-self: center;
+  width: 100%;
+  max-width: 104px;
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--coral-ink);
+  background: var(--coral);
+  box-shadow:
+    inset 4px 4px 9px rgb(255 230 215 / 0.75),
+    inset -6px -8px 16px rgb(140 40 20 / 0.24),
+    0 16px 28px -10px rgb(217 105 74 / 0.6);
+  animation: stamp 820ms var(--squish) 240ms both;
 }
 .linescore .total-plate .label {
-  color: var(--amber-ink);
+  color: var(--coral-ink);
 }
 .linescore .total-plate .num {
-  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
 }
 .full-time-facts {
   display: grid;
   gap: 6px;
+  padding: 0 4px;
 }
 .full-time-facts .beats {
-  font: 800 1.45rem/1.05 var(--num);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 .tally {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--board-ink);
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
-.tally svg {
+.pots {
   flex: none;
+  overflow: visible;
+}
+.pots g {
+  transform-box: fill-box;
+  animation: pot 600ms var(--spring) both;
+}
+@keyframes pot {
+  from {
+    transform: translateY(8px) scale(1.2, 0.6);
+    opacity: 0;
+  }
 }
 .sub-scores {
   display: grid;
-  gap: var(--unit);
+  gap: calc(var(--unit) * 1.5);
 }
 .sub-score {
   display: grid;
-  gap: 6px;
-  padding: var(--unit) calc(var(--unit) * 1.5) calc(var(--unit) * 1.5);
-  border-top: 1px solid var(--board-line);
+  gap: 8px;
+  padding: calc(var(--unit) * 1.5);
+  border-radius: var(--r-l);
+  background: rgb(255 255 255 / 0.4);
+  box-shadow: var(--puff);
 }
 .sub-score h3 {
-  font: 700 0.95rem/1.2 var(--word);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
 }
 .key-line {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 14px;
-  font-size: 0.75rem;
-  color: var(--board-ink);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
 }
 .key-line span::before {
   content: '';
   display: inline-block;
   width: 18px;
-  height: 0;
+  height: 5px;
   margin-right: 6px;
   vertical-align: middle;
-  border-top: 3px solid var(--amber);
+  border-radius: 999px;
+  background: var(--coral);
 }
 .key-line .you::before {
-  border-top: 3px solid var(--chalk);
+  background: var(--bisque-deep);
 }
 .key-line .all::before {
-  border-top: 3px dotted var(--board-ink);
+  background: radial-gradient(circle, var(--crowd) 0 2px, transparent 2.5px) 0 50% / 6px 5px repeat-x;
 }
 .result-actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--unit);
+  gap: calc(var(--unit) * 1.25);
 }
 .result-actions > :first-child {
   grid-column: 1 / -1;
 }
 .result-actions button {
   width: 100%;
+  min-height: 54px;
 }
 .next-day {
   text-align: center;
-  font-size: 0.85rem;
-  color: var(--board-ink);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
 }
 .next-day .num {
-  font-size: 1.1rem;
-  color: var(--chalk);
+  font-size: 1.15rem;
+  color: var(--ink);
 }
 .confirm {
   display: grid;
@@ -726,94 +870,108 @@ g > .slice ~ text {
 }
 .confirm p {
   grid-column: 1 / -1;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 .notice {
-  padding: var(--unit) calc(var(--unit) * 1.5);
-  border: 1px dashed var(--board-line);
-  border-radius: 4px;
-  font-size: 0.88rem;
+  padding: var(--unit) calc(var(--unit) * 1.75);
+  border-radius: var(--r-m);
+  background: var(--butter);
+  box-shadow: var(--puff);
+  font-size: 0.9rem;
 }
 
-/* ---------- Sheets: a plate swung down over the board ---------- */
+/* ---------- Sheets: a soft slab that flops down and settles ---------- */
 
 .sheet {
-  width: min(600px, calc(100% - 16px));
+  width: min(600px, calc(100% - 20px));
   max-height: min(86dvh, 720px);
   padding: 0;
-  color: var(--plate-ink);
-  background: var(--plate);
-  border: 1px solid var(--plate-edge);
-  border-radius: 6px;
-  box-shadow: 0 18px 40px rgb(0 0 0 / 0.55);
+  color: var(--ink);
+  background: var(--slab);
+  border: 0;
+  border-radius: var(--r-l);
+  box-shadow:
+    inset 3px 3px 8px rgb(255 255 255 / 0.8),
+    0 30px 60px -20px rgb(90 40 70 / 0.5);
   overflow: auto;
 }
 .sheet[open] {
-  animation: drop 420ms var(--ease) both;
+  animation: flop 620ms var(--spring) both;
+  transform-origin: 50% 0;
 }
-@keyframes drop {
+@keyframes flop {
   from {
-    transform: translateY(-16px);
+    transform: translateY(-30px) scale(0.94, 1.06);
     opacity: 0;
   }
 }
 .sheet::backdrop {
-  background: rgb(8 24 16 / 0.7);
+  background: rgb(74 48 69 / 0.35);
 }
 .sheet > header {
   position: sticky;
   top: 0;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 8px 8px 16px;
-  background: var(--plate);
-  border-bottom: 2px solid var(--plate-ink);
+  padding: 12px 12px 10px 20px;
+  background: var(--slab);
 }
 .sheet h2 {
-  font: 800 1.6rem/1 var(--num);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
 }
 .sheet-body {
-  padding: 12px 16px 20px;
+  padding: 4px 20px 24px;
   display: grid;
-  gap: 12px;
+  gap: 14px;
 }
 .sheet .icon {
-  box-shadow: none;
-  background-image: none;
-  border-color: transparent;
+  background: var(--studio);
+  box-shadow: var(--puff);
 }
 .sheet .muted {
-  color: var(--plate-ink-soft);
+  color: var(--ink-soft);
 }
 .sheet h3 {
-  font: 800 1.3rem/1.1 var(--num);
-  color: var(--plate-ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 /* League table */
 .league {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0 4px;
 }
 .league td,
 .league th {
-  padding: 6px 4px;
-  border-bottom: 1px solid var(--plate-edge);
+  padding: 8px 6px;
   text-align: left;
 }
+.league tbody td:first-child {
+  border-radius: var(--r-s) 0 0 var(--r-s);
+}
+.league tbody td:last-child {
+  border-radius: 0 var(--r-s) var(--r-s) 0;
+}
+.league tbody tr td {
+  background: var(--studio);
+}
 .league thead th {
-  font: 700 0.66rem/1 var(--word);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--plate-ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-soft);
 }
 .league .rank,
 .league .pts,
 .league .streak {
   width: 3em;
   font-weight: 800;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -824,10 +982,10 @@ g > .slice ~ text {
   text-align: right;
 }
 .league .streak {
-  color: var(--plate-ink-soft);
+  color: var(--ink-soft);
 }
 .league tr[aria-current='true'] td {
-  background: var(--plate-edge);
+  background: var(--lilac);
   font-weight: 700;
 }
 .league .name {
@@ -835,6 +993,9 @@ g > .slice ~ text {
   width: 100%;
 }
 .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
 }
 .who > :last-child {
@@ -842,80 +1003,85 @@ g > .slice ~ text {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.who {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
 .who img,
 .no-avatar {
   flex: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 3px;
-  background: var(--plate-edge);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: var(--puff);
   object-fit: cover;
 }
 .form-line {
-  font-size: 0.8rem;
-  color: var(--board-ink);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
 }
 .form-line .num {
-  font-size: 1rem;
-  color: var(--chalk);
+  font-size: 1.05rem;
+  color: var(--ink);
 }
 .me-line {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 /* How to play, About, Previous */
 .steps {
   display: grid;
-  gap: 10px;
+  gap: 12px;
 }
 .steps li {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: 48px 1fr;
   gap: 12px;
-  align-items: start;
+  align-items: center;
 }
 .steps .num {
   display: grid;
   place-items: center;
-  height: 44px;
-  font-size: 1.5rem;
-  color: var(--plate);
-  background: var(--board);
-  border-radius: 3px;
+  height: 48px;
+  padding-top: 3px;
+  font-size: 1.3rem;
+  border-radius: 50%;
+  box-shadow: var(--puff);
+  background: var(--celadon);
+}
+.steps li:nth-child(2) .num {
+  background: var(--sky);
+}
+.steps li:nth-child(3) .num {
+  background: var(--lilac);
 }
 .steps strong {
   display: block;
+  font-weight: 800;
 }
 .credits li {
   display: grid;
-  gap: 4px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--plate-edge);
+  gap: 6px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: var(--r-m);
+  background: var(--studio);
 }
 .credits button {
   justify-self: start;
-  min-height: 36px;
+  min-height: 40px;
 }
 .previous {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 .previous button {
   width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  text-transform: none;
-  font-size: 0.95rem;
-  padding: 0 14px 0 20px;
+  font-size: 1rem;
+  padding: 2px 18px 0 20px;
 }
 .previous .num {
-  font-size: 1.35rem;
+  font-size: 1.3rem;
 }
 
 /* How-to as the first screen */
@@ -927,14 +1093,13 @@ g > .slice ~ text {
   padding: calc(var(--unit) * 2) var(--unit);
 }
 .how-to-screen h2 {
-  font: 800 2.4rem/0.95 var(--num);
-}
-.how-to-screen .steps .num {
-  color: var(--plate-ink);
-  background: var(--plate);
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.02;
 }
 .how-to-screen button {
-  min-height: 56px;
+  min-height: 60px;
+  border-radius: var(--r-l);
 }
 
 /* ---------- Feed card (inline, taps only) ---------- */
@@ -956,22 +1121,37 @@ g > .slice ~ text {
   gap: var(--unit);
 }
 .wordmark {
-  font: 900 clamp(2.4rem, 11vw, 3.4rem) / 0.85 var(--num);
-  letter-spacing: -0.01em;
-}
-.splash-head .plate {
-  padding: 9px 16px 7px;
+  font-size: clamp(2.6rem, 12vw, 3.6rem);
   font-weight: 800;
-  font-size: 1.4rem;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  text-shadow:
+    0 2px 0 rgb(255 255 255 / 0.8),
+    0 8px 18px rgb(120 60 85 / 0.22);
+}
+.day-pill {
+  padding: 10px 18px 7px;
+  font-size: 1.3rem;
+  font-weight: 800;
   line-height: 1;
+  border-radius: 999px;
+  background: var(--lilac);
 }
 .tagline {
-  font: 800 clamp(1.2rem, 5.6vw, 1.6rem) / 1.05 var(--num);
+  font-size: clamp(1.15rem, 5.2vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.12;
 }
+/* The shelf: a recessed ledge holding today's three pieces. */
 .fixtures {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--unit);
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--r-l);
+  background: var(--studio-deep);
+  box-shadow: var(--recess);
 }
 .fixture {
   display: grid;
@@ -980,12 +1160,24 @@ g > .slice ~ text {
   padding: 12px 10px 10px;
   font-weight: 700;
   font-size: 0.8rem;
-  line-height: 1.15;
-  text-transform: none;
+  line-height: 1.18;
+  animation: knead 700ms var(--spring) both;
+}
+.fixture:nth-child(1) {
+  background: var(--celadon);
+}
+.fixture:nth-child(2) {
+  background: var(--sky);
+  animation-delay: 70ms;
+}
+.fixture:nth-child(3) {
+  background: var(--lilac);
+  animation-delay: 140ms;
 }
 .fixture svg {
   width: 100%;
-  max-height: 56px;
+  max-height: 52px;
+  overflow: visible;
 }
 .fixture .title {
   overflow-wrap: anywhere;
@@ -995,8 +1187,9 @@ g > .slice ~ text {
   overflow: hidden;
 }
 .splash .play {
-  min-height: 56px;
-  font-size: 1.05rem;
+  min-height: 60px;
+  font-size: 1.15rem;
+  border-radius: var(--r-l);
 }
 .splash-rail {
   display: flex;
@@ -1004,17 +1197,17 @@ g > .slice ~ text {
   align-items: center;
   gap: 14px;
   min-height: 1.3em;
-  font-size: 0.82rem;
-  color: var(--board-ink);
+  font-size: 0.86rem;
+  color: var(--ink-soft);
 }
 .splash-rail .num {
-  font-size: 1.05rem;
-  color: var(--chalk);
+  font-size: 1.1rem;
+  color: var(--ink);
 }
 .splash-rail button {
-  min-height: 32px;
+  min-height: 36px;
 }
-/* Feed cards are often short: the Play plate always stays in view. */
+/* Feed cards are often short: the Play button always stays in view. */
 @media (max-height: 480px) {
   .tagline {
     display: none;
@@ -1027,6 +1220,9 @@ g > .slice ~ text {
   .fixture svg {
     display: none;
   }
+  .fixtures {
+    padding: 8px;
+  }
   .fixture {
     padding: 8px 8px 6px;
   }
@@ -1034,7 +1230,7 @@ g > .slice ~ text {
     -webkit-line-clamp: 2;
   }
   .wordmark {
-    font-size: 2.2rem;
+    font-size: 2.3rem;
   }
 }
 
@@ -1043,7 +1239,7 @@ g > .slice ~ text {
     display: none;
   }
   .score-row {
-    min-height: 48px;
+    min-height: 52px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1053,5 +1249,8 @@ g > .slice ~ text {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+  button:active:not(:disabled) {
+    transform: none;
   }
 }

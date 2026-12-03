@@ -3,14 +3,14 @@ import { useEffect } from 'react';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 
-/** Small drawings of the three kinds of chart, half chalked in. */
+/** Small drawings of the three kinds of chart, half made. */
 const FIXTURES = [
   {
     label: 'Line',
     art: (
       <>
-        <path d="M4 40 L16 30 L26 34 L36 20" stroke="var(--plate-ink)" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <path d="M36 20 L46 26 L56 12" stroke="var(--plate-ink-soft)" strokeWidth="3" fill="none" strokeDasharray="4 4" strokeLinecap="round" />
+        <path d="M4 40 L16 30 L26 34 L36 20" stroke="var(--ink)" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M36 20 L46 26 L56 12" stroke="var(--ink-soft)" strokeWidth="3" fill="none" strokeDasharray="4 4" strokeLinecap="round" />
       </>
     ),
   },
@@ -18,10 +18,10 @@ const FIXTURES = [
     label: 'Bars',
     art: (
       <>
-        <rect x="6" y="24" width="9" height="22" fill="var(--plate-ink)" />
-        <rect x="19" y="12" width="9" height="34" fill="var(--plate-ink)" />
-        <rect x="32" y="20" width="9" height="26" fill="none" stroke="var(--plate-ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
-        <rect x="45" y="30" width="9" height="16" fill="none" stroke="var(--plate-ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
+        <rect x="6" y="24" width="9" height="22" rx="3" fill="var(--ink)" />
+        <rect x="19" y="12" width="9" height="34" rx="3" fill="var(--ink)" />
+        <rect x="32" y="20" width="9" height="26" rx="3" fill="none" stroke="var(--ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
+        <rect x="45" y="30" width="9" height="16" rx="3" fill="none" stroke="var(--ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
       </>
     ),
   },
@@ -29,10 +29,10 @@ const FIXTURES = [
     label: 'Pie',
     art: (
       <>
-        <circle cx="30" cy="26" r="20" fill="var(--plate-edge)" />
-        <path d="M30 26 L30 6 A20 20 0 0 1 49 32 Z" fill="var(--plate-ink)" />
-        <path d="M30 26 L12 37" stroke="var(--plate-ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
-        <circle cx="12" cy="37" r="3.5" fill="var(--amber)" />
+        <circle cx="30" cy="26" r="20" fill="var(--bisque)" />
+        <path d="M30 26 L30 6 A20 20 0 0 1 49 32 Z" fill="var(--ink)" />
+        <path d="M30 26 L12 37" stroke="var(--ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
+        <circle cx="12" cy="37" r="3.5" fill="var(--coral)" />
       </>
     ),
   },
@@ -54,10 +54,10 @@ export const Splash = () => {
     <main className="splash">
       <header className="splash-head">
         <h1 className="wordmark">drawta</h1>
-        <span className="plate">{data ? `Day ${data.day}` : 'Today'}</span>
+        <span className="plate day-pill">{data ? `Day ${data.day}` : 'Today'}</span>
       </header>
-      <p className="tagline">Three real charts. Half the numbers are missing.</p>
-      <ul className="fixtures" aria-label="Today's three charts">
+      <p className="tagline">Three real charts, half made. Shape the rest, then fire it.</p>
+      <ul className="fixtures shelf" aria-label="Today's three charts">
         {FIXTURES.map((f, i) => (
           <li key={f.label} className="plate fixture">
             <svg viewBox="0 0 60 50" aria-hidden="true">
@@ -68,7 +68,7 @@ export const Splash = () => {
         ))}
       </ul>
       <button type="button" className="primary play" onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>
-        {data?.played ? 'See your board' : 'Finish today\'s charts'}
+        {data?.played ? 'See your shelf' : 'Shape today\'s charts'}
       </button>
       {state.status === 'error' ? (
         <p className="splash-rail">

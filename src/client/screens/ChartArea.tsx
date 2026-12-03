@@ -13,10 +13,19 @@ export const ChartHeader = ({ chart }: { chart: PublicChart }) => (
 );
 
 /** A box sized by ui.css; draws its child once the size is known. */
-export const ChartBox = ({ small, children }: { small?: boolean; children: (size: Size) => ReactNode }) => {
+export const ChartBox = ({
+  small,
+  kiln,
+  children,
+}: {
+  small?: boolean;
+  /** True while the round is in the kiln: the slab glows, then cools. */
+  kiln?: boolean;
+  children: (size: Size) => ReactNode;
+}) => {
   const { ref, size } = useChartSize();
   return (
-    <div ref={ref} className={small ? 'chart-box chart-box-small' : 'chart-box'}>
+    <div ref={ref} className={['chart-box', small && 'chart-box-small', kiln && 'kiln'].filter(Boolean).join(' ')}>
       {size && children(size)}
     </div>
   );

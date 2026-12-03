@@ -43,7 +43,7 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
     </p>
     <footer className="actions">
       <button type="button" disabled={locking} onClick={onReset}>
-        Wipe
+        Smooth
       </button>
       <button
         type="button"
@@ -53,7 +53,7 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
           if (answer) onLock(answer);
         }}
       >
-        {locking ? 'Locking…' : 'Lock it in'}
+        {locking ? 'Firing…' : 'Fire it'}
       </button>
     </footer>
   </section>
@@ -63,7 +63,7 @@ const LineRound = (props: PlayProps) => {
   const { chart, size } = props;
   const round = useLineRound(chart, size ?? UNMEASURED);
   return (
-    <RoundFrame {...props} hint="Chalk the rest of the line, all the way to the right." answer={round.answer} onReset={round.reset}>
+    <RoundFrame {...props} hint="Draw the rest of the line, all the way to the right." answer={round.answer} onReset={round.reset}>
       {size && (
         <LineView chart={chart} size={size} values={round.values} cursor={round.cursor} svgProps={round.svgProps} />
       )}
@@ -95,7 +95,7 @@ const PieRound = (props: PlayProps) => {
   return (
     <RoundFrame
       {...props}
-      hint="Drag the amber pegs to size the slices."
+      hint="Drag the coral pegs to size the slices."
       answer={round.answer}
       onReset={round.reset}
       legend={<PieLegend chart={chart} values={round.values} />}

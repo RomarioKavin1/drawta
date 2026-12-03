@@ -4,7 +4,7 @@ import { ROUNDS, type ChartKind, type DayResponse, type DaySummary, type RoundRe
 import { chartOf } from '../lib/gameState';
 import { PieLegend, StaticView } from '../rounds/views';
 import { ChartBox } from './ChartArea';
-import { Tally } from './Icons';
+import { Pots } from './Icons';
 import { Share } from './Share';
 
 type ResultProps = {
@@ -63,17 +63,17 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
           <p className="beats">
             {summary.beats !== null
               ? `Closer than ${Math.round(summary.beats)}% of players`
-              : `Day ${day.day}, full time`}
+              : `Day ${day.day}, out of the kiln`}
           </p>
           {day.loggedIn ? (
             <p className="tally">
-              <Tally count={summary.streak} />
+              <Pots count={summary.streak} />
               {summary.streak === 1 ? '1 day in a row' : `${summary.streak} days in a row`}
             </p>
           ) : (
             <p className="tally">Not saved: you're logged out.</p>
           )}
-          {alreadyPlayed && <p className="muted">You've played today. Here's your board.</p>}
+          {alreadyPlayed && <p className="muted">You've played today. Here's your shelf.</p>}
         </div>
       </div>
 

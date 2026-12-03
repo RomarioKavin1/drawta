@@ -23,7 +23,7 @@ export const Previous = ({ recent }: { recent: RecentStats | null }) => {
     return (
       <>
         {form}
-        <p>This is the first day. Earlier boards will show up here.</p>
+        <p>This is the first day. Earlier shelves will show up here.</p>
       </>
     );
   }

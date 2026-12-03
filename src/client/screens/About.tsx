@@ -3,7 +3,7 @@ import type { PublicChart } from '../../shared/types';
 
 export const About = ({ charts }: { charts: readonly PublicChart[] }) => (
   <>
-    <p>Every chart is real, published data. Numbers may be rounded so they fit the board.</p>
+    <p>Every chart is real, published data. Numbers may be rounded so they fit the chart.</p>
     <h3 className="heading">Where today's numbers come from</h3>
     <ul className="credits">
       {charts.map((c) => (

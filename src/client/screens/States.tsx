@@ -2,7 +2,7 @@ import { showLoginPrompt } from '@devvit/web/client';
 
 export const LoadingState = () => (
   <div className="state" role="status">
-    <p className="day-plate">Hanging today's charts…</p>
+    <p className="day-plate">Warming the kiln…</p>
   </div>
 );
 
