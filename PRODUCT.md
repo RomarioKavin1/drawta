@@ -22,7 +22,7 @@ Real data, shown with its title, that the player completes by hand across three 
 - Sharing a score is a comment reply, only after an explicit tap.
 
 ## Capabilities and Constraints
-- Charts come from a frozen bank of 331 charts: World Bank (CC BY 4.0), NOAA (US public domain), Wikimedia pageviews (CC0). Every chart shows a source credit.
+- Charts come from a frozen bank of 305 charts: World Bank (CC BY 4.0; OECD-compiled national accounts dropped), NOAA (US public domain), Wikimedia pageviews (CC0). Every chart shows a source credit.
 - Rounds score line 40, bar 30, pie 30. The server keeps hidden values until a round is locked.
 - Streaks, leaderboard (top 50 plus your place), "closer than X% of players" once 10 have played, crowd average line, previous days list.
 - Client cannot load anything from outside Reddit: fonts and assets must be bundled. Inline view must load fast (under ~1 s).

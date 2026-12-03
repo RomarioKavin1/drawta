@@ -50,8 +50,6 @@ const MIGRATION =
 const part = (id: string, base: typeof FAO, topic: string): Kept => ({ ...base, id, topic, unit: '' });
 
 export const KEPT: readonly Kept[] = [
-  { ...OECD, id: 'NY.GDP.MKTP.KD.ZG', topic: 'economy', unit: '% per year', line: { noun: 'economic growth', to: 2024 } },
-  { ...OECD, id: 'NV.AGR.TOTL.KD.ZG', topic: 'farming', unit: '% per year', line: { noun: 'growth in farm output', to: 2023 } },
   { ...NATIONAL, id: 'NV.IND.TOTL.KD.ZG', topic: 'economy', unit: '% per year', line: { noun: 'growth in industry', to: 2023 } },
   { ...NATIONAL, id: 'NE.EXP.GNFS.ZS', topic: 'trade', unit: '% of GDP', line: { noun: 'exports as a share of the economy', to: 2023 }, bar: { noun: 'exports', year: 2022 } },
   { ...NATIONAL, id: 'NE.IMP.GNFS.ZS', topic: 'trade', unit: '% of GDP', line: { noun: 'imports as a share of the economy', to: 2023 } },
@@ -72,7 +70,6 @@ export const KEPT: readonly Kept[] = [
   { ...ILO, id: 'SL.AGR.EMPL.ZS', topic: 'farming', unit: '% of jobs', bar: { noun: 'jobs in farming', year: 2023 } },
   { ...UN, id: 'SP.POP.65UP.TO.ZS', topic: 'population', unit: '% of people', bar: { noun: 'people aged 65 and over', year: 2023 } },
   ...['SP.POP.0014.TO.ZS', 'SP.POP.1519.FE.5Y', 'SP.POP.1519.MA.5Y', 'SP.POP.2024.FE.5Y', 'SP.POP.2024.MA.5Y', 'SP.POP.TOTL.FE.IN', 'SP.POP.TOTL.MA.IN'].map((id) => part(id, UN, 'population')),
-  part('NV.AGR.TOTL.ZS', OECD, 'economy'),
   ...['NV.IND.TOTL.ZS', 'NV.IND.MANF.ZS', 'NV.SRV.TOTL.ZS'].map((id) => part(id, NATIONAL, 'economy')),
   ...['AG', 'WA', 'FE', 'BU', 'IC', 'TR', 'PI', 'IP'].map((s) => part(`EN.GHG.CH4.${s}.MT.CE.AR5`, EDGAR, 'emissions')),
 ];
@@ -81,6 +78,7 @@ export type Rejected = { id: string; why: string; evidence: string };
 const no = (ids: string, why: string, evidence = ''): Rejected[] => ids.split(' ').map((id) => ({ id, why, evidence }));
 
 export const REJECTED: readonly Rejected[] = [
+  ...no('NY.GDP.MKTP.KD.ZG NV.AGR.TOTL.KD.ZG NV.AGR.TOTL.ZS', `${OECD.why}. Dropped on 3 Dec 2026: the OECD terms could not be read first-hand`, OECD.evidence),
   ...no('EG.ELC.HYRO.ZS', 'Electricity mix is sourced from the IEA. The World Bank label says CC BY 4.0, but the upstream terms could not be shown to agree. Stands for all the electricity-mix indicators'),
   ...no('EN.GHG.CO2.TR.MT.CE.AR5', 'EDGAR CO2 is built on IEA data under CC BY-NC-ND 4.0, whatever the World Bank label says', 'https://edgar.jrc.ec.europa.eu/dataset_ghg2024'),
   ...no('TX.VAL.FOOD.ZS.UN TX.VAL.AGRI.ZS.UN TX.VAL.FUEL.ZS.UN TX.VAL.MMTL.ZS.UN TX.VAL.MANF.ZS.UN TM.VAL.FOOD.ZS.UN TM.VAL.AGRI.ZS.UN TM.VAL.FUEL.ZS.UN TM.VAL.MMTL.ZS.UN TM.VAL.MANF.ZS.UN TX.VAL.TECH.MF.ZS', 'UN Comtrade forbids redistribution without written permission', 'https://comtrade.un.org/LicenseAgreement'),

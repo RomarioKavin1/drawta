@@ -36,9 +36,8 @@ const SERIES_CAPS: Readonly<Record<string, number>> = {
   'wiki-line': 34,
   'wiki-month-bars': 20,
   'wiki-theme-bars': 30,
-  'wiki-pie': 18,
-  'wb-pie-age': 12,
-  'wb-line-NY.GDP.MKTP.KD.ZG': 10,
+  'wiki-pie': 24,
+  'wb-pie-age': 18,
   'wb-line-SM.POP.NETM': 10,
 };
 

@@ -5,6 +5,8 @@ export type Bank = {
   line: readonly LineChart[];
   bar: readonly BarChart[];
   pie: readonly PieChart[];
+  /** Days that keep fixed charts (line, bar, pie ids), e.g. days posted before the bank changed. */
+  pinned?: Readonly<Record<number, readonly [string, string, string]>>;
 };
 export type DayChart = { chart: Chart; hidden: number[] };
 
@@ -47,12 +49,18 @@ const pick = (charts: readonly Chart[], kind: string, day: number): DayChart => 
   return { chart, hidden: hiddenIndexes(chart, cycle) };
 };
 
+const pinned = (charts: readonly Chart[], id: string): DayChart => {
+  const chart = charts.find((c) => c.id === id);
+  if (!chart) throw new Error(`Pinned chart ${id} is not in the bank`);
+  return { chart, hidden: hiddenIndexes(chart, 0) };
+};
+
 /** The three charts of a day, in ROUNDS order. Pure: same bank and day, same charts. */
-export const chartsForDay = (bank: Bank, day: number): DayChart[] => [
-  pick(bank.line, 'line', day),
-  pick(bank.bar, 'bar', day),
-  pick(bank.pie, 'pie', day),
-];
+export const chartsForDay = (bank: Bank, day: number): DayChart[] => {
+  const pin = bank.pinned?.[day];
+  if (pin) return [pinned(bank.line, pin[0]), pinned(bank.bar, pin[1]), pinned(bank.pie, pin[2])];
+  return [pick(bank.line, 'line', day), pick(bank.bar, 'bar', day), pick(bank.pie, 'pie', day)];
+};
 
 /** The range an answer is clamped to. */
 export const rangeOf = (chart: Chart): { yMin: number; yMax: number } =>

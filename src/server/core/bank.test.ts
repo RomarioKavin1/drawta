@@ -19,8 +19,11 @@ describe('the real bank', () => {
       for (const { chart, hidden } of charts) {
         const size = bank[chart.kind].length;
         const last = seen.get(chart.id);
-        if (last !== undefined) expect(Math.floor(day / size)).not.toBe(Math.floor(last / size));
-        seen.set(chart.id, day);
+        // Pinned days kept their charts when the bank changed; those may come round once more.
+        if (last !== undefined && !bank.pinned?.[last]) {
+          expect(Math.floor(day / size)).not.toBe(Math.floor(last / size));
+        }
+        if (!bank.pinned?.[day] || last === undefined) seen.set(chart.id, day);
         const pub = toPublic(chart, hidden, false);
         expect(hidden.every((i) => pub.values[i] === null)).toBe(true);
         expect(pub.sourceUrl).toBe('');
