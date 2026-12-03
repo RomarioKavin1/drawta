@@ -2,9 +2,9 @@ import { showLoginPrompt } from '@devvit/web/client';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { ROUNDS, type ChartKind, type DayResponse, type DaySummary, type RoundResult } from '../../shared/types';
 import { chartOf } from '../lib/gameState';
-import { PieTable, StaticView } from '../rounds/views';
-import { ChartBox, ChartHeader } from './ChartArea';
-import { Pots } from './Icons';
+import { PieLegend, StaticView } from '../rounds/views';
+import { ChartBox } from './ChartArea';
+import { EyeIcon, Pots } from './Icons';
 import { Share } from './Share';
 import { Sheet } from './Sheet';
 
@@ -39,24 +39,70 @@ const useClock = (): number => {
 
 const GLAZE: Record<ChartKind, string> = { line: 'var(--celadon)', bar: 'var(--sky)', pie: 'var(--lilac)' };
 
-/** One fired piece, seen again: opened from the shelf. */
+type View = 'real' | 'yours';
+
+/** One fired piece, seen again: one answer at a time, hold the eye to lay the other one over it. */
 const Recap = ({ day, result }: { day: DayResponse; result: RoundResult }) => {
+  const [view, setView] = useState<View>('real');
+  const [peek, setPeek] = useState(false);
   const chart = chartOf(day, result.round);
   if (!chart) return null;
+  const shown = view === 'real' ? result.truth : result.answer;
+  const other = view === 'real' ? result.answer : result.truth;
+  const hold = (on: boolean) => () => setPeek(on);
   return (
-    <article className="sub-score" style={{ '--glaze': GLAZE[result.round] } as CSSProperties}>
-      <ChartHeader chart={chart} source />
+    <article
+      className="recap"
+      data-view={view}
+      data-peek={peek || undefined}
+      style={{ '--glaze': GLAZE[result.round] } as CSSProperties}
+    >
+      <h3 className="recap-title">{chart.title}</h3>
+      <p className="recap-meta">
+        {chart.unit} · {chart.source}
+      </p>
       <ChartBox small>
-        {(size) => <StaticView chart={chart} size={size} values={result.truth} ghost={result.answer} />}
+        {(size) => <StaticView chart={chart} size={size} values={shown} ghost={peek ? other : undefined} />}
       </ChartBox>
-      {result.round === 'pie' ? (
-        <PieTable chart={chart} values={result.truth} ghost={result.answer} />
-      ) : (
-        <p className="key-line">
-          <span>Real data</span>
-          <span className="you">Your guess</span>
-        </p>
-      )}
+      {result.round === 'pie' && <PieLegend chart={chart} values={shown} ghost={peek ? other : undefined} />}
+      <div className="recap-controls">
+        <div className="segmented" role="radiogroup" aria-label="Show">
+          {(['real', 'yours'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={view === v}
+              className={view === v ? 'on' : undefined}
+              onClick={() => setView(v)}
+            >
+              {v === 'real' ? 'Real data' : 'Your guess'}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="peek"
+          aria-pressed={peek}
+          aria-label={view === 'real' ? 'Hold to lay your guess over it' : 'Hold to lay the real data over it'}
+          onPointerDown={hold(true)}
+          onPointerUp={hold(false)}
+          onPointerLeave={hold(false)}
+          onPointerCancel={hold(false)}
+          onKeyDown={(e) => {
+            if (e.key === ' ' || e.key === 'Enter') {
+              e.preventDefault();
+              setPeek(true);
+            }
+          }}
+          onKeyUp={hold(false)}
+          onBlur={hold(false)}
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <EyeIcon />
+        </button>
+      </div>
+      <p className="recap-hint">Hold the eye to compare.</p>
     </article>
   );
 };
