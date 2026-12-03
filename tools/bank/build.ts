@@ -12,6 +12,7 @@ import { ssaCandidates } from './ssa';
 import { duplicateIds, prune, validate } from './validate';
 import { wikimediaCandidates } from './wikimedia';
 import { checkLicense, worldBankCandidates } from './worldbank';
+import { niche } from './fun';
 import { PINNED as PINS } from '../../src/server/core/pins';
 
 /** Charts that posted days are pinned to: always kept, whatever the caps say. */
@@ -39,18 +40,19 @@ const SERIES_CAPS: Readonly<Record<string, number>> = {
   'noaa-rain-bars': 14,
   'noaa-snow-bars': 8,
   'noaa-city-bars': 3,
-  'wiki-line': 60,
-  'wiki-month-bars': 35,
-  'wiki-theme-bars': 50,
-  'wiki-pie': 40,
+  'wiki-line': 100,
+  'wiki-month-bars': 60,
+  'wiki-theme-bars': 60,
+  'wiki-pie': 70,
   'wb-pie-age': 18,
   'wb-line-SM.POP.NETM': 10,
   'nps-month-line': 20,
   'nps-year-line': 10,
   'nps-month-bars': 12,
   'nps-park-bars': 12,
-  'ssa-line-girls': 16,
-  'ssa-line-boys': 10,
+  'ssa-line-girls': 40,
+  'ssa-line-boys': 20,
+  'ssa-pie-cast': 30,
   'ssa-bar-theme': 10,
   'ssa-bar-years': 10,
 };
@@ -113,6 +115,11 @@ const main = async (): Promise<void> => {
         continue;
       }
       const entityKey = `${kind}:${cand.entity}`;
+      const tooNiche = niche(cand);
+      if (tooNiche && !PINNED.has(chart.id)) {
+        tally(rejected, `${kind}: ${tooNiche}`);
+        continue;
+      }
       if (PINNED.has(chart.id)) {
         tally(perSeries, series);
         tally(perEntity, entityKey);

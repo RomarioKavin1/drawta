@@ -39,11 +39,11 @@ describe('day selection', () => {
     });
   });
 
-  it('changes order and cut in the next cycle', () => {
+  it('keeps the order but changes the cut in the next cycle, so a chart never comes back early', () => {
     const n = bank.line.length;
     const cycle = (c: number) =>
       Array.from({ length: n }, (_, i) => chartsForDay(bank, c * n + i)[0]);
-    expect(cycle(0).map((x) => x?.chart.id)).not.toEqual(cycle(1).map((x) => x?.chart.id));
+    expect(cycle(0).map((x) => x?.chart.id)).toEqual(cycle(1).map((x) => x?.chart.id));
     expect(cycle(0)[0]?.hidden).toHaveLength(10);
     expect(cycle(1)[0]?.hidden).toHaveLength(8);
   });

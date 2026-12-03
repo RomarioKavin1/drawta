@@ -101,8 +101,8 @@ describe('make', () => {
 
 describe('the bank', () => {
   const all = [...lineCharts, ...barCharts, ...pieCharts];
-  it.each([['line', lineCharts], ['bar', barCharts], ['pie', pieCharts]] as const)('has at least 60 of %s, sorted by id', (_, charts) => {
-    expect(charts.length).toBeGreaterThanOrEqual(60);
+  it.each([['line', lineCharts], ['bar', barCharts], ['pie', pieCharts]] as const)('has at least 40 of %s, sorted by id', (_, charts) => {
+    expect(charts.length).toBeGreaterThanOrEqual(40);
     const ids = charts.map((c) => c.id);
     expect(ids).toEqual([...ids].sort());
   });

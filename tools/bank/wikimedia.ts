@@ -10,10 +10,10 @@ const FROM = 2022;
 const TO = 2025;
 
 /** Articles people look up at certain times of the year. Drawn as 36 months. */
-const LINES = `Pumpkin|Groundhog Day|Daylight saving time|Perseids|Cherry blossom|Tulip|Oktoberfest|Aurora|Eggnog|Snowman|Sunflower|Watermelon|Strawberry|Asparagus|Mango|Cicada|Monarch butterfly|Firefly|Reindeer|Summer solstice|Winter solstice|Equinox|Meteor shower|April Fools' Day|Pi Day|Gingerbread|Mulled wine|Pumpkin pie|Cranberry sauce|Lemonade|Chestnut|Scarecrow|Fireworks|Alpine skiing|Photosynthesis|Pythagorean theorem|Periodic table|Water cycle|Mitosis|Plate tectonics|Leap year|Bonfire|Hibernation|Monsoon|Snowboarding|Maple syrup|Super Bowl|Halloween|Thanksgiving|Valentine's Day|Mother's Day|New Year's Eve|Academy Awards|Grammy Awards|Met Gala|Eurovision Song Contest|Wimbledon Championships|Tour de France|Hay fever|Sunburn|Sunscreen|Ice cream|Barbecue|Air conditioning|Boston Marathon|Kentucky Derby|Wordle|Mariah Carey|Taylor Swift|Snow day`.split('|');
+const LINES = `Pumpkin|Groundhog Day|Daylight saving time|Perseids|Cherry blossom|Tulip|Oktoberfest|Aurora|Eggnog|Snowman|Sunflower|Watermelon|Strawberry|Asparagus|Mango|Cicada|Monarch butterfly|Firefly|Reindeer|Summer solstice|Winter solstice|Equinox|Meteor shower|April Fools' Day|Pi Day|Gingerbread|Mulled wine|Pumpkin pie|Cranberry sauce|Lemonade|Chestnut|Scarecrow|Fireworks|Alpine skiing|Photosynthesis|Pythagorean theorem|Periodic table|Water cycle|Mitosis|Plate tectonics|Leap year|Bonfire|Hibernation|Monsoon|Snowboarding|Maple syrup|Super Bowl|Halloween|Thanksgiving|Valentine's Day|Mother's Day|New Year's Eve|Academy Awards|Grammy Awards|Met Gala|Eurovision Song Contest|Wimbledon Championships|Tour de France|Hay fever|Sunburn|Sunscreen|Ice cream|Barbecue|Air conditioning|Boston Marathon|Kentucky Derby|Wordle|Mariah Carey|Taylor Swift|Snow day|Black Friday (shopping)|Cyber Monday|New Year's resolution|Spring break|Mosquito|Swimming pool|Independence Day (United States)|Hot dog|Turkey as food|Graduation ceremony|Autumn leaf color|Snowflake|Apple cider|Beach|Back-to-school|Tax Day|Father's Day|Labor Day|Memorial Day|Spring (season)|Summer|Autumn|Winter|March Madness|World Series|Stanley Cup|NBA Finals`.split('|');
 
 /** Same idea, drawn as the twelve months of one year. Kept apart from LINES so no article appears twice. */
-const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb|Igloo|Sled dog|Corn maze|Cross-country skiing|Ski jumping|Surfing|Quadratic formula|Food chain|Wasp|Hot chocolate|Iced tea|Blizzard|Sledding|Nutcracker|Geminids|Orionids|Supermoon|Holly|Heat wave|Ice skating|Kite|Picnic|Camping|Candy corn|Marshmallow Peeps|Saint Patrick's Day|Cinco de Mayo|Pumpkin spice latte|S'more|Popsicle`.split('|');
+const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb|Igloo|Sled dog|Corn maze|Cross-country skiing|Ski jumping|Surfing|Quadratic formula|Food chain|Wasp|Hot chocolate|Iced tea|Blizzard|Sledding|Nutcracker|Geminids|Orionids|Supermoon|Holly|Heat wave|Ice skating|Kite|Picnic|Camping|Candy corn|Marshmallow Peeps|Saint Patrick's Day|Cinco de Mayo|Pumpkin spice latte|S'more|Popsicle|Snow globe|Sunglasses|Flip-flops|Umbrella|Scarf|Mitten|Water park|Roller coaster|Beach volleyball|Frozen yogurt|Smoothie|Soup|Chili con carne|Hot toddy|Sangria|Lemon bar`.split('|');
 
 /** Twelve articles side by side. `Article>Label` renames an article. */
 const THEMES: readonly (readonly [string, string])[] = [
@@ -42,6 +42,20 @@ const THEMES: readonly (readonly [string, string])[] = [
   ['Taylor Swift albums', 'Fearless (Taylor Swift album)>Fearless|Speak Now|Red (Taylor Swift album)>Red|1989 (Taylor Swift album)>1989|Reputation (album)>Reputation|Lover (album)>Lover|Folklore (Taylor Swift album)>Folklore|Evermore|Midnights|The Tortured Poets Department>Tortured Poets|Taylor Swift (album)>Taylor Swift|The Life of a Showgirl>Showgirl'],
   ['Space missions', 'Apollo 11|Voyager 1|Hubble Space Telescope>Hubble|James Webb Space Telescope>James Webb|International Space Station>ISS|Sputnik 1|Curiosity (rover)>Curiosity|Perseverance (rover)>Perseverance|Cassini–Huygens>Cassini|New Horizons|Apollo 13|Artemis program>Artemis'],
   ['Mountains', 'Mount Everest>Everest|K2|Kilimanjaro|Matterhorn|Mont Blanc|Denali|Mount Fuji>Fuji|Kangchenjunga|Aconcagua|Mount Elbrus>Elbrus|Mount Olympus>Olympus|Annapurna'],
+  ['Pixar films', "Toy Story|A Bug's Life|Monsters, Inc.|Finding Nemo|The Incredibles|Cars (film)>Cars|Ratatouille (film)>Ratatouille|WALL-E|Up (2009 film)>Up|Inside Out (2015 film)>Inside Out|Coco (2017 film)>Coco|Soul (2020 film)>Soul"],
+  ['Candy', "M&M's|Skittles|Snickers|Kit Kat|Twix|Reese's Peanut Butter Cups>Reese's|Haribo|Jolly Rancher|Starburst (confectionery)>Starburst|Nerds (candy)>Nerds|Sour Patch Kids|Twizzlers"],
+  ['Cartoon characters', 'Mickey Mouse|SpongeBob SquarePants (character)>SpongeBob|Bugs Bunny|Homer Simpson>Homer|Scooby-Doo (character)>Scooby-Doo|Tom Cat>Tom|Jerry Mouse>Jerry|Snoopy|Garfield (character)>Garfield|Peter Griffin|Pikachu|Shrek (character)>Shrek'],
+  ['Video games', 'Minecraft|Fortnite|Roblox|Tetris|Pac-Man|Among Us|Grand Theft Auto V>GTA V|The Legend of Zelda: Breath of the Wild>Breath of the Wild|Animal Crossing: New Horizons>Animal Crossing|Super Mario Bros.|Pokémon Go|Call of Duty: Warzone>Warzone'],
+  ['Car brands', 'Tesla, Inc.>Tesla|Toyota|Ford Motor Company>Ford|BMW|Honda|Mercedes-Benz|Ferrari|Lamborghini|Porsche|Volkswagen|Audi|Chevrolet'],
+  ['Big cities', 'Tokyo|New York City>New York|London|Paris|Dubai|Los Angeles|Singapore|Rome|Sydney|Hong Kong|Barcelona|Istanbul'],
+  ['Famous landmarks', 'Eiffel Tower|Statue of Liberty|Great Wall of China|Taj Mahal|Colosseum|Big Ben|Golden Gate Bridge|Machu Picchu|Sydney Opera House|Mount Rushmore|Stonehenge|Burj Khalifa'],
+  ['Desserts', 'Cheesecake|Tiramisu|Brownie|Crème brûlée|Apple pie|Churro|Macaron|Baklava|Mochi|Cupcake|Pavlova (dessert)>Pavlova|Doughnut'],
+  ['Snacks', "Doritos|Pringles|Cheetos|Lay's|Oreo|Popcorn|Pretzel|Nachos|Goldfish (cracker)>Goldfish|Ritz Crackers|Takis|Funyuns"],
+  ['Sitcoms', 'Friends|The Office (American TV series)>The Office|Seinfeld|How I Met Your Mother|The Big Bang Theory|Brooklyn Nine-Nine|Parks and Recreation|Modern Family|Arrested Development|Community (TV series)>Community|Frasier|The Simpsons'],
+  ['Hit TV shows', 'Stranger Things|Squid Game|Wednesday (TV series)>Wednesday|The Crown (TV series)>The Crown|Bridgerton|The Witcher (TV series)>The Witcher|Breaking Bad|Game of Thrones|The Mandalorian|The Last of Us (TV series)>The Last of Us|Money Heist|Ted Lasso'],
+  ['Pop stars', 'Taylor Swift|Beyoncé|Rihanna|Ariana Grande|Billie Eilish|Dua Lipa|Lady Gaga|Ed Sheeran|Bruno Mars|Harry Styles|Sabrina Carpenter|Olivia Rodrigo'],
+  ['Theme parks', "Disneyland|Magic Kingdom|Universal Studios Hollywood|Disneyland Paris|Tokyo Disneyland|Cedar Point|Six Flags Magic Mountain|Europa-Park|Legoland|Busch Gardens Tampa Bay|Universal Studios Florida|Knott's Berry Farm"],
+  ['Planets and friends', 'Mercury (planet)>Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Moon|Sun|Ceres (dwarf planet)>Ceres'],
 ];
 
 /** Five or six articles shown as shares of their combined views. */
@@ -95,6 +109,32 @@ const PIES: readonly (readonly [string, string])[] = [
   ['Dog breeds', 'Labrador Retriever>Labrador|German Shepherd|Golden Retriever|French Bulldog|Poodle|Chihuahua (dog)>Chihuahua'],
   ['Spooky creatures', 'Witch|Vampire|Zombie|Ghost|Mummy'],
   ['Toy brands', 'Lego|Barbie|Hot Wheels|Nerf|Play-Doh'],
+  ['Fast food giants', "McDonald's|Burger King|KFC|Subway (restaurant)>Subway|Wendy's"],
+  ['Messaging apps', 'WhatsApp|Telegram (software)>Telegram|Signal (software)>Signal|WeChat|Discord'],
+  ['Search engines', 'Google Search|Microsoft Bing>Bing|DuckDuckGo|Yahoo! Search>Yahoo'],
+  ['Candy bars', 'Snickers|Kit Kat|Twix|Mars (chocolate bar)>Mars|Milky Way (chocolate bar)>Milky Way'],
+  ['Famous dinosaurs', 'Tyrannosaurus>T. rex|Triceratops|Velociraptor|Stegosaurus|Brachiosaurus'],
+  ['Harry Potter characters', 'Harry Potter (character)>Harry|Hermione Granger>Hermione|Ron Weasley>Ron|Albus Dumbledore>Dumbledore|Severus Snape>Snape|Lord Voldemort>Voldemort'],
+  ['DC heroes', 'Batman|Superman|Wonder Woman|Flash (DC Comics character)>The Flash|Aquaman'],
+  ['Music genres', 'Hip-hop>Hip hop|Rock music>Rock|Pop music>Pop|Jazz|Country music>Country'],
+  ['Wonders of the world', 'Great Wall of China|Taj Mahal|Machu Picchu|Colosseum|Petra|Chichen Itza'],
+  ['Famous paintings', 'Mona Lisa|The Starry Night|The Scream|Girl with a Pearl Earring|The Persistence of Memory'],
+  ['Instruments', 'Piano|Guitar|Drum kit>Drums|Violin|Saxophone'],
+  ['Cat breeds', 'Maine Coon|Siamese cat>Siamese|Persian cat>Persian|Ragdoll|Sphynx cat>Sphynx|Bengal cat>Bengal'],
+  ['US sports leagues', 'National Football League>NFL|National Basketball Association>NBA|Major League Baseball>MLB|National Hockey League>NHL|Major League Soccer>MLS'],
+  ['Nintendo heroes', 'Mario|Link (The Legend of Zelda)>Link|Pikachu|Kirby (character)>Kirby|Donkey Kong (character)>Donkey Kong'],
+  ['Sesame Street', 'Elmo|Big Bird|Cookie Monster|Oscar the Grouch|Bert and Ernie'],
+  ['Shakespeare plays', 'Hamlet|Macbeth|Romeo and Juliet|Othello|King Lear'],
+  ['Desserts', 'Cake|Cookie|Brownie|Cheesecake|Doughnut'],
+  ['Hot drinks', 'Coffee|Tea|Hot chocolate|Masala chai>Chai|Matcha'],
+  ['Breakfast cereals', 'Cheerios|Frosted Flakes|Froot Loops|Lucky Charms|Corn flakes'],
+  ['Social networks', 'Facebook|TikTok|X (social network)>X|YouTube|LinkedIn'],
+  ['Pixar favourites', 'Toy Story|Finding Nemo|The Incredibles|Up (2009 film)>Up|Inside Out (2015 film)>Inside Out|Coco (2017 film)>Coco'],
+  ['Winter sports', 'Ice hockey|Skiing|Snowboarding|Figure skating|Curling'],
+  ['Chocolate brands', "The Hershey Company>Hershey's|Cadbury|Lindt|Ferrero Rocher|Toblerone"],
+  ['Shrek characters', 'Shrek (character)>Shrek|Donkey (Shrek)>Donkey|Princess Fiona>Fiona|Puss in Boots (Shrek)>Puss in Boots|Lord Farquaad>Farquaad'],
+  ['Disney princesses', 'Cinderella (Disney character)>Cinderella|Ariel (The Little Mermaid)>Ariel|Belle (Beauty and the Beast)>Belle|Jasmine (Aladdin)>Jasmine|Rapunzel (Disney)>Rapunzel|Moana (character)>Moana'],
+  ['Olympic sports', 'Athletics (sport)>Athletics|Swimming (sport)>Swimming|Gymnastics|Basketball|Volleyball'],
 ];
 
 const parse = (text: string): { article: string; label: string }[] =>

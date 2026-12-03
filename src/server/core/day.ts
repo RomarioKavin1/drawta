@@ -42,8 +42,10 @@ const shuffledIndexes = (n: number, seed: string): number[] => {
 
 const pick = (charts: readonly Chart[], kind: string, day: number): DayChart => {
   if (charts.length === 0) throw new Error(`The ${kind} bank is empty`);
+  // One fixed order, gone round again and again: a chart comes back exactly once every charts.length days,
+  // never sooner. Each time round it hides a different part.
   const cycle = Math.floor(day / charts.length);
-  const order = shuffledIndexes(charts.length, `${kind}:${cycle}`);
+  const order = shuffledIndexes(charts.length, `${kind}:0`);
   const chart = charts[order[day % charts.length] ?? 0];
   if (!chart) throw new Error(`The ${kind} bank has a gap`);
   return { chart, hidden: hiddenIndexes(chart, cycle) };
@@ -65,10 +67,12 @@ const unpinned = (bank: Bank, charts: readonly Chart[]): readonly Chart[] => {
 export const chartsForDay = (bank: Bank, day: number): DayChart[] => {
   const pin = bank.pinned?.[day];
   if (pin) return [pinned(bank.line, pin[0]), pinned(bank.bar, pin[1]), pinned(bank.pie, pin[2])];
+  // Count shuffled days only, so every unpinned chart gets a day before any comes back.
+  const n = day - Object.keys(bank.pinned ?? {}).filter((d) => Number(d) < day).length;
   return [
-    pick(unpinned(bank, bank.line), 'line', day),
-    pick(unpinned(bank, bank.bar), 'bar', day),
-    pick(unpinned(bank, bank.pie), 'pie', day),
+    pick(unpinned(bank, bank.line), 'line', n),
+    pick(unpinned(bank, bank.bar), 'bar', n),
+    pick(unpinned(bank, bank.pie), 'pie', n),
   ];
 };
 
@@ -123,6 +127,7 @@ export const TITLE_MAX = 120;
 /** The subject of a chart title: the part before the colon, without a trailing year. */
 export const topicOf = (title: string): string =>
   ((title.split(':')[0] ?? '').split(',')[0] ?? '')
+    .replace(/\s*\([^)]*\)/g, '')
     .replace(/\s+(in|since|from|by month in)\s+(19|20)\d\d\b.*$/, '')
     .replace(/\s+(given to babies|per year|by month|by season)\b.*$/, '')
     .replace(/\s*\b(19|20)\d\d$/, '')

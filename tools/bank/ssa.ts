@@ -112,6 +112,38 @@ Brady Bunch names|1970|Marcia Jan Cindy Greg Peter Bobby
 Twilight names|2010|Bella Edward Jacob Alice Cullen
 Harry Potter names|2010|Harry Hermione Ron Luna Draco
 Stranger Things names|2022|Dustin Lucas Will Mike Nancy Max
+Frozen names|2015|Elsa Anna Kristoff Olaf Hans
+Disney princess names|2015|Ariel Belle Jasmine Aurora Tiana Rapunzel
+Game of Thrones names|2019|Arya Khaleesi Sansa Daenerys Tyrion Brienne
+Avengers names|2019|Tony Steve Natasha Bruce Clint Wanda
+The Office names|2010|Michael Jim Pam Dwight Angela Kevin
+Beatles names|1965|John Paul George Ringo
+Toy Story names|2000|Woody Buzz Jessie Andy Sid
+Hunger Games names|2014|Katniss Peeta Primrose Finnick Haymitch Effie
+Encanto names|2022|Mirabel Isabela Luisa Bruno Camilo Dolores
+Grey's Anatomy names|2008|Meredith Derek Cristina Izzie Miranda
+Gilmore Girls names|2005|Lorelai Rory Luke Lane Paris
+Kardashian names|2015|Kim Kourtney Khloe Kendall Kylie
+Royal baby names|2016|George Charlotte William Harry Louis
+Little Women names|2020|Jo Meg Amy Beth Laurie
+Lord of the Rings names|2005|Frodo Arwen Aragorn Legolas Gandalf Samwise
+Spice Girls names|1998|Victoria Melanie Emma Geri Mel
+Seinfeld names|1995|Jerry George Elaine Kramer Newman
+Sex and the City names|2002|Carrie Samantha Charlotte Miranda
+Ninja Turtle names|1990|Leonardo Donatello Raphael Michelangelo April
+Desperate Housewives names|2006|Susan Lynette Bree Gabrielle Edie
+Big Bang Theory names|2012|Sheldon Leonard Penny Howard Raj Amy
+Golden Girls names|1987|Dorothy Rose Blanche Sophia
+Fresh Prince names|1992|Will Carlton Hilary Ashley Philip Vivian
+Paw Patrol names|2018|Chase Marshall Skye Rocky Rubble Zuma
+Pride and Prejudice names|2006|Elizabeth Jane Mary Kitty Lydia Darcy
+Sopranos names|2002|Tony Carmela Meadow Christopher Paulie
+Mad Men names|2010|Don Peggy Joan Betty Roger
+Bridgerton names|2022|Daphne Simon Anthony Eloise Penelope Colin
+Euphoria names|2021|Rue Jules Cassie Maddy Lexi Nate
+Succession names|2022|Logan Kendall Roman Shiv Connor
+Peanuts names|1965|Charlie Lucy Linus Sally Schroeder
+Gossip Girl names|2009|Serena Blair Dan Nate Chuck Jenny
 Spellings of Aiden|2008|Aiden Aidan Ayden Aden Aydan
 Spellings of Kaitlyn|2000|Kaitlyn Caitlin Katelyn Kaitlin Caitlyn Katelynn
 Spellings of Jayden|2010|Jayden Jaden Jaiden Jaydon Jadyn

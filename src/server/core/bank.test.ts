@@ -5,18 +5,22 @@ import { bank } from './bank';
 import { chartsForDay, titleForDay, TITLE_MAX, toPublic } from './day';
 
 describe('the real bank', () => {
-  it('has at least 60 charts of each kind', () => {
-    for (const kind of ['line', 'bar', 'pie'] as const) {
-      expect(bank[kind].length).toBeGreaterThanOrEqual(60);
-    }
+  it('has enough charts of each kind (only guessable topics, so pies are the short kind)', () => {
+    expect(bank.line.length).toBeGreaterThanOrEqual(100);
+    expect(bank.bar.length).toBeGreaterThanOrEqual(55);
+    expect(bank.pie.length).toBeGreaterThanOrEqual(40);
   });
 
   const pinnedIds = [...new Set(Object.values(bank.pinned ?? {}).flat())];
 
-  it('never shows a chart twice in the first ninety days', () => {
-    const seen = new Set<string>();
-    for (let day = 0; day < 90; day++) {
-      for (const { chart } of chartsForDay(bank, day)) {
+  it('never repeats a chart until every chart of its kind has had a day', () => {
+    const pinnedDays = Object.keys(bank.pinned ?? {}).length;
+    for (const kind of ['line', 'bar', 'pie'] as const) {
+      const pool = bank[kind].filter((c) => !pinnedIds.includes(c.id)).length;
+      const seen = new Set<string>();
+      for (let day = 0; day < pinnedDays + pool; day++) {
+        const chart = chartsForDay(bank, day).find((c) => c.chart.kind === kind)?.chart;
+        if (!chart) continue;
         expect(seen.has(chart.id), `${chart.id} again on day ${day}`).toBe(false);
         seen.add(chart.id);
       }
@@ -34,7 +38,9 @@ describe('the real bank', () => {
         const last = seen.get(chart.id);
         // Pinned days kept their charts when the bank changed; those may come round once more.
         if (last !== undefined && !bank.pinned?.[last] && !bank.pinned?.[day]) {
-          expect(Math.floor(day / size)).not.toBe(Math.floor(last / size));
+          // Shuffled days come round once every `size` shuffled days, never sooner.
+          const shuffled = (d: number) => d - Object.keys(bank.pinned ?? {}).filter((p) => Number(p) < d).length;
+          expect(shuffled(day) - shuffled(last)).toBeGreaterThanOrEqual(size);
         }
         if (!bank.pinned?.[day] || last === undefined) seen.set(chart.id, day);
         const pub = toPublic(chart, hidden, false);
