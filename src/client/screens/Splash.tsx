@@ -4,93 +4,89 @@ import { api } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 import { Wordmark } from './Icons';
 
-/** Puffy clay: a plum fill lit from the top left, a soft white highlight, a drop shadow. */
+/** Clay glazes: each fill is lit from the top left, darker on its shaded side, with a soft drop shadow. */
 const PuffDefs = () => (
   <defs>
-    <linearGradient id="puff-plum" x1="0" y1="0" x2="0.3" y2="1">
-      <stop offset="0" stopColor="#7a5672" />
-      <stop offset="0.55" stopColor="#4a3045" />
-      <stop offset="1" stopColor="#3a2236" />
-    </linearGradient>
-    <radialGradient id="puff-plum-r" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stopColor="#80597a" />
-      <stop offset="0.6" stopColor="#4a3045" />
-      <stop offset="1" stopColor="#36202f" />
-    </radialGradient>
-    <radialGradient id="puff-bisque" cx="0.35" cy="0.3" r="0.85">
-      <stop offset="0" stopColor="#fff7f1" />
-      <stop offset="0.6" stopColor="#f1d9cd" />
-      <stop offset="1" stopColor="#d9b8ab" />
-    </radialGradient>
-    <radialGradient id="puff-coral" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stopColor="#ffc0a6" />
-      <stop offset="0.6" stopColor="#f08a68" />
-      <stop offset="1" stopColor="#d9694a" />
-    </radialGradient>
-    <filter id="puff-shadow" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="1.6" stdDeviation="1.3" floodColor="#5a2846" floodOpacity="0.32" />
+    {(
+      [
+        ['plum', '#7a5672', '#4a3045', '#36202f'],
+        ['coral', '#ffbfa5', '#f08a68', '#d9694a'],
+        ['butter', '#fff3cc', '#f4d98a', '#ddb85a'],
+        ['rose', '#ffd6e1', '#f0a3b8', '#d97b96'],
+        ['mint', '#e6f8ee', '#9fd8b9', '#6fb894'],
+      ] as const
+    ).map(([id, light, mid, dark]) => (
+      <g key={id}>
+        <linearGradient id={`g-${id}`} x1="0" y1="0" x2="1" y2="0.25">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.55" stopColor={mid} />
+          <stop offset="1" stopColor={dark} />
+        </linearGradient>
+        <radialGradient id={`r-${id}`} cx="0.32" cy="0.28" r="0.85">
+          <stop offset="0" stopColor={light} />
+          <stop offset="0.55" stopColor={mid} />
+          <stop offset="1" stopColor={dark} />
+        </radialGradient>
+      </g>
+    ))}
+    <filter id="clay-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0.4" dy="1.6" stdDeviation="1.1" floodColor="#5a2846" floodOpacity="0.3" />
     </filter>
   </defs>
 );
 
-const LINE_DONE = 'M5 40 C 10 33, 15 36, 20 33 S 30 22, 35 22';
-const LINE_TODO = 'M35 22 C 41 23, 45 28, 49 24 S 54 14, 56 12';
-
-/** One stuffed baffle of a quilted bar. */
-const Pillow = ({ x, y, w, filled }: { x: number; y: number; w: number; filled: boolean }) =>
-  filled ? (
-    <g>
-      <rect x={x} y={y} width={w} height={6.4} rx={3.2} fill="url(#puff-plum)" />
-      <ellipse cx={x + w * 0.38} cy={y + 1.9} rx={w * 0.26} ry={1} fill="#fff" opacity="0.38" />
-    </g>
-  ) : (
-    <rect
-      x={x + 0.4}
-      y={y + 0.4}
-      width={w - 0.8}
-      height={5.6}
-      rx={2.8}
-      fill="rgb(255 255 255 / 0.45)"
-      stroke="var(--ink-soft)"
-      strokeOpacity="0.5"
-      strokeWidth="0.8"
-      strokeDasharray="1.6 1.4"
-    />
-  );
-
-const QuiltBar = ({ x, pillows, filled }: { x: number; pillows: number; filled: boolean }) => (
-  <g filter={filled ? 'url(#puff-shadow)' : undefined}>
-    {Array.from({ length: pillows }, (_, i) => (
-      <Pillow key={i} x={x} y={44 - 6.4 - i * 5.2} w={11} filled={filled} />
-    ))}
+/** A clay axis frame: rounded plum L with a light top edge. */
+const Axes = ({ ticks = false }: { ticks?: boolean }) => (
+  <g filter="url(#clay-shadow)">
+    <path d="M7 5 V43 H57" stroke="url(#g-plum)" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    {ticks &&
+      [13, 21, 29, 37].map((y) => (
+        <path key={y} d={`M7 ${y} H10.5`} stroke="#4a3045" strokeWidth="2" strokeLinecap="round" />
+      ))}
+    <path d="M6.2 6 V42.2 H56" stroke="#fff" strokeOpacity="0.35" strokeWidth="0.8" fill="none" strokeLinecap="round" />
   </g>
 );
 
-/** Small drawings of the three kinds of chart, half made, stuffed like a puffer jacket. */
+/** A glazed bead on the line, with its shine. */
+const Bead = ({ x, y, glaze = 'coral' }: { x: number; y: number; glaze?: string }) => (
+  <g filter="url(#clay-shadow)">
+    <circle cx={x} cy={y} r="3.6" fill={`url(#r-${glaze})`} />
+    <circle cx={x - 1.1} cy={y - 1.2} r="1" fill="#fff" opacity="0.75" />
+  </g>
+);
+
+/** A clay bar standing on the axis: lit face, shaded side, a shine down the left. */
+const ClayBar = ({ x, h, glaze }: { x: number; h: number; glaze: string }) => (
+  <g filter="url(#clay-shadow)">
+    <rect x={x} y={41 - h} width="8.5" height={h} rx="2.6" fill={`url(#g-${glaze})`} />
+    <rect x={x + 1.6} y={43 - h} width="1.3" height={h - 6} rx="0.65" fill="#fff" opacity="0.5" />
+  </g>
+);
+
+/** A pie slice from `a` to `b` degrees (clockwise from 12), pushed out by `pop` along its middle. */
+const slice = (a: number, b: number, r: number, pop = 0): string => {
+  const rad = (d: number) => ((d - 90) * Math.PI) / 180;
+  const mid = rad((a + b) / 2);
+  const cx = 30 + pop * Math.cos(mid);
+  const cy = 25 + pop * Math.sin(mid);
+  const p = (d: number) => `${(cx + r * Math.cos(rad(d))).toFixed(2)} ${(cy + r * Math.sin(rad(d))).toFixed(2)}`;
+  return `M${cx.toFixed(2)} ${cy.toFixed(2)} L${p(a)} A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${p(b)} Z`;
+};
+
+/** Small drawings of the three kinds of chart, half made, in glazed clay. */
 const FIXTURES = [
   {
     label: 'Line',
     art: (
       <>
-        <g filter="url(#puff-shadow)">
-          <path d={LINE_DONE} stroke="url(#puff-plum)" strokeWidth="7" fill="none" strokeLinecap="round" />
-          {/* pinched seams across the tube */}
-          <path d={LINE_DONE} stroke="#2a1626" strokeOpacity="0.35" strokeWidth="7" fill="none" strokeDasharray="0.7 5.8" strokeDashoffset="-3" />
-        </g>
-        <path
-          d={LINE_DONE}
-          transform="translate(-0.5 -1.6)"
-          stroke="#fff"
-          strokeOpacity="0.42"
-          strokeWidth="1.8"
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray="3.6 2.9"
-          strokeDashoffset="-4.4"
-        />
-        <path d={LINE_TODO} stroke="var(--ink-soft)" strokeOpacity="0.5" strokeWidth="4" fill="none" strokeLinecap="round" strokeDasharray="0.01 5.6" />
-        <circle cx="35" cy="22" r="4.6" fill="url(#puff-coral)" filter="url(#puff-shadow)" />
-        <ellipse cx="33.6" cy="20.4" rx="1.6" ry="1" fill="#fff" opacity="0.6" />
+        <Axes ticks />
+        <path d="M14 34 L24 21 L34 27 L44 13" stroke="url(#g-coral)" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#clay-shadow)" />
+        <path d="M44 13 L53 18" stroke="#694a60" strokeOpacity="0.55" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0.01 4.4" />
+        <Bead x={14} y={34} />
+        <Bead x={24} y={21} />
+        <Bead x={34} y={27} />
+        <Bead x={44} y={13} />
+        <circle cx="53" cy="18" r="3.2" fill="rgb(255 255 255 / 0.6)" stroke="#694a60" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="1.6 1.4" />
       </>
     ),
   },
@@ -98,10 +94,11 @@ const FIXTURES = [
     label: 'Bars',
     art: (
       <>
-        <QuiltBar x={4} pillows={3} filled />
-        <QuiltBar x={17} pillows={5} filled />
-        <QuiltBar x={30} pillows={4} filled={false} />
-        <QuiltBar x={43} pillows={2} filled={false} />
+        <Axes />
+        <ClayBar x={13} h={20} glaze="rose" />
+        <ClayBar x={24} h={32} glaze="coral" />
+        <ClayBar x={35} h={26} glaze="butter" />
+        <rect x="46" y="24" width="8.5" height="17" rx="2.6" fill="rgb(255 255 255 / 0.5)" stroke="#694a60" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="2 1.6" />
       </>
     ),
   },
@@ -109,18 +106,15 @@ const FIXTURES = [
     label: 'Pie',
     art: (
       <>
-        <g filter="url(#puff-shadow)">
-          <circle cx="30" cy="25" r="20" fill="url(#puff-bisque)" />
-          <path d="M30 25 L30 5 A20 20 0 0 1 49 31 Z" fill="url(#puff-plum-r)" />
+        <g filter="url(#clay-shadow)">
+          <path d={slice(0, 225, 19)} fill="url(#r-coral)" />
+          <path d={slice(225, 300, 19)} fill="url(#r-butter)" />
+          <path d={slice(300, 360, 19, 4.5)} fill="url(#r-mint)" />
         </g>
-        {/* quilting: a stitched ring and stitched seams */}
-        <circle cx="30" cy="25" r="11" fill="none" stroke="#5a2846" strokeOpacity="0.28" strokeWidth="0.7" strokeDasharray="1.3 1.3" />
-        <path d="M30 25 L30 5 M30 25 L49 31" stroke="#fff" strokeOpacity="0.5" strokeWidth="0.8" strokeDasharray="1.3 1.3" />
-        <ellipse cx="22" cy="14" rx="5" ry="2.4" fill="#fff" opacity="0.45" transform="rotate(-30 22 14)" />
-        <ellipse cx="37" cy="12" rx="3" ry="1.4" fill="#fff" opacity="0.3" transform="rotate(30 37 12)" />
-        <path d="M30 25 L12 36" stroke="var(--ink-soft)" strokeOpacity="0.6" strokeWidth="1.6" strokeLinecap="round" strokeDasharray="0.01 3.4" />
-        <circle cx="12" cy="36" r="4" fill="url(#puff-coral)" filter="url(#puff-shadow)" />
-        <ellipse cx="10.8" cy="34.6" rx="1.4" ry="0.9" fill="#fff" opacity="0.6" />
+        {/* rim shine and the seam where the slices meet */}
+        <path d={`M${30 + 15.5 * Math.cos((-160 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-160 * Math.PI) / 180)} A15.5 15.5 0 0 1 ${30 + 15.5 * Math.cos((-95 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-95 * Math.PI) / 180)}`} stroke="#fff" strokeOpacity="0.55" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <path d={slice(225, 300, 19)} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="0.8" />
+        <circle cx="30" cy="25" r="2.4" fill="url(#r-plum)" />
       </>
     ),
   },

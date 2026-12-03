@@ -1649,7 +1649,7 @@ g > .slice ~ text {
 }
 .fixture svg {
   width: 100%;
-  max-height: 52px;
+  max-height: clamp(52px, 13dvh, 78px);
   overflow: visible;
 }
 .fixture .kind {
