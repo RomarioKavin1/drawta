@@ -1,280 +1,314 @@
 ---
 name: drawta
-description: A hand-hung stadium scoreboard for a daily three-chart guessing game.
+description: A pastel pottery studio for a daily three-chart guessing game.
 colors:
-  board: "#17402f"
-  board-deep: "#10301f"
-  board-line: "#2b5a45"
-  board-line-alt: "#23503d"
-  board-ink: "#c3d4c8"
-  plate: "#e8ece5"
-  plate-edge: "#c9d0c6"
-  plate-ink: "#12261b"
-  plate-ink-soft: "#3f5a4a"
-  plate-disabled: "#b8c2b9"
-  chalk: "#f4f6f0"
-  amber: "#f5b21d"
-  amber-deep: "#d48e06"
-  amber-ink: "#2b1b00"
-  amber-disabled: "#b99a54"
+  studio: "#efd5ce"
+  studio-deep: "#e3c1b9"
+  slab: "#fbf3ee"
+  ink: "#4a3045"
+  ink-soft: "#694a60"
+  celadon: "#bfe3cf"
+  sky: "#c7d8f6"
+  lilac: "#ddcdf3"
+  butter: "#f6e2a6"
+  rose: "#f2c6d3"
+  bisque: "#e9cdbb"
+  bisque-deep: "#b98d76"
+  coral: "#f08a68"
+  coral-deep: "#d9694a"
+  coral-ink: "#4a1c0e"
+  crowd: "#6f8fc8"
 typography:
   display:
-    fontFamily: "Board, 'Arial Narrow', sans-serif"
-    fontSize: "clamp(2.4rem, 11vw, 3.4rem)"
-    fontWeight: 900
-    lineHeight: 0.85
-    letterSpacing: "-0.01em"
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "clamp(2.6rem, 12vw, 3.6rem)"
+    fontWeight: 800
+    lineHeight: 0.8
+    letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Board, 'Arial Narrow', sans-serif"
-    fontSize: "clamp(1.3rem, 5vw, 1.8rem)"
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "clamp(1.8rem, 8vw, 2.4rem)"
     fontWeight: 800
     lineHeight: 1.02
-    letterSpacing: "0.005em"
+    letterSpacing: "-0.01em"
   score:
-    fontFamily: "Stencil, Board, 'Arial Narrow', sans-serif"
-    fontSize: "2.3rem"
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "2.2rem"
     fontWeight: 800
     lineHeight: 1
-    fontFeature: "'tnum'"
-  number:
-    fontFamily: "Board, 'Arial Narrow', sans-serif"
-    fontSize: "1.05rem"
-    fontWeight: 800
-    lineHeight: 1
-    letterSpacing: "0.01em"
-    fontFeature: "'tnum'"
+    fontFeature: "tnum"
   title:
-    fontFamily: "Plate, system-ui, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 700
-    lineHeight: 1.2
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "clamp(1.15rem, 4.6vw, 1.6rem)"
+    fontWeight: 800
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+  button:
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "1.02rem"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "0.005em"
   body:
-    fontFamily: "Plate, system-ui, sans-serif"
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 500
-    lineHeight: 1.35
-  button:
-    fontFamily: "Plate, system-ui, sans-serif"
-    fontSize: "0.86rem"
-    fontWeight: 700
-    lineHeight: 1
-    letterSpacing: "0.02em"
+    lineHeight: 1.4
   label:
-    fontFamily: "Plate, system-ui, sans-serif"
-    fontSize: "0.62rem"
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "0.74rem"
     fontWeight: 700
     lineHeight: 1
-    letterSpacing: "0.08em"
+  chart-text:
+    fontFamily: "Clay, ui-rounded, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 700
 rounded:
-  key: "2px"
-  plate: "3px"
-  board: "4px"
-  sheet: "6px"
+  s: "14px"
+  m: "22px"
+  l: "32px"
+  pill: "999px"
+  round: "50%"
 spacing:
-  hairline: "4px"
-  tight: "6px"
   unit: "8px"
+  unit-1-25: "10px"
   unit-1-5: "12px"
   unit-2: "16px"
   unit-3: "24px"
-  rail: "52px"
+  rail: "56px"
 components:
-  plate:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.plate-ink}"
-    rounded: "{rounded.plate}"
-  button-plate:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.plate-ink}"
+  button-clay:
+    backgroundColor: "{colors.slab}"
+    textColor: "{colors.ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.plate}"
-    padding: "0 20px"
-    height: "44px"
-  button-plate-disabled:
-    backgroundColor: "{colors.plate-disabled}"
-    textColor: "{colors.plate-ink}"
+    rounded: "{rounded.m}"
+    padding: "2px 20px 0"
+    height: "48px"
+  button-clay-disabled:
+    backgroundColor: "{colors.studio-deep}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.m}"
   button-primary:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.amber-ink}"
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.coral-ink}"
     typography: "{typography.button}"
-    rounded: "{rounded.plate}"
-    padding: "0 20px"
-    height: "52px"
-  button-primary-disabled:
-    backgroundColor: "{colors.amber-disabled}"
-    textColor: "{colors.amber-ink}"
-  button-painted:
-    textColor: "{colors.chalk}"
+    rounded: "{rounded.l}"
+    padding: "2px 20px 0"
+    height: "56px"
+  button-quiet:
+    textColor: "{colors.ink}"
     typography: "{typography.button}"
+    rounded: "{rounded.m}"
     padding: "0 10px"
-    height: "44px"
-  innings-upcoming:
-    backgroundColor: "{colors.board-deep}"
-    textColor: "{colors.board-ink}"
-    rounded: "{rounded.plate}"
-    height: "44px"
-  innings-current:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.amber-ink}"
-    rounded: "{rounded.plate}"
-    height: "44px"
-  innings-done:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.plate-ink}"
-    rounded: "{rounded.plate}"
-    height: "44px"
-  chart-board:
-    backgroundColor: "{colors.board-deep}"
-    rounded: "{rounded.board}"
-  total-plate:
-    backgroundColor: "{colors.amber}"
-    textColor: "{colors.amber-ink}"
-    rounded: "{rounded.plate}"
+    height: "48px"
+  button-icon:
+    backgroundColor: "{colors.slab}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.round}"
+    size: "44px"
+  step-pebble:
+    backgroundColor: "{colors.studio-deep}"
+    textColor: "{colors.ink-soft}"
+    rounded: "{rounded.pill}"
+    padding: "2px 7px 0"
+    height: "46px"
+    width: "48px"
+  step-pebble-current:
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.coral-ink}"
+    rounded: "{rounded.pill}"
+    height: "46px"
+  title-plate:
+    backgroundColor: "{colors.butter}"
+    textColor: "{colors.ink}"
+    typography: "{typography.title}"
+    rounded: "{rounded.m}"
+    padding: "9px 18px 7px"
+  chart-slab:
+    backgroundColor: "{colors.slab}"
+    rounded: "{rounded.m}"
+  score-tag:
+    backgroundColor: "{colors.slab}"
+    textColor: "{colors.ink}"
+    typography: "{typography.score}"
+    rounded: "{rounded.pill}"
+    padding: "8px 22px 4px"
+  total-medallion:
+    backgroundColor: "{colors.coral}"
+    textColor: "{colors.coral-ink}"
+    rounded: "{rounded.round}"
+    width: "104px"
+  shelf:
+    backgroundColor: "{colors.studio-deep}"
+    rounded: "{rounded.l}"
+    padding: "12px"
   sheet:
-    backgroundColor: "{colors.plate}"
-    textColor: "{colors.plate-ink}"
-    rounded: "{rounded.sheet}"
+    backgroundColor: "{colors.slab}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.l}"
+    width: "min(600px, calc(100% - 20px))"
 ---
 
 # Design System: drawta
 
 ## Overview
 
-**Creative North Star: "The Hand-Hung Scoreboard"**
+**Creative North Star: "The Pastel Pottery Studio"**
 
-drawta is a painted stadium scoreboard at full bleed. The ground is scoreboard green with faint horizontal planks; everything that carries a fact is a cream enamel plate screwed onto it, with a hairline edge, a soft drop shadow and a bolt in each corner. What the player makes is chalked onto the board in rough white; what is true is hung up in amber. Each day is a match of three innings (line, bar, pie), and the result is the board at full time.
+drawta is a potter's studio on a plaster-pink wall. Each day's chart is a half-made piece. The player's guess is soft unfired bisque clay shaped by hand; Fire puts it in the kiln; the real data comes out as glossy coral glaze over it. Every surface is the same material, puffy clay lit from the top left, so the whole game reads as one set of objects on one bench rather than cards on a page.
 
-The system is dense and tactile, built for a phone in the feed at 320 px and up. Colour is rationed: green and cream carry the whole screen, chalk marks the player's hand, and amber is the one hot colour, kept for the truth, for "now", for the primary action and for the total. Numbers speak in a condensed display face, stencil-cut when they sit on a plate; words on plates and in running text use a plain grotesque. Motion is almost absent: the one moment is the score plate swinging onto its hook when the truth is up. Everything else is utility motion (a sheet dropping in, a pulsing start cue, a 1 px button press).
+Density is low and tactile: big rounded forms, one face, generous thumb targets (48px floor, 56-60px for the main actions). Colour is a restricted pastel glaze set on a warm plaster ground with plum ink, and exactly one hot colour, kiln coral, which means "the truth" or "the one thing to press". Motion is clay physics: presses squash, screens are kneaded into place, scores are stamped, the slab glows when fired. Everything springs a little past its rest and settles.
+
+The direction explicitly refuses the category default (a white editorial chart with a pencil scribble) and the generic claymorphism widget stack (white puffy cards on lavender). The ground is pink plaster, the pieces are glazed, the chart slab is recessed rather than floating.
 
 **Key Characteristics:**
-- Full-bleed painted green board with 64 px plank lines; no white surfaces except plates and sheets.
-- One module: the bolted cream plate. Buttons are plates.
-- Chalk (textured SVG filter) for every mark the player draws, in every view.
-- Amber as a reserved signal, never decoration.
-- Condensed numerals everywhere; stencil-cut numerals on plates.
-- One motion moment (the hung score plate); reduced motion collapses every animation and transition.
+- One material: every surface is puffy clay with a top-left highlight, bottom-right inner shade and a long soft drop.
+- Plaster-pink studio ground, plum ink, four pastel glazes plus rose and bisque.
+- Kiln coral is reserved for the truth and the single primary action.
+- Guess = matte bisque clay (#clay filter); truth = glossy coral glaze (#glaze filter).
+- One rounded face, Baloo 2, self-hosted as 'Clay', weights 500-800.
+- Spring motion everywhere, with reduced-motion fallbacks that keep the state change and drop the travel.
 
 ## Colors
 
-A two-material palette (painted green board, cream enamel plate) with chalk for the player and one reserved signal amber.
+A warm plaster ground with plum ink, a restricted pastel glaze set, and one kiln coral that carries all the heat.
 
 ### Primary
-- **Scoreboard Amber** (amber): the truth and "now". The revealed real data line, bars and pie slices; the current innings plate; the primary action plate (Play, Lock it in, Post my score); the Total plate on the linescore; drag handles, the line cursor and the start cue, the moving "now" light on the board. Its deep tone (amber-deep) edges amber plates and alternates pie slices; amber-ink is the dark brown text on amber.
+- **Kiln Coral** (coral): the real data once fired (line, bars, pie slices in reveal and result), the one primary button on any screen, the current step pebble, and the total medallion. Nothing decorative is ever coral.
+- **Deep Kiln Coral** (coral-deep): the stroke on fired coral bars and the base of coral drop shadows.
+- **Coral Ink** (coral-ink): text on coral; also the error hint colour, underlined with a wavy coral line.
+
+### Secondary
+- **Bisque** (bisque): unfired clay fill for the player's dragged bars; sixth glaze in the pie cycle.
+- **Deep Bisque** (bisque-deep): the player's line coil and its ghost after reveal, bar outlines, the "You" key, scrollbar thumbs.
+
+### Tertiary
+- **Celadon** (celadon), **Sky** (sky), **Lilac** (lilac), **Butter** (butter), **Rose** (rose): the glaze set. Celadon, sky and lilac mark the three charts in order (feed shelf pieces, done step pebbles, result line score, how-to step numbers). Butter is the chart title plate and notices. Lilac is also the Day pill, the selection colour and your own row in the league table. Rose appears only in the pie cycle.
+- **Crowd Blue** (crowd): the everyone-else average (dotted line or tick) and the focus ring. It is the only cool saturated colour and stays thin.
 
 ### Neutral
-- **Painted Board Green** (board): the full-bleed ground, under a repeating 1 px plank line at rgb(0 0 0 / 0.12) every 64 px.
-- **Deep Board** (board-deep): recessed surfaces cut into the board: the chart box, the full-time panel, upcoming innings, and the stroke halo behind SVG text.
-- **Board Line** (board-line): hairline frames, grid lines, table rules and pie slices before the reveal (alternating with board-line-alt).
-- **Board Ink** (board-ink): secondary text painted on the board, axis lines, tick labels, and the crowd's dotted guess.
-- **Enamel Cream** (plate): every plate and button face, the shown data series and bars, the sheet surface.
-- **Plate Edge** (plate-edge): the 1 px plate border and rules inside sheets.
-- **Plate Ink** (plate-ink) and **Soft Plate Ink** (plate-ink-soft): text and bolts on plates; soft ink for labels, "/40" maxima and secondary sheet text.
-- **Chalk White** (chalk): primary text on the board and every stroke the player draws.
-- **Disabled plates** (plate-disabled, amber-disabled): the dulled faces of disabled plate and primary buttons.
+- **Studio Plaster** (studio): page ground, lit by two radial washes (white from the top left, lilac from the bottom right), fixed to the viewport.
+- **Deep Plaster** (studio-deep): recessed trays (feed shelf, result tray), inactive step pebbles, disabled buttons, chart gridlines.
+- **Slab** (slab): the clay pieces themselves (buttons, plates, sheets) and the chart slab; also the halo stroke behind chart text.
+- **Plum Ink** (ink): all primary text, the given part of every chart (series line, known bars), and the drag handles.
+- **Soft Plum** (ink-soft): secondary text, axis line, chart labels, cursor.
 
 ### Named Rules
-**The Amber Is Truth Rule.** Amber means "this is real" or "this is now": the revealed data, the current innings, the one primary action, the total. Never use it for decoration, categories or emphasis.
+**The Kiln Rule.** Coral means fired truth or the one action to take. One coral button per screen; no coral ornament, ever.
 
-**The Chalk Is You Rule.** The player's guess is chalk white with the `#chalk` filter in every view: while drawing, in the reveal, and in the result. The crowd is dotted board ink. Real data is amber. Those three never swap.
+**The Restricted Glaze Rule.** Only the glazes in the frontmatter. The three charts are always celadon, sky, lilac in that order; the pie cycles celadon, sky, lilac, butter, rose, bisque.
+
+**The Clay and Glaze Rule.** The player's guess is bisque with the #clay filter (matte, grained, puffed edge). The truth is coral with the #glaze filter (specular streak). Never swap materials between them.
 
 ## Typography
 
-**Number Font:** Big Shoulders Display, as `Board` (fallback Arial Narrow)
-**Plate Number Font:** Big Shoulders Stencil Display, as `Stencil` (fallback Board, Arial Narrow)
-**Word Font:** Archivo, as `Plate` (fallback system-ui)
+**Display Font:** Baloo 2 variable, self-hosted as 'Clay' (weights 400-800), with ui-rounded, system-ui, sans-serif fallback.
+**Body Font:** the same face.
 
-All three are variable woff2 files self-hosted from `@fontsource-variable`; nothing loads from outside the bundle.
-
-**Character:** A tall condensed scoreboard face does the shouting (numbers, wordmark, chart titles, verdicts) and turns stencil-cut wherever a number is hung on a plate; a sturdy grotesque handles everything that has to be read in a sentence or pressed as a button.
+**Character:** one soft, round, heavy face carries words and numbers alike, like letters pressed into clay. Hierarchy comes from size and weight 800 versus 500-700, never from a second family.
 
 ### Hierarchy
-- **Display** (Board 900, clamp(2.4rem, 11vw, 3.4rem), 0.85): the "drawta" wordmark on the feed card only.
-- **Headline** (Board 800, clamp(1.3rem, 5vw, 1.8rem), 1.02): chart titles on the title plate; the same face at 1.2 to 2.4rem for the verdict, the "closer than" line, the feed tagline, sheet headings and the how-to heading.
-- **Score** (Stencil 800, 2.3rem, tabular): the hung score plate; linescore numerals at clamp(1.7rem, 8vw, 2.3rem) and the total at clamp(2.6rem, 12vw, 3.4rem); the Day plate; league ranks, points and streaks.
-- **Number** (Board 800, tabular, 0.01em): inline numbers on the board (players today, streak, countdown, legend values, axis ticks at 12px).
-- **Title** (Archivo 700, 0.95rem, 1.2): per-chart headings on the result.
-- **Body** (Archivo 500, 16px, 1.35): running text, hints (0.9rem), captions and sources (0.7 to 0.82rem).
-- **Button** (Archivo 700, 0.86rem, uppercase, 0.02em): plate button labels.
-- **Label** (Archivo 700, 0.58 to 0.66rem, uppercase, 0.08em): the scoreboard's own captions: LINE / BARS / PIE on innings and linescore plates, column heads in the legend and league table.
+- **Display** (800, clamp(2.6rem, 12vw, 3.6rem), 0.8): the drawta wordmark only, with a white top edge and soft plum drop.
+- **Headline** (800, clamp(1.8rem, 8vw, 2.4rem), 1.02): the how-to screen heading; sheet headings use 1.6rem at line-height 1.
+- **Score** (800, 2.2rem, 1, tabular): the round's score tag; the result medallion scales to clamp(2.2rem, 11vw, 3.2rem) and line scores to clamp(1.5rem, 7vw, 2.1rem).
+- **Title** (800, clamp(1.15rem, 4.6vw, 1.6rem), 1.1): chart titles on the butter plate; the feed tagline sits at clamp(1.15rem, 5.2vw, 1.5rem).
+- **Body** (500, 16px, 1.4): running text; hints at 0.92rem in soft plum.
+- **Button** (800, 1.02rem, 1): every button label, sentence case.
+- **Label** (700, 0.66-0.8rem, 1): step pebble names, line-score names, table headers, unit and source line. Sentence case, never tracked uppercase.
+- **Chart text** (700, 12px): SVG labels in soft plum with a 3px slab halo; pie slice numbers 16px 800 in ink.
 
 ### Named Rules
-**The Stencil On Plates Rule.** A number painted on the board is Board; the same number hung on a plate is Stencil. Words never take the stencil.
-
-**The Tabular Numbers Rule.** Every number uses tabular figures so scores and percentages line up in columns.
+**The One Face Rule.** Baloo 2 ('Clay') is the only typeface. Every number uses weight 800 and tabular figures.
 
 ## Layout
 
-The game is one flex column, max 720 px wide, filling 100dvh with 8 px gaps and 12 px side padding (the spacing unit is 8 px; observed steps are 4, 6, 8, 12, 16, 24). A round never scrolls: a 52 px top rail (innings plates, Day, help, info, close), the chart header, the chart box taking all remaining height (min 200 px), a one-line hint, and the Reset and Lock plates at the thumb in a 1fr / 2fr grid at 52 px tall. Result and already-played screens release the height and scroll.
+A single centred column: the game is capped at 720px, the feed card at 560px, sheets at 600px. Spacing is built from an 8px unit (multiples 1, 1.25, 1.5, 2, 2.25, 3); the top bar is a 56px rail. A round is a full-height flex column (100dvh, no page scroll while drawing): top bar with three step pebbles and Day plate, chart header, the chart slab taking all remaining height (min 200px), the hint, then the action row at the thumb in a 1:2 grid (Smooth, Fire it). The reveal swaps the action row for one full-width primary. The result screen is allowed to scroll.
 
-- **Narrow phones:** below 375 px wide the Day label leaves the top rail. Below 560 px tall the chart source line hides and the score row tightens from 56 to 48 px.
-- **Feed card:** a centred grid, max 560 px, exactly 100dvh with overflow hidden, taps only. Wordmark and Day plate, tagline, three fixture plates in a three-column grid, the wide amber Play plate (56 px), then a slim rail with players-today and streak. Height tiers keep Play in view: at max-height 480 px the tagline goes and the gap tightens to 10 px; at max-height 380 px the fixture sketches go, fixture titles clamp to two lines and the wordmark drops to 2.2rem.
-- **Bar chart:** twelve bars in one row that never wraps; it scales. Hidden bars always get a thumb's width (at least 40 px) and visible bars share the rest down to 8 px. The y-axis gutter (34 px) appears only at chart widths of 360 px and up; below that the ticks sit inside the plot with a board-deep halo. Bar labels are rotated -90 degrees and shortened at a word boundary.
-- **Result linescore:** inside the full-time panel, a four-column grid (1fr 1fr 1fr 1.35fr, 6 px gaps): Line, Bars and Pie plates showing score over max, and a wider amber Total plate. The verdict and the chalk streak tally sit under it; then the share action full width, League table and Earlier days side by side; then each chart again at 200 px with its key line.
+The feed card is a vertically centred grid sized to the inline viewport and tiers by height: under 480px the tagline is dropped and gaps tighten to 10px; under 380px the shelf pieces become rows (36px-wide mini chart plus the kind name, titles hidden) and the wordmark drops to 2.3rem. Play always stays in view. Under 560px tall in the game, the source credit is hidden and the score row shrinks to 52px. Under 375px wide the round's Day plate is hidden.
+
+Bar charts use a frame with a 40px left gutter for the y axis at widths of 360px and up (12px right), 8px each side below that, 30px top and 86px bottom for rotated labels. When equal bands would be narrower than a thumb, each hidden (draggable) bar keeps a 40px band and the visible bars share what is left, down to 8px; a press within 20px of a hidden bar's centre counts as a hit. Tick labels sit outside the plot when the gutter exists, inside with a slab halo when it does not.
 
 ## Elevation & Depth
 
-Depth is physical, not ambient. Plates sit proud of the board with a soft drop shadow and a lit top edge; the chart box and full-time panel are cut into the board with a darker fill and an inset shadow. Sheets are a plate swung down over the board, with the heaviest shadow and a dark green scrim.
+Depth is entirely clay light: one light source at the top left. Raised pieces carry a white inner highlight top-left, a plum inner shade bottom-right and a long soft drop below; trays and the chart slab are recessed with the inverse. There are no hard shadows, borders or outlines on surfaces.
 
 ### Shadow Vocabulary
-- **Plate at rest** (`box-shadow: 0 2px 5px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.7)`): every plate and button.
-- **Plate lifted** (`0 4px 9px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.7)`): button hover, with translateY(-1px).
-- **Plate pressed** (`0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.5)`): button active, with translateY(1px).
-- **Board recess** (`inset 0 2px 10px rgb(0 0 0 / 0.35)`): the chart box.
-- **Sheet** (`0 18px 40px rgb(0 0 0 / 0.55)`): dialogs, over a `rgb(8 24 16 / 0.7)` backdrop.
+- **Puff** (`--puff`): the resting state of every clay piece (buttons, plates, keys, avatars, sub-score cards).
+- **Puff lift** (`--puff-lift`): hover; the piece rises 2px and the drop lengthens.
+- **Puff pressed** (`--puff-pressed`): active; the highlight and shade invert as the piece is pushed into the wall.
+- **Recess** (`--recess`): trays and the chart slab, inactive step pebbles, and disabled buttons (a disabled button is pressed flat into the wall).
+- **Coral puff**: primary buttons and the total medallion use the same geometry with a warm highlight and a coral-tinted drop.
+- **Sheet drop**: sheets carry a white inner highlight and a long 30px/60px plum drop over a 35% plum backdrop.
 
 ### Named Rules
-**The Soft Shadow Rule.** Shadows are soft and short, as from stadium light on enamel. No hard offset shadows, no glows.
+**The Top-Left Light Rule.** Every shadow assumes light from the top left. Highlights go up-left, shades and drops go down-right or below.
+
+**The Raised or Recessed Rule.** A surface is either a raised clay piece (puff) or a tray pressed into the wall (recess). Pieces sit on trays; trays never float.
 
 ## Shapes
 
-Nearly square. Plates and buttons have a 3 px radius, recessed boards 4 px, sheets 6 px, legend keys 2 px. Every plate carries four bolts: 1.4 px dots, 6 px in from each corner, in soft plate ink (dark amber on amber plates). Bolts are the only ornament. Lines are hairline (1 px) frames; the sheet header is ruled with a 2 px plate-ink line. Icons are hand-drawn 24 px SVGs on a single 2.2 px round stroke inside a rounded square.
+Everything is soft and pillowy. Three radii: 14px for small inset rows (league table row ends), 22px for pieces and the chart slab, 32px for big actions, trays, sub-score cards and sheets. Step pebbles, the Day pill and the score tag are full pills; icon buttons, pie keys, step numbers, avatars and the total medallion are circles. Inside charts, known bars round at 6px, the draw area at 12px, and every line has round caps and joins. Icons are hand-drawn on a 24px grid with one 2.2px round stroke and 7px-radius frames.
 
 ## Components
 
 ### Buttons
-Every button is a plate: tactile, bolted, uppercase.
-- **Shape:** gently squared (3px radius), 1 px plate-edge border, minimum 44 by 44 px.
-- **Plate (default):** cream face, plate-ink text, 0 20px padding.
-- **Primary:** amber face, amber-ink text, amber-deep border, dark amber bolts. One per screen.
-- **Hover / Active:** lifts 1 px with a longer shadow; presses 1 px down. 160 ms on the shared ease (cubic-bezier(0.16, 1, 0.3, 1)).
-- **Focus:** 3 px amber outline, 2 px offset, on every focusable element.
-- **Disabled:** dulled face, faded ink, flattened shadow.
-- **Painted:** quiet chalk text straight on the board, no plate, no shadow; a faint white wash on hover. For secondary actions in rails.
-- **Icon:** 44 px square plate holding one hand-drawn icon; inside sheets it loses its bolts, border and shadow.
+Squishy clay pieces that give under the thumb.
+- **Shape:** gently rounded (22px), 48px minimum in both directions; actions in the round, reveal and how-to rise to 56-60px and 32px radius.
+- **Default:** slab clay with plum label, resting on Puff.
+- **Primary:** kiln coral with coral-ink label and the coral puff. One per screen: Fire it, Next chart, the feed card's Play, Post my score, Log in.
+- **Hover:** rise 2px and swell to 1.015 on Puff lift, with the spring.
+- **Active:** the press squash, scale(1.04, 0.92), on Puff pressed, in 90ms; released with the 520ms spring.
+- **Disabled:** pressed flat into the wall (deep plaster, Recess, 42% plum label); a disabled primary goes pale coral.
+- **Quiet:** no piece of its own (no fill, no shadow) until hover, when it gains a half-white puff. Used for the top-bar icons and Try again.
+- **Icon:** a 44px circle with a hand-drawn 22px icon.
 
-### Innings rail
-Three 44 px cells at the top of a round, each a caption over a stencil number. Upcoming innings are recessed (board-deep, board-ink text); the current one is an amber plate; finished ones become cream plates.
+### Step pebbles
+Three pill pebbles (48 x 46px) in the top bar, one per chart, labelled with the chart kind and its points. Waiting pebbles are recessed deep plaster; the current one is coral, raised and scaled to 1.06; done ones turn celadon, sky, lilac in order and rise onto Puff.
 
-### Chart board
-The recessed board every chart is drawn on (board-deep, 1 px board-line frame, 4 px radius, inset shadow). Shown data is cream, 3 px round strokes or flat bars; the region to guess is a faint dashed draw area; grid lines are board-line; text is Board at 12 px with a 3 px board-deep halo. The player's line, bars and pie cuts are chalk with the `#chalk` filter (fractal-noise displacement plus speckled holes). After the lock, the truth draws in amber over the chalk; the crowd is a dotted (0.1 / 7 dash) board-ink line.
+### Chart slab
+The recessed slab (22px, Recess) the chart is worked on. When fired it runs the kiln glow: a 1.5s coral inner glow that peaks at 30% and cools as the glaze sets. Chart marks:
+- **Given data:** plum ink, 3.5px rolled line or 6px-rounded bars.
+- **Guess:** a 7px bisque-deep coil, or bisque bars with a bisque-deep stroke, both through #clay.
+- **Truth:** coral, 5px, through #glaze; fired bars coral with a coral-deep stroke; fired pie slices alternate coral and a lighter coral.
+- **Ghost of the guess after reveal:** a 5px bisque-deep coil (lines in pie and bar are 5px, unfiltered).
+- **Crowd:** crowd-blue round dots (3.5px, 0.1/8 dash).
+- **Handles:** plum ink with a 3px slab ring and #glaze; they swell to 1.15 on hover and squash to (1.3, 1.1) while held.
+- **Draw area:** a faint bisque wash with a dashed bisque outline marking where to shape.
+- **Start cue:** a plum ring pulsing outward from the last known point with "start here".
 
-### Score plate
-**Signature.** The round score, a stencil numeral with a soft "/40" in plate-ink-soft, hung on the board after the reveal. It swings onto its hook once: 900 ms `hang` keyframe from -22 px and -9 degrees, overshooting to 4 degrees, settling through -1.5 degrees, pivoting 14 px above the plate.
+### Score tag and medallion
+The round's score is a slab pill pressed in by the stamp (drops from above, squashes to 1.22 x 0.78, settles) on the squish curve. On the result, the three line scores are kneaded in on celadon, sky, lilac with 80ms staggers, and the total is a round coral medallion (max 104px) stamped 240ms after them.
 
-### Linescore
-The board at full time: three innings plates and a wider amber Total plate in one row, inside the recessed full-time panel, with the streak as a chalk tally (groups of five) beneath.
+### Shelf and fixture pieces (feed card)
+A recessed 32px tray of deep plaster holding three raised pieces in celadon, sky and lilac, each with a mini half-drawn chart and the chart title (clamped to three lines), kneaded in with 70ms staggers. One wide coral Play sits below; players today and streak sit in a soft-plum rail under it.
+
+### Pots (streak)
+The streak on the result is a row of little glazed pots, one per day up to ten, cycling celadon, sky, lilac, butter with a soft-plum outline and #glaze. Each pops up from a squashed scale(1.2, 0.6) with a 60ms stagger.
 
 ### Sheets
-League table, earlier days, how to play and about: a cream plate dropped over the board (420 ms drop from -16 px), sticky header ruled in plate ink, Board headings. The league table uses stencil ranks and points, Label column heads, and the player's own row on a plate-edge wash in bold.
+How to play, About, League table and Earlier days open as a slab sheet (32px) that flops down from above with a stretch (translateY(-30px) scale(0.94, 1.06)) and springs to rest. The sticky header holds the title and a circular close piece on plaster.
 
-### Fixture plates
-On the feed card: three cream plates, each a small hand-drawn sketch of the chart type above the day's chart title (Archivo 700, 0.8rem, clamped to three lines).
+### League table
+Rows are plaster strips with 14px ends; your own row is lilac. Rank, points and streak are 1.2rem 800 tabular; avatars are 28px sky circles on Puff.
+
+### Motion
+Two spring curves and one ease drive everything. `--spring` overshoots to 1.13 and settles; `--squish` overshoots to 1.18, undershoots to 0.94 and settles. Screens arrive with the knead (from scale(1.03, 0.95) at 40% opacity, 640ms, from the bottom). The loading plate breathes between scale 1 and (1.05, 0.96). The reveal tweens the guess into the truth over 1200ms after a 400ms delay. Under reduced motion every animation and transition collapses to 1ms, the press squash is removed, and the reveal starts at the truth; state changes still happen.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** build every new surface from the bolted cream plate on the green board; a new control is a plate before it is anything else.
-- **Do** chalk every stroke the player makes with `filter: url(#chalk)` in `--chalk`, in every view where the guess appears.
-- **Do** show the crowd as a dotted `--board-ink` line, and the truth in amber.
-- **Do** keep the hang on the score plate as the only celebratory motion, and let `prefers-reduced-motion` collapse every animation and transition to 1 ms and one iteration.
-- **Do** keep hidden bars at least 40 px wide and drop the bar y-axis gutter below 360 px chart width rather than squeezing the targets.
-- **Do** keep the Play plate in view on short feed cards by shedding the tagline (max-height 480 px), then sketches (max-height 380 px).
-- **Do** keep text on the board on `--chalk` or `--board-ink`, and text on plates on `--plate-ink` or `--plate-ink-soft`.
+- **Do** build every surface as raised clay (Puff) or a recessed tray (Recess), lit from the top left.
+- **Do** keep kiln coral for the truth and the one primary action per screen.
+- **Do** draw the guess in bisque through #clay and the truth in coral through #glaze.
+- **Do** colour the three charts celadon, sky, lilac in that order wherever they appear together.
+- **Do** squash on press with scale(1.04, 0.92) and release on the spring; arrive screens with the knead.
+- **Do** keep hidden bars at least 40px wide and touch targets at least 44-48px.
+- **Do** collapse motion to instant state changes under prefers-reduced-motion.
 
 ### Don't:
-- **Don't** use amber for decoration, error states, categories or emphasis; it is spent on truth, now, the primary action and the total.
-- **Don't** put more than one amber primary plate on a screen.
-- **Don't** add ornaments beyond the four corner bolts: no shading on plates, no badges, no glows.
-- **Don't** use hard offset shadows or radii above 6 px.
-- **Don't** load fonts or images from outside the bundle; all faces are self-hosted.
-- **Don't** set `touch-action` or `overscroll-behavior` globally; the feed card runs inline and only the chart surfaces claim gestures.
+- **Don't** add a second typeface; Baloo 2 ('Clay') carries everything.
+- **Don't** use coral for decoration, badges or emphasis.
+- **Don't** add glazes outside the restricted set, or put white puffy cards on a lavender ground.
+- **Don't** give surfaces hard borders, outlines or hard offset shadows; depth comes only from clay light.
+- **Don't** use tracked uppercase labels or small heading labels above titles.
+- **Don't** let the inline feed card scroll or catch drags: it takes taps only, and Play stays in view at every height tier.

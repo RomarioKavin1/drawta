@@ -32,7 +32,7 @@ const FIXTURES = [
         <circle cx="30" cy="26" r="20" fill="var(--bisque)" />
         <path d="M30 26 L30 6 A20 20 0 0 1 49 32 Z" fill="var(--ink)" />
         <path d="M30 26 L12 37" stroke="var(--ink-soft)" strokeWidth="2" strokeDasharray="3 3" />
-        <circle cx="12" cy="37" r="3.5" fill="var(--coral)" />
+        <circle cx="12" cy="37" r="3.5" fill="var(--ink)" />
       </>
     ),
   },
@@ -64,6 +64,7 @@ export const Splash = () => {
               {f.art}
             </svg>
             <span className="title">{data?.charts[i]?.title ?? f.label}</span>
+            <span className="kind">{f.label}</span>
           </li>
         ))}
       </ul>

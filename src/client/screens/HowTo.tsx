@@ -2,7 +2,7 @@
 const STEPS = [
   { pts: 40, name: 'Line', text: 'Draw the rest of the line. Go over any stretch again to reshape it.' },
   { pts: 30, name: 'Bars', text: 'Drag each empty bar up or down to where you think it is.' },
-  { pts: 30, name: 'Pie', text: 'Drag the coral pegs round the edge to size each slice.' },
+  { pts: 30, name: 'Pie', text: 'Drag the round pegs on the edge to size each slice.' },
 ];
 
 export const HowTo = ({ onStart }: { onStart?: () => void }) => (

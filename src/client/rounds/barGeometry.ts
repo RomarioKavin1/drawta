@@ -5,10 +5,10 @@ const MIN_VISIBLE = 8;
 
 export const barFrame = ({ width, height }: Size): Frame => ({
   // A gutter for the y axis only where hidden bars still get a thumb's width.
-  left: width >= 360 ? 34 : 4,
-  right: width - 4,
-  top: 20,
-  bottom: height - 76,
+  left: width >= 360 ? 40 : 8,
+  right: width - (width >= 360 ? 12 : 8),
+  top: 30,
+  bottom: height - 86,
 });
 
 /** Horizontal band of one bar, gaps included. */

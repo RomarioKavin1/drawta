@@ -43,7 +43,7 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
     </p>
     <footer className="actions">
       <button type="button" disabled={locking} onClick={onReset}>
-        Smooth
+        Start over
       </button>
       <button
         type="button"
@@ -95,7 +95,7 @@ const PieRound = (props: PlayProps) => {
   return (
     <RoundFrame
       {...props}
-      hint="Drag the coral pegs to size the slices."
+      hint="Drag the pegs on the edge to size the slices."
       answer={round.answer}
       onReset={round.reset}
       legend={<PieLegend chart={chart} values={round.values} />}

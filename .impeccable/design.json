@@ -1,479 +1,602 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T09:42:11.023658+00:00",
+  "generatedAt": "2026-12-03T12:47:27.604053+00:00",
   "title": "Design System: drawta",
   "extensions": {
     "colorMeta": {
-      "board": {
+      "studio": {
         "role": "neutral",
-        "displayName": "Painted Board Green",
-        "canonical": "#17402f",
+        "displayName": "Studio Plaster",
+        "canonical": "#efd5ce",
         "tonalRamp": [
-          "#1c3128",
-          "#2d5a47",
-          "#3a8767",
-          "#43b888",
-          "#72c4a2",
-          "#9fd1bc",
-          "#c9e1d7",
-          "#eff5f3"
+          "oklch(15% 0.008 35)",
+          "oklch(26% 0.008 35)",
+          "oklch(38% 0.008 35)",
+          "oklch(49% 0.011 35)",
+          "oklch(61% 0.017 35)",
+          "oklch(72% 0.022 35)",
+          "oklch(84% 0.028 35)",
+          "oklch(95% 0.028 35)"
         ]
       },
-      "board-deep": {
+      "studio-deep": {
         "role": "neutral",
-        "displayName": "Deep Board",
-        "canonical": "#10301f",
+        "displayName": "Deep Plaster",
+        "canonical": "#e3c1b9",
         "tonalRamp": [
-          "#1b3126",
-          "#2b5c42",
-          "#378a5e",
-          "#3fbc7a",
-          "#6fc698",
-          "#9ed2b6",
-          "#c9e2d4",
-          "#eff5f2"
+          "oklch(15% 0.010 33)",
+          "oklch(26% 0.010 33)",
+          "oklch(38% 0.011 33)",
+          "oklch(49% 0.018 33)",
+          "oklch(61% 0.026 33)",
+          "oklch(72% 0.033 33)",
+          "oklch(84% 0.040 33)",
+          "oklch(95% 0.033 33)"
         ]
       },
-      "board-line": {
+      "slab": {
         "role": "neutral",
-        "displayName": "Board Line",
-        "canonical": "#2b5a45",
+        "displayName": "Slab",
+        "canonical": "#fbf3ee",
         "tonalRamp": [
-          "#1e2e27",
-          "#325445",
-          "#437e64",
-          "#52aa82",
-          "#7cba9e",
-          "#a6caba",
-          "#ccded6",
-          "#f0f4f2"
+          "oklch(15% 0.003 54)",
+          "oklch(26% 0.003 54)",
+          "oklch(38% 0.003 54)",
+          "oklch(49% 0.003 54)",
+          "oklch(61% 0.005 54)",
+          "oklch(72% 0.007 54)",
+          "oklch(84% 0.009 54)",
+          "oklch(95% 0.011 54)"
         ]
       },
-      "board-line-alt": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Board Line Alternate",
-        "canonical": "#23503d",
+        "displayName": "Plum Ink",
+        "canonical": "#4a3045",
         "tonalRamp": [
-          "#1e2f28",
-          "#305646",
-          "#408166",
-          "#4dae85",
-          "#79bda0",
-          "#a4ccbb",
-          "#cbdfd7",
-          "#f0f5f3"
+          "oklch(15% 0.034 334)",
+          "oklch(26% 0.043 334)",
+          "oklch(38% 0.048 334)",
+          "oklch(49% 0.039 334)",
+          "oklch(61% 0.029 334)",
+          "oklch(72% 0.020 334)",
+          "oklch(84% 0.013 334)",
+          "oklch(95% 0.013 334)"
         ]
       },
-      "board-ink": {
+      "ink-soft": {
         "role": "neutral",
-        "displayName": "Board Ink",
-        "canonical": "#c3d4c8",
+        "displayName": "Soft Plum",
+        "canonical": "#694a60",
         "tonalRamp": [
-          "#232a25",
-          "#3b4b40",
-          "#536e5b",
-          "#699275",
-          "#8ca995",
-          "#afc1b4",
-          "#d1d9d3",
-          "#f1f3f2"
+          "oklch(15% 0.028 338)",
+          "oklch(26% 0.037 338)",
+          "oklch(38% 0.047 338)",
+          "oklch(49% 0.050 338)",
+          "oklch(61% 0.040 338)",
+          "oklch(72% 0.030 338)",
+          "oklch(84% 0.020 338)",
+          "oklch(95% 0.013 338)"
         ]
       },
-      "plate": {
-        "role": "neutral",
-        "displayName": "Enamel Cream",
-        "canonical": "#e8ece5",
+      "celadon": {
+        "role": "tertiary",
+        "displayName": "Celadon Glaze",
+        "canonical": "#bfe3cf",
         "tonalRamp": [
-          "#262a23",
-          "#424b3c",
-          "#5f6d54",
-          "#7b916a",
-          "#99a88d",
-          "#b7c0b0",
-          "#d5d9d1",
-          "#f2f3f1"
+          "oklch(15% 0.012 161)",
+          "oklch(26% 0.012 161)",
+          "oklch(38% 0.012 161)",
+          "oklch(49% 0.017 161)",
+          "oklch(61% 0.026 161)",
+          "oklch(72% 0.034 161)",
+          "oklch(84% 0.043 161)",
+          "oklch(95% 0.042 161)"
         ]
       },
-      "plate-edge": {
-        "role": "neutral",
-        "displayName": "Plate Edge",
-        "canonical": "#c9d0c6",
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Sky Glaze",
+        "canonical": "#c7d8f6",
         "tonalRamp": [
-          "#252824",
-          "#42483f",
-          "#5d6859",
-          "#798a72",
-          "#97a392",
-          "#b6bdb3",
-          "#d4d8d3",
-          "#f2f3f2"
+          "oklch(15% 0.011 262)",
+          "oklch(26% 0.011 262)",
+          "oklch(38% 0.011 262)",
+          "oklch(49% 0.017 262)",
+          "oklch(61% 0.026 262)",
+          "oklch(72% 0.034 262)",
+          "oklch(84% 0.042 262)",
+          "oklch(95% 0.040 262)"
         ]
       },
-      "plate-ink": {
-        "role": "neutral",
-        "displayName": "Plate Ink",
-        "canonical": "#12261b",
+      "lilac": {
+        "role": "tertiary",
+        "displayName": "Lilac Glaze",
+        "canonical": "#ddcdf3",
         "tonalRamp": [
-          "#1e2e25",
-          "#325542",
-          "#437e5e",
-          "#51aa79",
-          "#7cba98",
-          "#a5cbb6",
-          "#ccded4",
-          "#f0f4f2"
+          "oklch(15% 0.014 304)",
+          "oklch(26% 0.014 304)",
+          "oklch(38% 0.014 304)",
+          "oklch(49% 0.021 304)",
+          "oklch(61% 0.031 304)",
+          "oklch(72% 0.041 304)",
+          "oklch(84% 0.051 304)",
+          "oklch(95% 0.048 304)"
         ]
       },
-      "plate-ink-soft": {
-        "role": "neutral",
-        "displayName": "Soft Plate Ink",
-        "canonical": "#3f5a4a",
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Butter Glaze",
+        "canonical": "#f6e2a6",
         "tonalRamp": [
-          "#222a26",
-          "#3b4c42",
-          "#526f5e",
-          "#68947a",
-          "#8baa98",
-          "#afc1b6",
-          "#d1dad4",
-          "#f1f3f2"
+          "oklch(15% 0.020 92)",
+          "oklch(26% 0.020 92)",
+          "oklch(38% 0.020 92)",
+          "oklch(49% 0.026 92)",
+          "oklch(61% 0.040 92)",
+          "oklch(72% 0.055 92)",
+          "oklch(84% 0.070 92)",
+          "oklch(95% 0.075 92)"
         ]
       },
-      "plate-disabled": {
-        "role": "neutral",
-        "displayName": "Disabled Plate",
-        "canonical": "#b8c2b9",
+      "rose": {
+        "role": "tertiary",
+        "displayName": "Rose Glaze",
+        "canonical": "#f2c6d3",
         "tonalRamp": [
-          "#252825",
-          "#404740",
-          "#5a675c",
-          "#748776",
-          "#94a196",
-          "#b4bcb5",
-          "#d3d7d4",
-          "#f2f3f2"
+          "oklch(15% 0.013 359)",
+          "oklch(26% 0.013 359)",
+          "oklch(38% 0.013 359)",
+          "oklch(49% 0.021 359)",
+          "oklch(61% 0.031 359)",
+          "oklch(72% 0.040 359)",
+          "oklch(84% 0.050 359)",
+          "oklch(95% 0.046 359)"
         ]
       },
-      "chalk": {
-        "role": "neutral",
-        "displayName": "Chalk White",
-        "canonical": "#f4f6f0",
+      "bisque": {
+        "role": "secondary",
+        "displayName": "Bisque",
+        "canonical": "#e9cdbb",
         "tonalRamp": [
-          "#282c21",
-          "#474f37",
-          "#67754c",
-          "#889d5f",
-          "#a2b185",
-          "#bcc5ab",
-          "#d7dbcf",
-          "#f3f4f1"
+          "oklch(15% 0.010 55)",
+          "oklch(26% 0.010 55)",
+          "oklch(38% 0.010 55)",
+          "oklch(49% 0.016 55)",
+          "oklch(61% 0.023 55)",
+          "oklch(72% 0.031 55)",
+          "oklch(84% 0.038 55)",
+          "oklch(95% 0.035 55)"
         ]
       },
-      "amber": {
+      "bisque-deep": {
+        "role": "secondary",
+        "displayName": "Deep Bisque",
+        "canonical": "#b98d76",
+        "tonalRamp": [
+          "oklch(15% 0.016 49)",
+          "oklch(26% 0.021 49)",
+          "oklch(38% 0.033 49)",
+          "oklch(49% 0.044 49)",
+          "oklch(61% 0.056 49)",
+          "oklch(72% 0.059 49)",
+          "oklch(84% 0.047 49)",
+          "oklch(95% 0.036 49)"
+        ]
+      },
+      "coral": {
         "role": "primary",
-        "displayName": "Scoreboard Amber",
-        "canonical": "#f5b21d",
+        "displayName": "Kiln Coral",
+        "canonical": "#f08a68",
         "tonalRamp": [
-          "#3b2e12",
-          "#705417",
-          "#ac7d15",
-          "#f0a90c",
-          "#ebb94b",
-          "#e8ca88",
-          "#ecdebe",
-          "#f8f4ed"
+          "oklch(15% 0.033 39)",
+          "oklch(26% 0.033 39)",
+          "oklch(38% 0.057 39)",
+          "oklch(49% 0.082 39)",
+          "oklch(61% 0.106 39)",
+          "oklch(72% 0.120 39)",
+          "oklch(84% 0.112 39)",
+          "oklch(95% 0.088 39)"
         ]
       },
-      "amber-deep": {
+      "coral-deep": {
         "role": "primary",
-        "displayName": "Deep Amber",
-        "canonical": "#d48e06",
+        "displayName": "Deep Kiln Coral",
+        "canonical": "#d9694a",
         "tonalRamp": [
-          "#3b2d11",
-          "#715216",
-          "#ae7a13",
-          "#f3a308",
-          "#edb548",
-          "#e9c887",
-          "#edddbd",
-          "#f8f4ed"
+          "oklch(15% 0.037 36)",
+          "oklch(26% 0.057 36)",
+          "oklch(38% 0.084 36)",
+          "oklch(49% 0.111 36)",
+          "oklch(61% 0.120 36)",
+          "oklch(72% 0.120 36)",
+          "oklch(84% 0.104 36)",
+          "oklch(95% 0.077 36)"
         ]
       },
-      "amber-ink": {
+      "coral-ink": {
         "role": "primary",
-        "displayName": "Amber Ink",
-        "canonical": "#2b1b00",
+        "displayName": "Coral Ink",
+        "canonical": "#4a1c0e",
         "tonalRamp": [
-          "#3c2c10",
-          "#745013",
-          "#b3760e",
-          "#fa9e01",
-          "#f2b144",
-          "#ecc584",
-          "#eedcbc",
-          "#f8f4ec"
+          "oklch(15% 0.057 37)",
+          "oklch(26% 0.071 37)",
+          "oklch(38% 0.064 37)",
+          "oklch(49% 0.050 37)",
+          "oklch(61% 0.037 37)",
+          "oklch(72% 0.023 37)",
+          "oklch(84% 0.019 37)",
+          "oklch(95% 0.019 37)"
         ]
       },
-      "amber-disabled": {
-        "role": "primary",
-        "displayName": "Disabled Amber",
-        "canonical": "#b99a54",
+      "crowd": {
+        "role": "tertiary",
+        "displayName": "Crowd Blue",
+        "canonical": "#6f8fc8",
         "tonalRamp": [
-          "#302a1d",
-          "#584b2f",
-          "#836e3e",
-          "#b29249",
-          "#bfa976",
-          "#cec0a2",
-          "#e0d9cb",
-          "#f5f3f0"
+          "oklch(15% 0.023 262)",
+          "oklch(26% 0.036 262)",
+          "oklch(38% 0.053 262)",
+          "oklch(49% 0.070 262)",
+          "oklch(61% 0.087 262)",
+          "oklch(72% 0.082 262)",
+          "oklch(84% 0.065 262)",
+          "oklch(95% 0.048 262)"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Wordmark",
-        "purpose": "The drawta wordmark on the feed card only."
+        "purpose": "The drawta wordmark on the feed card only; white top edge and soft plum drop (text-shadow: 0 2px 0 rgb(255 255 255 / 0.8), 0 8px 18px rgb(120 60 85 / 0.22))."
       },
       "headline": {
-        "displayName": "Board Headline",
-        "purpose": "Chart titles, verdicts, sheet and how-to headings."
+        "displayName": "Headline",
+        "purpose": "How-to screen heading; sheet headings at 1.6rem / 1."
       },
       "score": {
-        "displayName": "Stencil Score",
-        "purpose": "Numbers hung on plates: score plate, linescore, Day plate, league ranks and points."
-      },
-      "number": {
-        "displayName": "Board Number",
-        "purpose": "Numbers painted on the board: rails, legend values, axis ticks."
+        "displayName": "Score",
+        "purpose": "Round score tag. Result medallion clamp(2.2rem, 11vw, 3.2rem); line scores clamp(1.5rem, 7vw, 2.1rem)."
       },
       "title": {
-        "displayName": "Plate Title",
-        "purpose": "Per-chart headings on the result."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Running text, hints, captions, sources."
+        "displayName": "Chart Title",
+        "purpose": "Chart title on the butter plate; feed tagline at clamp(1.15rem, 5.2vw, 1.5rem) / 1.12."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Uppercase plate button labels."
+        "purpose": "Every button label, sentence case."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; hints 0.92rem in soft plum."
       },
       "label": {
-        "displayName": "Scoreboard Label",
-        "purpose": "Uppercase captions on innings and linescore plates and table column heads."
+        "displayName": "Label",
+        "purpose": "Pebble names (0.66rem), line-score names, table headers, unit/source line (0.74-0.8rem). Sentence case, never tracked uppercase."
+      },
+      "chart-text": {
+        "displayName": "Chart Text",
+        "purpose": "SVG labels in soft plum, paint-order stroke with a 3px slab halo; pie slice numbers 16px 800 ink; bar labels 11px rotated -90deg."
       }
+    },
+    "font": {
+      "family": "Clay",
+      "source": "@fontsource-variable/baloo-2 (Baloo 2 variable, latin wght), self-hosted via @font-face in src/client/ui.css",
+      "weights": "400 800",
+      "display": "swap",
+      "stack": "'Clay', ui-rounded, system-ui, sans-serif"
     },
     "shadows": [
       {
-        "name": "plate-rest",
-        "value": "0 2px 5px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.7)",
-        "purpose": "Every plate and button."
+        "name": "puff",
+        "value": "inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1)",
+        "purpose": "Resting state of every raised clay piece: buttons, plates, keys, avatars, sub-score cards, step pebbles once current or done."
       },
       {
-        "name": "plate-lift",
-        "value": "0 4px 9px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.7)",
-        "purpose": "Button hover, with translateY(-1px)."
+        "name": "puff-lift",
+        "value": "inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 18px 30px -12px rgb(120 60 85 / 0.42), 0 3px 7px rgb(120 60 85 / 0.12)",
+        "purpose": "Hover: piece rises 2px and swells to 1.015."
       },
       {
-        "name": "plate-press",
-        "value": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.5)",
-        "purpose": "Button active, with translateY(1px)."
+        "name": "puff-pressed",
+        "value": "inset 4px 5px 10px rgb(110 55 80 / 0.2), inset -2px -2px 6px rgb(255 255 255 / 0.55), 0 2px 4px rgb(120 60 85 / 0.12)",
+        "purpose": "Active: the piece is pushed into the wall during the press squash."
       },
       {
-        "name": "board-recess",
-        "value": "inset 0 2px 10px rgb(0 0 0 / 0.35)",
-        "purpose": "The chart box cut into the board."
+        "name": "recess",
+        "value": "inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85)",
+        "purpose": "Trays (feed shelf, result tray), the chart slab, waiting step pebbles, disabled buttons."
+      },
+      {
+        "name": "coral-puff",
+        "value": "inset 3px 3px 7px rgb(255 230 215 / 0.75), inset -5px -7px 14px rgb(140 40 20 / 0.22), 0 14px 26px -10px rgb(217 105 74 / 0.6), 0 2px 5px rgb(140 40 20 / 0.14)",
+        "purpose": "Primary button at rest. Pressed: inset 5px 6px 12px rgb(140 40 20 / 0.28), inset -2px -2px 6px rgb(255 230 215 / 0.5), 0 2px 4px rgb(140 40 20 / 0.14)."
+      },
+      {
+        "name": "medallion",
+        "value": "inset 4px 4px 9px rgb(255 230 215 / 0.75), inset -6px -8px 16px rgb(140 40 20 / 0.24), 0 16px 28px -10px rgb(217 105 74 / 0.6)",
+        "purpose": "The coral total medallion on the result."
       },
       {
         "name": "sheet",
-        "value": "0 18px 40px rgb(0 0 0 / 0.55)",
-        "purpose": "Dialogs over a rgb(8 24 16 / 0.7) backdrop."
+        "value": "inset 3px 3px 8px rgb(255 255 255 / 0.8), 0 30px 60px -20px rgb(90 40 70 / 0.5)",
+        "purpose": "Sheets (dialogs); backdrop rgb(74 48 69 / 0.35)."
+      },
+      {
+        "name": "kiln-glow",
+        "value": "var(--recess), inset 0 0 60px 6px rgb(240 138 104 / 0.55)",
+        "purpose": "Peak (30%) of the 1.5s kiln keyframe on the chart slab while a fired round reveals."
       }
     ],
     "motion": [
       {
+        "name": "spring",
+        "value": "linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1)",
+        "purpose": "Clay overshoot and settle: button release (520ms transform), knead entrances, sheet flop, pots, handles, step pebbles."
+      },
+      {
+        "name": "squish",
+        "value": "linear(0, 0.5 10%, 1.18 30%, 0.94 52%, 1.03 70%, 1)",
+        "purpose": "Harder overshoot with an undershoot: the stamp of the score tag (760ms) and the total medallion (820ms, 240ms delay)."
+      },
+      {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "The single easing for all motion."
+        "purpose": "Non-spatial changes: shadow and background transitions (260ms), kiln glow (1.5s), start-cue pulse (1.6s)."
       },
       {
-        "name": "press",
-        "value": "160ms",
-        "purpose": "Button lift and press transitions."
+        "name": "press-squash",
+        "value": "transform: scale(1.04, 0.92); box-shadow: var(--puff-pressed); transition-duration: 90ms",
+        "purpose": "Every enabled button on :active. Removed under reduced motion."
       },
       {
-        "name": "hang",
-        "value": "900ms keyframes: translateY(-22px) rotate(-9deg) -> rotate(4deg) -> rotate(-1.5deg) -> rest; transform-origin 50% -14px",
-        "purpose": "The one motion moment: the score plate swinging onto its hook after the reveal."
+        "name": "knead",
+        "value": "@keyframes knead { from { transform: scale(1.03, 0.95); opacity: 0.4 } } 640ms var(--spring), transform-origin 50% 100%",
+        "purpose": "Entrance of round, reveal, result, how-to and state screens; fixtures (700ms, 70ms stagger) and line scores (700ms, 80ms stagger)."
       },
       {
-        "name": "drop",
-        "value": "420ms from translateY(-16px), opacity 0",
-        "purpose": "Sheets swinging down over the board."
+        "name": "stamp",
+        "value": "0% translateY(-26px) scale(0.7, 1.25) opacity 0; 35% translateY(0) scale(1.22, 0.78); 60% scale(0.94, 1.06); 100% scale(1)",
+        "purpose": "Score tag pressed into the clay after firing; total medallion."
       },
       {
-        "name": "cue",
-        "value": "1.6s infinite scale(0.6 -> 2.2), fading",
-        "purpose": "Amber ring marking where the line guess starts."
+        "name": "kiln",
+        "value": "1.5s var(--ease): inner coral glow 0 -> 60px/0.55 at 30% -> 0",
+        "purpose": "Chart slab while the reveal tween runs (class .kiln)."
+      },
+      {
+        "name": "glaze-pour",
+        "value": "useTween(1200ms, 400ms delay), ease-out cubic, lerp(answer, truth)",
+        "purpose": "The coral truth line/bars/slices tween from the guess to the real values; guess stays as a bisque ghost."
+      },
+      {
+        "name": "flop",
+        "value": "@keyframes flop { from { transform: translateY(-30px) scale(0.94, 1.06); opacity: 0 } } 620ms var(--spring), origin top",
+        "purpose": "Sheets opening."
+      },
+      {
+        "name": "pot",
+        "value": "@keyframes pot { from { transform: translateY(8px) scale(1.2, 0.6); opacity: 0 } } 600ms var(--spring), 60ms stagger",
+        "purpose": "Streak pots popping onto the shelf."
+      },
+      {
+        "name": "breathe",
+        "value": "scale(1.05, 0.96), 1.6s ease-in-out infinite alternate",
+        "purpose": "Loading plate ('Warming the kiln…')."
+      },
+      {
+        "name": "handle",
+        "value": "transition transform 420ms var(--spring); hover scale(1.15); active scale(1.3, 1.1)",
+        "purpose": "Drag handles (line cursor dot, pie pegs)."
       },
       {
         "name": "reduced-motion",
-        "value": "animation-duration 1ms, iteration-count 1, transition-duration 1ms",
-        "purpose": "prefers-reduced-motion: reduce collapses all motion."
+        "value": "@media (prefers-reduced-motion: reduce) { animation-duration: 1ms; animation-iteration-count: 1; transition-duration: 1ms; button:active transform none } + useTween starts at t = 1",
+        "purpose": "State changes kept, travel removed."
       }
     ],
+    "detectorNotes": [
+      "The detector ignores bounce-easing for var(--spring) and var(--squish) (.impeccable/config.json detector.ignoreValues): the user pinned 'soft clay fluid motion' (squash and spring) for the claymorphism redesign. These two curves are intentional clay motion, not a defect."
+    ],
+    "filters": [
+      {
+        "name": "clay",
+        "id": "#clay",
+        "source": "src/client/screens/Icons.tsx (ClayDefs, mounted once in Game.tsx)",
+        "purpose": "The player's unfired guess: Gaussian puff, warm specular light from azimuth 225 / elevation 48, fractal-noise grain at 18% tinted brown. Used on .answer, .ghost paths and .bar-answer before firing."
+      },
+      {
+        "name": "glaze",
+        "id": "#glaze",
+        "source": "src/client/screens/Icons.tsx",
+        "purpose": "Fired truth: tighter puff, white specular streak (exponent 30, elevation 55), no grain. Used on the coral truth marks in reveal/result, on drag handles and on streak pots."
+      }
+    ],
+    "chartMarks": {
+      "given": "ink, line 3.5px round; bars rx 6px",
+      "guess": "bisque-deep 7px coil, or bisque bars with 2px bisque-deep stroke; filter #clay",
+      "truth": "coral 5px, filter #glaze; bars coral with 1px coral-deep stroke; pie slices coral alternating #f6a98d",
+      "ghost": "bisque-deep 5px, opacity 0.85, #clay; bar/pie ghost lines 5px unfiltered",
+      "crowd": "crowd 3.5px, dasharray 0.1 8, round caps, opacity 0.85",
+      "handles": "ink fill, 3px slab stroke, #glaze; pie peg r 11, line cursor r 6",
+      "pieCycle": [
+        "celadon",
+        "sky",
+        "lilac",
+        "butter",
+        "rose",
+        "bisque"
+      ],
+      "potsCycle": [
+        "celadon",
+        "sky",
+        "lilac",
+        "butter"
+      ],
+      "barFrame": "left 40px when width >= 360 else 8px; right 12px / 8px; top 30px; bottom 86px",
+      "barHitRule": "Hidden bars keep MIN_HIT 40px bands when equal bands are narrower; visible bars shrink to MIN_VISIBLE 8px; near-miss tolerance max(band, 40px)/2"
+    },
     "breakpoints": [
       {
-        "name": "top-rail-day",
-        "value": "max-width: 374px"
-      },
-      {
-        "name": "bar-y-gutter",
-        "value": "chart width >= 360px"
-      },
-      {
-        "name": "round-short",
-        "value": "max-height: 560px"
-      },
-      {
         "name": "feed-short",
-        "value": "max-height: 480px"
+        "value": "max-height: 480px",
+        "purpose": "Feed card drops the tagline; gap 10px."
       },
       {
-        "name": "feed-shortest",
-        "value": "max-height: 380px"
-      }
-    ],
-    "plankBoard": "background-image: repeating-linear-gradient(180deg, transparent 0 63px, rgb(0 0 0 / 0.12) 63px 64px)",
-    "chalkFilter": "feTurbulence fractalNoise baseFrequency 0.9 numOctaves 2 seed 3; feDisplacementMap scale 2.2; alpha holes via feFuncA discrete 1 1 1 0.55 1 (src/client/screens/Icons.tsx ChalkDefs)",
-    "fonts": [
-      {
-        "family": "Board",
-        "source": "@fontsource-variable/big-shoulders-display"
+        "name": "feed-tiny",
+        "value": "max-height: 380px",
+        "purpose": "Shelf pieces become rows (36px mini chart + kind), titles hidden, wordmark 2.3rem."
       },
       {
-        "family": "Stencil",
-        "source": "@fontsource-variable/big-shoulders-stencil-display"
+        "name": "game-short",
+        "value": "max-height: 560px",
+        "purpose": "Source credit hidden; score row 52px."
       },
       {
-        "family": "Plate",
-        "source": "@fontsource-variable/archivo"
+        "name": "narrow",
+        "value": "max-width: 374px",
+        "purpose": "Round's Day plate hidden."
+      },
+      {
+        "name": "bar-gutter",
+        "value": "chart width >= 360px",
+        "purpose": "Bar chart y-axis gutter switches on (barGeometry.ts)."
       }
     ]
   },
   "components": [
     {
-      "name": "Plate Button",
-      "kind": "button",
-      "refersTo": "button-plate",
-      "description": "Default action: a bolted cream enamel plate.",
-      "html": "<div class=\"ds-board\"><button class=\"ds-plate ds-btn\">Wipe</button></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-btn{min-height:44px;min-width:44px;padding:0 20px;cursor:pointer;letter-spacing:.02em;text-transform:uppercase;font-size:.86rem;transition:transform 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1);}.ds-btn:hover{transform:translateY(-1px);box-shadow:0 4px 9px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .7);}.ds-btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .5);}.ds-btn:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}"
-    },
-    {
-      "name": "Primary Plate Button",
+      "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one amber action per screen: Play, Lock it in, Post my score.",
-      "html": "<div class=\"ds-board\"><button class=\"ds-plate ds-btn ds-primary\">Lock it in</button></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-btn{min-height:44px;min-width:44px;padding:0 20px;cursor:pointer;letter-spacing:.02em;text-transform:uppercase;font-size:.86rem;transition:transform 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1);}.ds-btn:hover{transform:translateY(-1px);box-shadow:0 4px 9px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .7);}.ds-btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .5);}.ds-btn:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}.ds-primary{min-height:52px;color:var(--amber-ink,#2b1b00);background-color:var(--amber,#f5b21d);border-color:var(--amber-deep,#d48e06);--bolt:rgb(43 27 0 / .55);}"
+      "description": "Kiln coral: the one action per screen (Fire it, Next chart, Play).",
+      "html": "<button class=\"ds-btn-primary\">Fire it</button>",
+      "css": ".ds-btn-primary { font: 800 1.02rem/1 var(--face, 'Clay', ui-rounded, system-ui, sans-serif); min-height: 56px; min-width: 160px; padding: 2px 20px 0; border: 0; border-radius: 32px; color: #4a1c0e; background: #f08a68; box-shadow: inset 3px 3px 7px rgb(255 230 215 / 0.75), inset -5px -7px 14px rgb(140 40 20 / 0.22), 0 14px 26px -10px rgb(217 105 74 / 0.6), 0 2px 5px rgb(140 40 20 / 0.14); cursor: pointer; transition: transform 520ms linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { transform: translateY(-2px) scale(1.015); } .ds-btn-primary:active { transform: scale(1.04, 0.92); transition-duration: 90ms; box-shadow: inset 5px 6px 12px rgb(140 40 20 / 0.28), inset -2px -2px 6px rgb(255 230 215 / 0.5), 0 2px 4px rgb(140 40 20 / 0.14); } .ds-btn-primary:focus-visible { outline: 3px solid #6f8fc8; outline-offset: 3px; }"
     },
     {
-      "name": "Painted Button",
+      "name": "Clay Button",
       "kind": "button",
-      "refersTo": "button-painted",
-      "description": "Quiet chalk action painted straight on the board.",
-      "html": "<div class=\"ds-board\"><button class=\"ds-painted\">Try again</button></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-painted{min-height:44px;padding:0 10px;font:700 .86rem/1 var(--word,'Plate',system-ui,sans-serif);letter-spacing:.02em;text-transform:uppercase;color:var(--chalk,#f4f6f0);background:none;border:1px solid transparent;border-radius:3px;cursor:pointer;}.ds-painted:hover{background:rgb(255 255 255 / .08);}.ds-painted:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}"
+      "refersTo": "button-clay",
+      "description": "Default slab clay button (Smooth, League table, Earlier days).",
+      "html": "<button class=\"ds-btn-clay\">Smooth</button> <button class=\"ds-btn-clay\" disabled>Smooth</button>",
+      "css": ".ds-btn-clay { font: 800 1.02rem/1 'Clay', ui-rounded, system-ui, sans-serif; min-height: 48px; min-width: 48px; padding: 2px 20px 0; border: 0; border-radius: 22px; color: #4a3045; background: #fbf3ee; box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1); cursor: pointer; transition: transform 520ms linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1), box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-clay:hover:not(:disabled) { transform: translateY(-2px) scale(1.015); box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 18px 30px -12px rgb(120 60 85 / 0.42), 0 3px 7px rgb(120 60 85 / 0.12); } .ds-btn-clay:active:not(:disabled) { transform: scale(1.04, 0.92); transition-duration: 90ms; box-shadow: inset 4px 5px 10px rgb(110 55 80 / 0.2), inset -2px -2px 6px rgb(255 255 255 / 0.55), 0 2px 4px rgb(120 60 85 / 0.12); } .ds-btn-clay:disabled { cursor: default; color: rgb(74 48 69 / 0.42); background: #e3c1b9; box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85); } .ds-btn-clay:focus-visible { outline: 3px solid #6f8fc8; outline-offset: 3px; }"
     },
     {
-      "name": "Innings Rail",
+      "name": "Quiet Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Top-bar help/about/close: no piece of its own until hover.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"How to play\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 9.2a3 3 0 1 1 4.2 2.8c-.8.4-1.2 1-1.2 1.9v.6\"/><path d=\"M12 18h.01\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"7\"/></svg></button>",
+      "css": ".ds-btn-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: #4a3045; background: none; box-shadow: none; cursor: pointer; transition: transform 520ms linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1), box-shadow 260ms ease; } .ds-btn-icon:hover { background: rgb(255 255 255 / 0.5); transform: translateY(-2px) scale(1.015); box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38); } .ds-btn-icon:active { transform: scale(1.04, 0.92); } .ds-btn-icon:focus-visible { outline: 3px solid #6f8fc8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Step Pebbles",
       "kind": "nav",
-      "refersTo": "innings-current",
-      "description": "Round progress: done plates, current amber plate, upcoming recessed cells.",
-      "html": "<div class=\"ds-board\"><ol class=\"ds-innings\"><li class=\"ds-done\"><span class=\"ds-l\">Line</span><span class=\"ds-n\">32</span></li><li class=\"ds-now\"><span class=\"ds-l\">Bars</span><span class=\"ds-n\">/30</span></li><li><span class=\"ds-l\">Pie</span><span class=\"ds-n\">/30</span></li></ol></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-innings{display:flex;gap:4px;margin:0;padding:0;list-style:none;}.ds-innings li{display:grid;justify-items:center;align-content:center;min-width:44px;height:44px;padding:0 6px;border:1px solid var(--board-line,#2b5a45);border-radius:3px;color:var(--board-ink,#c3d4c8);background:var(--board-deep,#10301f);}.ds-l{font:700 .58rem/1 var(--word,'Plate',sans-serif);letter-spacing:.08em;text-transform:uppercase;}.ds-n{font:800 1.25rem/1 var(--stencil,'Stencil',sans-serif);font-variant-numeric:tabular-nums;}.ds-innings .ds-now{color:var(--amber-ink,#2b1b00);background:var(--amber,#f5b21d);border-color:var(--amber-deep,#d48e06);}.ds-innings .ds-done{color:var(--plate-ink,#12261b);background:var(--plate,#e8ece5);border-color:var(--plate-edge,#c9d0c6);}"
+      "refersTo": "step-pebble",
+      "description": "Three pebbles in the top bar: done (glazed), current (coral), waiting (recessed).",
+      "html": "<ol class=\"ds-pebbles\"><li class=\"ds-done\"><span class=\"ds-l\">Line</span><span class=\"ds-n\">31</span></li><li class=\"ds-cur\"><span class=\"ds-l\">Bars</span><span class=\"ds-n\">/30</span></li><li><span class=\"ds-l\">Pie</span><span class=\"ds-n\">/30</span></li></ol>",
+      "css": ".ds-pebbles { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; font-family: 'Clay', ui-rounded, system-ui, sans-serif; } .ds-pebbles li { display: grid; justify-items: center; align-content: center; min-width: 48px; height: 46px; padding: 2px 7px 0; border-radius: 999px; color: #694a60; background: #e3c1b9; box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85); } .ds-pebbles .ds-l { font-size: 0.66rem; font-weight: 700; line-height: 1; } .ds-pebbles .ds-n { font-size: 1.2rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; } .ds-pebbles .ds-done { color: #4a3045; background: #bfe3cf; box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38); } .ds-pebbles .ds-cur { color: #4a1c0e; background: #f08a68; transform: scale(1.06); box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38); }"
     },
     {
-      "name": "Score Plate",
+      "name": "Chart Title Plate",
+      "kind": "chip",
+      "refersTo": "title-plate",
+      "description": "Butter clay plate carrying the chart title, with unit and source credit beneath.",
+      "html": "<header class=\"ds-chart-head\"><h2 class=\"ds-title-plate\">Rice exports, 2000 to 2023</h2><p>million tonnes <span>· World Bank</span></p></header>",
+      "css": ".ds-chart-head { display: grid; gap: 4px; font-family: 'Clay', ui-rounded, system-ui, sans-serif; } .ds-title-plate { justify-self: start; margin: 0; padding: 9px 18px 7px; font-size: clamp(1.15rem, 4.6vw, 1.6rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; color: #4a3045; background: #f6e2a6; border-radius: 22px; box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1); } .ds-chart-head p { margin: 0; padding-left: 6px; font-size: 0.8rem; color: #694a60; } .ds-chart-head p span { font-size: 0.74rem; }"
+    },
+    {
+      "name": "Chart Slab",
+      "kind": "card",
+      "refersTo": "chart-slab",
+      "description": "Recessed slab with given data in plum, the guess as a bisque coil and the truth as coral glaze; glows kiln-hot when fired.",
+      "html": "<div class=\"ds-slab ds-kiln\"><svg viewBox=\"0 0 300 160\" width=\"100%\" height=\"160\"><line x1=\"10\" x2=\"290\" y1=\"80\" y2=\"80\" stroke=\"#e3c1b9\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M10 120 C40 100 70 110 100 90 S140 70 150 75\" fill=\"none\" stroke=\"#4a3045\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M150 75 C190 65 230 50 290 30\" fill=\"none\" stroke=\"#b98d76\" stroke-width=\"7\" stroke-linecap=\"round\"/><path d=\"M150 75 C180 40 210 120 290 70\" fill=\"none\" stroke=\"#f08a68\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M150 75 C180 50 220 110 290 80\" fill=\"none\" stroke=\"#6f8fc8\" stroke-width=\"3.5\" stroke-dasharray=\"0.1 8\" stroke-linecap=\"round\" opacity=\"0.85\"/></svg></div>",
+      "css": ".ds-slab { position: relative; min-height: 160px; border-radius: 22px; background: #fbf3ee; box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85); overflow: hidden; } .ds-slab svg { display: block; } .ds-kiln { animation: ds-kiln 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite; } @keyframes ds-kiln { 0%, 100% { box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85), inset 0 0 0 0 rgb(240 138 104 / 0); } 30% { box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85), inset 0 0 60px 6px rgb(240 138 104 / 0.55); } } @media (prefers-reduced-motion: reduce) { .ds-kiln { animation: none; } }"
+    },
+    {
+      "name": "Score Tag",
       "kind": "custom",
-      "refersTo": "plate",
-      "description": "Round score hung on the board after the reveal; swings onto its hook once.",
-      "html": "<div class=\"ds-board\"><span class=\"ds-plate ds-score\">27<small>/40</small></span></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;text-align:center;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-score{display:inline-flex;align-items:baseline;gap:4px;padding:6px 22px 4px;font:800 2.3rem/1 var(--stencil,'Stencil',sans-serif);transform-origin:50% -14px;animation:ds-hang 900ms cubic-bezier(.16,1,.3,1) both;}.ds-score small{font-size:1rem;color:var(--plate-ink-soft,#3f5a4a);}@keyframes ds-hang{0%{transform:translateY(-22px) rotate(-9deg);opacity:0}35%{opacity:1}55%{transform:translateY(0) rotate(4deg)}78%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){.ds-score{animation-duration:1ms}}"
+      "refersTo": "score-tag",
+      "description": "Slab pill stamped into the clay after firing, on the squish curve.",
+      "html": "<span class=\"ds-score\">12<small>/40</small></span>",
+      "css": ".ds-score { display: inline-flex; align-items: baseline; gap: 4px; padding: 8px 22px 4px; font: 800 2.2rem/1 'Clay', ui-rounded, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #4a3045; background: #fbf3ee; border-radius: 999px; box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1); transform-origin: 50% 100%; animation: ds-stamp 760ms linear(0, 0.5 10%, 1.18 30%, 0.94 52%, 1.03 70%, 1) both; } .ds-score small { font-size: 1rem; color: #694a60; } @keyframes ds-stamp { 0% { transform: translateY(-26px) scale(0.7, 1.25); opacity: 0; } 35% { transform: translateY(0) scale(1.22, 0.78); opacity: 1; } 60% { transform: scale(0.94, 1.06); } 100% { transform: scale(1); } } @media (prefers-reduced-motion: reduce) { .ds-score { animation: none; } }"
     },
     {
-      "name": "Linescore",
+      "name": "Feed Shelf",
       "kind": "card",
-      "refersTo": "total-plate",
-      "description": "The board at full time: three innings plates and the wider amber Total plate.",
-      "html": "<div class=\"ds-board\"><ol class=\"ds-ls\"><li class=\"ds-plate\"><span class=\"ds-l\">Line</span><span class=\"ds-n\">12<small>/40</small></span></li><li class=\"ds-plate\"><span class=\"ds-l\">Bars</span><span class=\"ds-n\">21<small>/30</small></span></li><li class=\"ds-plate\"><span class=\"ds-l\">Pie</span><span class=\"ds-n\">18<small>/30</small></span></li><li class=\"ds-plate ds-total\"><span class=\"ds-l\">Total</span><span class=\"ds-n\">51</span></li></ol></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-ls{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:6px;margin:0;padding:12px;list-style:none;background:var(--board-deep,#10301f);border:1px solid var(--board-line,#2b5a45);border-radius:4px;}.ds-ls li{display:grid;justify-items:center;align-content:center;gap:4px;padding:12px 4px 8px;}.ds-l{font:700 .62rem/1 var(--word,'Plate',sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--plate-ink-soft,#3f5a4a);}.ds-n{font:800 2rem/.9 var(--stencil,'Stencil',sans-serif);font-variant-numeric:tabular-nums;}.ds-n small{font-size:.5em;color:var(--plate-ink-soft,#3f5a4a);}.ds-total{color:var(--amber-ink,#2b1b00);background-color:var(--amber,#f5b21d)!important;border-color:var(--amber-deep,#d48e06)!important;--bolt:rgb(43 27 0 / .55);}.ds-total .ds-l{color:var(--amber-ink,#2b1b00);}.ds-total .ds-n{font-size:3rem;}"
+      "refersTo": "shelf",
+      "description": "Recessed tray on the feed card holding today's three glazed pieces.",
+      "html": "<ul class=\"ds-shelf\"><li style=\"background:#bfe3cf\">Rice exports, 2000 to 2023</li><li style=\"background:#c7d8f6\">Rainfall by month</li><li style=\"background:#ddcdf3\">Wiki views by language</li></ul>",
+      "css": ".ds-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 12px; list-style: none; border-radius: 32px; background: #e3c1b9; box-shadow: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85); } .ds-shelf li { padding: 12px 10px 10px; min-height: 96px; font: 700 0.8rem/1.18 'Clay', ui-rounded, system-ui, sans-serif; color: #4a3045; border-radius: 22px; box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14), 0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1); animation: ds-knead 700ms linear(0, 0.36 8%, 0.86 20%, 1.08 31%, 1.13 38%, 1.09 47%, 1.01 60%, 0.98 70%, 1 86%, 1) both; transform-origin: 50% 100%; } .ds-shelf li:nth-child(2) { animation-delay: 70ms; } .ds-shelf li:nth-child(3) { animation-delay: 140ms; } @keyframes ds-knead { from { transform: scale(1.03, 0.95); opacity: 0.4; } } @media (prefers-reduced-motion: reduce) { .ds-shelf li { animation: none; } }"
     },
     {
-      "name": "Chart Board",
-      "kind": "card",
-      "refersTo": "chart-board",
-      "description": "Recessed board with shown data in cream, the guess in chalk, the crowd dotted, the truth in amber.",
-      "html": "<div class=\"ds-board\"><svg class=\"ds-chart\" viewBox=\"0 0 240 120\" width=\"100%\"><filter id=\"ds-chalk\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" seed=\"3\" result=\"g\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"g\" scale=\"2.2\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter><line class=\"ds-grid\" x1=\"0\" x2=\"240\" y1=\"60\" y2=\"60\"/><path class=\"ds-series\" d=\"M8 96 L40 84 L72 90 L110 70\"/><path class=\"ds-crowd\" d=\"M110 70 L170 58 L232 44\"/><path class=\"ds-truth\" d=\"M110 70 L150 30 L190 80 L232 50\"/><path class=\"ds-guess\" d=\"M110 70 L170 62 L232 36\"/></svg></div>",
-      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-chart{display:block;background:var(--board-deep,#10301f);border:1px solid var(--board-line,#2b5a45);border-radius:4px;box-shadow:inset 0 2px 10px rgb(0 0 0 / .35);}.ds-grid{stroke:var(--board-line,#2b5a45);}.ds-series,.ds-crowd,.ds-truth,.ds-guess{fill:none;stroke-linecap:round;stroke-linejoin:round;}.ds-series{stroke:var(--plate,#e8ece5);stroke-width:3;}.ds-crowd{stroke:var(--board-ink,#c3d4c8);opacity:.75;stroke-width:3;stroke-dasharray:.1 7;}.ds-truth{stroke:var(--amber,#f5b21d);stroke-width:4;}.ds-guess{stroke:var(--chalk,#f4f6f0);stroke-width:3.5;filter:url(#ds-chalk);}"
+      "name": "Total Medallion",
+      "kind": "custom",
+      "refersTo": "total-medallion",
+      "description": "The day's total as a round coral medallion, stamped last.",
+      "html": "<div class=\"ds-medal\"><span>Total</span><b>71</b></div>",
+      "css": ".ds-medal { display: grid; place-content: center; justify-items: center; width: 104px; aspect-ratio: 1; border-radius: 50%; font-family: 'Clay', ui-rounded, system-ui, sans-serif; color: #4a1c0e; background: #f08a68; box-shadow: inset 4px 4px 9px rgb(255 230 215 / 0.75), inset -6px -8px 16px rgb(140 40 20 / 0.24), 0 16px 28px -10px rgb(217 105 74 / 0.6); } .ds-medal span { font-size: 0.74rem; font-weight: 700; } .ds-medal b { font-size: 3.2rem; font-weight: 800; line-height: 0.95; font-variant-numeric: tabular-nums; }"
     }
   ],
   "narrative": {
-    "northStar": "The Hand-Hung Scoreboard",
-    "overview": "**Creative North Star: \"The Hand-Hung Scoreboard\"**\n\ndrawta is a painted stadium scoreboard at full bleed. The ground is scoreboard green with faint horizontal planks; everything that carries a fact is a cream enamel plate screwed onto it, with a hairline edge, a soft drop shadow and a bolt in each corner. What the player makes is chalked onto the board in rough white; what is true is hung up in amber. Each day is a match of three innings (line, bar, pie), and the result is the board at full time.\n\nThe system is dense and tactile, built for a phone in the feed at 320 px and up. Colour is rationed: green and cream carry the whole screen, chalk marks the player's hand, and amber is the one hot colour, kept for the truth, for \"now\", for the primary action and for the total. Numbers speak in a condensed display face, stencil-cut when they sit on a plate; words on plates and in running text use a plain grotesque. Motion is almost absent: the one moment is the score plate swinging onto its hook when the truth is up. Everything else is utility motion (a sheet dropping in, a pulsing start cue, a 1 px button press).",
+    "northStar": "The Pastel Pottery Studio",
+    "overview": "drawta is a potter's studio on a plaster-pink wall. Each day's chart is a half-made piece. The player's guess is soft unfired bisque clay shaped by hand; Fire puts it in the kiln; the real data comes out as glossy coral glaze over it. Every surface is the same material, puffy clay lit from the top left, so the whole game reads as one set of objects on one bench rather than cards on a page.\n\nDensity is low and tactile: big rounded forms, one face, generous thumb targets (48px floor, 56-60px for the main actions). Colour is a restricted pastel glaze set on a warm plaster ground with plum ink, and exactly one hot colour, kiln coral, which means \"the truth\" or \"the one thing to press\". Motion is clay physics: presses squash, screens are kneaded into place, scores are stamped, the slab glows when fired. Everything springs a little past its rest and settles.\n\nThe direction explicitly refuses the category default (a white editorial chart with a pencil scribble) and the generic claymorphism widget stack (white puffy cards on lavender). The ground is pink plaster, the pieces are glazed, the chart slab is recessed rather than floating.",
     "keyCharacteristics": [
-      "Full-bleed painted green board with 64 px plank lines; no white surfaces except plates and sheets.",
-      "One module: the bolted cream plate. Buttons are plates.",
-      "Chalk (textured SVG filter) for every mark the player draws, in every view.",
-      "Amber as a reserved signal, never decoration.",
-      "Condensed numerals everywhere; stencil-cut numerals on plates.",
-      "One motion moment (the hung score plate); reduced motion collapses every animation and transition."
+      "One material: every surface is puffy clay with a top-left highlight, bottom-right inner shade and a long soft drop.",
+      "Plaster-pink studio ground, plum ink, four pastel glazes plus rose and bisque.",
+      "Kiln coral is reserved for the truth and the single primary action.",
+      "Guess = matte bisque clay (#clay filter); truth = glossy coral glaze (#glaze filter).",
+      "One rounded face, Baloo 2, self-hosted as 'Clay', weights 500-800.",
+      "Spring motion everywhere, with reduced-motion fallbacks that keep the state change and drop the travel."
     ],
     "rules": [
       {
-        "name": "The Amber Is Truth Rule",
-        "body": "Amber means \"this is real\" or \"this is now\": the revealed data, the current innings, the one primary action, the total. Never use it for decoration, categories or emphasis.",
+        "name": "The Kiln Rule",
+        "body": "Coral means fired truth or the one action to take. One coral button per screen; no coral ornament, ever.",
         "section": "colors"
       },
       {
-        "name": "The Chalk Is You Rule",
-        "body": "The player's guess is chalk white with the `#chalk` filter in every view: while drawing, in the reveal, and in the result. The crowd is dotted board ink. Real data is amber. Those three never swap.",
+        "name": "The Restricted Glaze Rule",
+        "body": "Only the glazes in the frontmatter. The three charts are always celadon, sky, lilac in that order; the pie cycles celadon, sky, lilac, butter, rose, bisque.",
         "section": "colors"
       },
       {
-        "name": "The Stencil On Plates Rule",
-        "body": "A number painted on the board is Board; the same number hung on a plate is Stencil. Words never take the stencil.",
+        "name": "The Clay and Glaze Rule",
+        "body": "The player's guess is bisque with the #clay filter (matte, grained, puffed edge). The truth is coral with the #glaze filter (specular streak). Never swap materials between them.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Baloo 2 ('Clay') is the only typeface. Every number uses weight 800 and tabular figures.",
         "section": "typography"
       },
       {
-        "name": "The Tabular Numbers Rule",
-        "body": "Every number uses tabular figures so scores and percentages line up in columns.",
-        "section": "typography"
+        "name": "The Top-Left Light Rule",
+        "body": "Every shadow assumes light from the top left. Highlights go up-left, shades and drops go down-right or below.",
+        "section": "elevation"
       },
       {
-        "name": "The Soft Shadow Rule",
-        "body": "Shadows are soft and short, as from stadium light on enamel. No hard offset shadows, no glows.",
+        "name": "The Raised or Recessed Rule",
+        "body": "A surface is either a raised clay piece (puff) or a tray pressed into the wall (recess). Pieces sit on trays; trays never float.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** build every new surface from the bolted cream plate on the green board; a new control is a plate before it is anything else.",
-      "**Do** chalk every stroke the player makes with `filter: url(#chalk)` in `--chalk`, in every view where the guess appears.",
-      "**Do** show the crowd as a dotted `--board-ink` line, and the truth in amber.",
-      "**Do** keep the hang on the score plate as the only celebratory motion, and let `prefers-reduced-motion` collapse every animation and transition to 1 ms and one iteration.",
-      "**Do** keep hidden bars at least 40 px wide and drop the bar y-axis gutter below 360 px chart width rather than squeezing the targets.",
-      "**Do** keep the Play plate in view on short feed cards by shedding the tagline (max-height 480 px), then sketches (max-height 380 px).",
-      "**Do** keep text on the board on `--chalk` or `--board-ink`, and text on plates on `--plate-ink` or `--plate-ink-soft`."
+      "Do build every surface as raised clay (Puff) or a recessed tray (Recess), lit from the top left.",
+      "Do keep kiln coral for the truth and the one primary action per screen.",
+      "Do draw the guess in bisque through #clay and the truth in coral through #glaze.",
+      "Do colour the three charts celadon, sky, lilac in that order wherever they appear together.",
+      "Do squash on press with scale(1.04, 0.92) and release on the spring; arrive screens with the knead.",
+      "Do keep hidden bars at least 40px wide and touch targets at least 44-48px.",
+      "Do collapse motion to instant state changes under prefers-reduced-motion."
     ],
     "donts": [
-      "**Don't** use amber for decoration, error states, categories or emphasis; it is spent on truth, now, the primary action and the total.",
-      "**Don't** put more than one amber primary plate on a screen.",
-      "**Don't** add ornaments beyond the four corner bolts: no shading on plates, no badges, no glows.",
-      "**Don't** use hard offset shadows or radii above 6 px.",
-      "**Don't** load fonts or images from outside the bundle; all faces are self-hosted.",
-      "**Don't** set `touch-action` or `overscroll-behavior` globally; the feed card runs inline and only the chart surfaces claim gestures."
+      "Don't add a second typeface; Baloo 2 ('Clay') carries everything.",
+      "Don't use coral for decoration, badges or emphasis.",
+      "Don't add glazes outside the restricted set, or put white puffy cards on a lavender ground.",
+      "Don't give surfaces hard borders, outlines or hard offset shadows; depth comes only from clay light.",
+      "Don't use tracked uppercase labels or small heading labels above titles.",
+      "Don't let the inline feed card scroll or catch drags: it takes taps only, and Play stays in view at every height tier."
     ]
   }
 }

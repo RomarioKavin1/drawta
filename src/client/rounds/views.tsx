@@ -4,7 +4,7 @@ import type { PublicChart } from '../../shared/types';
 import { barBands, barFrame } from './barGeometry';
 import { clamp, formatValue, midValue, yAt, type Frame, type Size } from './frame';
 import { lineFrame, lineX, smoothPath } from './lineGeometry';
-import { arcs, pieFrame, pointAt, slicePath } from './pieGeometry';
+import { arcs, FULL, pieFrame, pointAt, slicePath } from './pieGeometry';
 
 export type ViewProps = {
   chart: PublicChart;
@@ -111,9 +111,9 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
 /** Bar labels: shortened on purpose, never cut mid-word when a word boundary fits. */
 const short = (s: string): string => {
   const t = s.replace(/ and /g, ' & ');
-  if (t.length <= 13) return t;
-  const cut = t.lastIndexOf(' ', 12);
-  return `${t.slice(0, cut > 5 ? cut : 12)}…`;
+  if (t.length <= 12) return t;
+  const cut = t.lastIndexOf(' ', 11);
+  return `${t.slice(0, cut > 4 ? cut : 11)}…`;
 };
 
 /** Ticks at the ends, plus zero when the range crosses it (or the middle when it doesn't). */
@@ -121,16 +121,19 @@ const ticks = (chart: PublicChart): number[] =>
   chart.yMin < 0 && chart.yMax > 0 ? [chart.yMin, 0, chart.yMax] : [chart.yMin, midValue(chart), chart.yMax];
 
 /** Y axis outside the plot, so tick numbers never sit on a bar. */
-const BarYAxis = ({ chart, frame }: { chart: PublicChart; frame: Frame }) =>
+const BarYAxis = ({ chart, frame, part }: { chart: PublicChart; frame: Frame; part: 'grid' | 'labels' }) =>
   ticks(chart).map((v) => {
     const y = yAt(frame, chart, v);
+    if (part === 'grid') return <line key={v} className="grid" x1={frame.left} x2={frame.right} y1={y} y2={y} />;
     return (
       <g key={v}>
-        <line className="grid" x1={frame.left} x2={frame.right} y1={y} y2={y} />
+        {frame.left <= 20 && (
+          <rect className="tick-tag" x={frame.left} y={y - 17} width={formatValue(v).length * 6.5 + 8} height={14} rx={7} />
+        )}
         <text
           className={frame.left > 20 ? undefined : 'tick-inside'}
-          x={frame.left > 20 ? frame.left - 4 : frame.left + 2}
-          y={frame.left > 20 ? y + 4 : y - 4}
+          x={frame.left > 20 ? frame.left - 4 : frame.left + 4}
+          y={frame.left > 20 ? y + 4 : y - 6}
           textAnchor={frame.left > 20 ? 'end' : 'start'}
         >
           {formatValue(v)}
@@ -146,7 +149,7 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
   const zero = yAt(frame, chart, clamp(0, chart.yMin, chart.yMax));
   return (
     <SvgFrame chart={chart} size={size} svgProps={svgProps}>
-      <BarYAxis chart={chart} frame={frame} />
+      <BarYAxis chart={chart} frame={frame} part="grid" />
       {chart.labels.map((label, i) => {
         const band = bands[i];
         if (!band) return null;
@@ -180,6 +183,16 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
                 height={Math.max(1, Math.abs(top - zero))}
               />
             )}
+            {k >= 0 && top !== null && Math.abs(top - zero) > 14 && (
+              <rect
+                className="sheen"
+                x={box.x + box.width * 0.16}
+                width={Math.max(2, box.width * 0.14)}
+                y={Math.min(top, zero) + 5}
+                height={Math.abs(top - zero) - 10}
+                rx={3}
+              />
+            )}
             {k >= 0 && handleProps && (
               <text x={mid} y={(top ?? (frame.top + frame.bottom) / 2) - 5} textAnchor="middle">
                 {typeof value === 'number' ? formatValue(value) : '?'}
@@ -187,7 +200,7 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
             )}
             {k >= 0 && mark(crowd?.[k], 'crowd')}
             {k >= 0 && mark(ghost?.[k], 'ghost')}
-            <text transform={`translate(${mid + 4},${frame.bottom + 6}) rotate(-90)`} textAnchor="end">
+            <text className="bar-label" transform={`translate(${mid + 4},${frame.bottom + 6}) rotate(-90)`} textAnchor="end">
               <title>{label}</title>
               {short(label)}
             </text>
@@ -195,8 +208,20 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
         );
       })}
       <line className="axis" x1={frame.left} x2={frame.right} y1={zero} y2={zero} />
+      {/* Labels last, so no bar can cover a tick number. */}
+      <BarYAxis chart={chart} frame={frame} part="labels" />
     </SvgFrame>
   );
+};
+
+/** The glaze's highlight: a short arc just inside the rim of a slice. */
+const sheenArc = (frame: ReturnType<typeof pieFrame>, from: number, to: number): string => {
+  const pad = (to - from) * 0.18;
+  const s = { ...frame, r: frame.r * 0.84 };
+  const a = pointAt(s, from + pad);
+  const b = pointAt(s, to - pad);
+  const large = to - from - 2 * pad > FULL / 2 ? 1 : 0;
+  return `M${a.x},${a.y}A${s.r},${s.r} 0 ${large} 1 ${b.x},${b.y}`;
 };
 
 type PieViewProps = ViewProps & { handleProps?: (i: number) => SVGProps<SVGCircleElement> };
@@ -210,6 +235,7 @@ export const PieView = ({ chart, size, values, ghost, svgProps, handleProps }: P
         return (
           <g key={i}>
             <path className={i % 2 === 0 ? 'slice' : 'slice slice-odd'} d={slicePath(frame, from, to)} />
+            {to - from >= FULL * 0.04 && <path className="sheen-arc" d={sheenArc(frame, from, to)} />}
             {to - from >= 30 && (
               <text x={label.x} y={label.y} textAnchor="middle" dominantBaseline="central">
                 {i + 1}

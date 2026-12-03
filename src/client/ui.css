@@ -13,11 +13,12 @@
 
 :root {
   /* Studio */
-  --studio: #f6e8e3;
-  --studio-deep: #ecd8d1;
+  --studio: #efd5ce;
+  --studio-deep: #e3c1b9;
   --slab: #fbf3ee;
   --ink: #4a3045;
-  --ink-soft: #77586e;
+  --ink-soft: #694a60;
+  --rose: #f2c6d3;
   /* The restricted glaze set */
   --celadon: #bfe3cf;
   --sky: #c7d8f6;
@@ -79,11 +80,16 @@ body {
   background-color: var(--studio);
   /* Studio light falling from the top left onto the plaster. */
   background-image:
-    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.55), transparent 60%),
+    radial-gradient(120% 80% at 0% 0%, rgb(255 255 255 / 0.28), transparent 60%),
     radial-gradient(90% 70% at 100% 100%, rgb(221 205 243 / 0.45), transparent 70%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--bisque-deep) transparent;
+}
+.sheet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bisque-deep) transparent;
 }
 ::selection {
   background: var(--lilac);
@@ -463,6 +469,18 @@ button.icon {
     transform: scale(1);
   }
 }
+.bar-label {
+  font-size: 11px;
+}
+.tick-tag {
+  fill: var(--slab);
+  opacity: 0.92;
+}
+@media (max-width: 359px) {
+  .bar-label {
+    font-size: 10px;
+  }
+}
 .tick-inside {
   paint-order: stroke;
   stroke: var(--slab);
@@ -478,17 +496,17 @@ button.icon {
 }
 .cue-ring {
   fill: none;
-  stroke: var(--coral);
+  stroke: var(--ink);
   stroke-width: 2.5;
   transform-box: fill-box;
   transform-origin: center;
   animation: cue 1.6s var(--ease) infinite;
 }
 .cue-dot {
-  fill: var(--coral);
+  fill: var(--ink);
 }
 .cue text {
-  fill: var(--coral-ink);
+  fill: var(--ink);
   font-weight: 800;
 }
 @keyframes cue {
@@ -541,14 +559,24 @@ button.icon {
   box-shadow: var(--puff);
   background: var(--celadon);
 }
-.legend tbody tr:nth-child(4n + 2) .key {
+.legend tbody tr:nth-child(6n + 2) .key {
   background: var(--sky);
 }
-.legend tbody tr:nth-child(4n + 3) .key {
+.legend tbody tr:nth-child(6n + 3) .key {
   background: var(--lilac);
 }
-.legend tbody tr:nth-child(4n + 4) .key {
+.legend tbody tr:nth-child(6n + 4) .key {
   background: var(--butter);
+}
+.legend tbody tr:nth-child(6n + 5) .key {
+  background: var(--rose);
+}
+.legend tbody tr:nth-child(6n + 6) .key {
+  background: var(--bisque);
+}
+/* Once fired the slices are all coral, so the keys go plain slab. */
+:is(.reveal, .sub-score) .legend tbody tr .key {
+  background: var(--slab);
 }
 
 /* ---------- Chart marks ---------- */
@@ -600,6 +628,11 @@ svg text {
   opacity: 0.85;
   filter: url(#clay);
 }
+line.ghost {
+  stroke-width: 5;
+  filter: none;
+  opacity: 1;
+}
 .crowd {
   fill: none;
   stroke: var(--crowd);
@@ -609,7 +642,7 @@ svg text {
   stroke-linecap: round;
 }
 .cursor {
-  stroke: var(--coral);
+  stroke: var(--ink-soft);
   stroke-width: 2;
   stroke-dasharray: 2 6;
   stroke-linecap: round;
@@ -638,14 +671,20 @@ svg .bar-answer {
   stroke-width: 3;
   stroke-linejoin: round;
 }
-g:nth-of-type(4n + 2) > .slice {
+g:nth-of-type(6n + 2) > .slice {
   fill: var(--sky);
 }
-g:nth-of-type(4n + 3) > .slice {
+g:nth-of-type(6n + 3) > .slice {
   fill: var(--lilac);
 }
-g:nth-of-type(4n + 4) > .slice {
+g:nth-of-type(6n + 4) > .slice {
   fill: var(--butter);
+}
+g:nth-of-type(6n + 5) > .slice {
+  fill: var(--rose);
+}
+g:nth-of-type(6n + 6) > .slice {
+  fill: var(--bisque);
 }
 g > .slice ~ text {
   font-size: 16px;
@@ -654,7 +693,7 @@ g > .slice ~ text {
   stroke: none;
 }
 .handle {
-  fill: var(--coral);
+  fill: var(--ink);
   stroke: var(--slab);
   stroke-width: 3;
   cursor: grab;
@@ -683,6 +722,22 @@ g > .slice ~ text {
   stroke-width: 1;
   filter: none;
 }
+/* The glaze's specular streak: drawn, so the coral keeps its full colour. */
+.sheen,
+.sheen-arc {
+  display: none;
+}
+:is(.reveal, .sub-score) .sheen {
+  display: inline;
+  fill: rgb(255 255 255 / 0.5);
+}
+:is(.reveal, .sub-score) .sheen-arc {
+  display: inline;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
 :is(.reveal, .sub-score) .slice,
 :is(.reveal, .sub-score) g:nth-of-type(n) > .slice {
   fill: var(--coral);
@@ -690,7 +745,10 @@ g > .slice ~ text {
   filter: none;
 }
 :is(.reveal, .sub-score) g:nth-of-type(even) > .slice {
-  fill: #f6a98d;
+  fill: var(--coral-deep);
+}
+:is(.reveal, .sub-score) g:nth-of-type(even) > .slice ~ text {
+  fill: #fff4ee;
 }
 :is(.reveal, .sub-score) g > .slice ~ text {
   fill: var(--coral-ink);
@@ -1059,10 +1117,11 @@ g > .slice ~ text {
 .credits li {
   display: grid;
   gap: 6px;
-  padding: 12px 14px;
-  margin-bottom: 8px;
-  border-radius: var(--r-m);
-  background: var(--studio);
+  padding: 12px 0;
+  border-bottom: 2px solid var(--studio);
+}
+.credits li:last-child {
+  border-bottom: 0;
 }
 .credits button {
   justify-self: start;
@@ -1179,6 +1238,10 @@ g > .slice ~ text {
   max-height: 52px;
   overflow: visible;
 }
+.fixture .kind {
+  display: none;
+  font-weight: 800;
+}
 .fixture .title {
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -1218,16 +1281,24 @@ g > .slice ~ text {
 }
 @media (max-height: 380px) {
   .fixture svg {
-    display: none;
+    max-height: 30px;
   }
   .fixtures {
     padding: 8px;
   }
   .fixture {
-    padding: 8px 8px 6px;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    padding: 8px 10px 6px;
+  }
+  .fixture svg {
+    width: 36px;
   }
   .fixture .title {
-    -webkit-line-clamp: 2;
+    display: none;
+  }
+  .fixture .kind {
+    display: block;
   }
   .wordmark {
     font-size: 2.3rem;
