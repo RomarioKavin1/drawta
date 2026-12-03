@@ -16,7 +16,8 @@ export type Phase =
   | 'round'
   | 'reveal'
   | 'result'
-  | 'already-played';
+  | 'already-played'
+  | 'closed';
 
 export type Game = {
   phase: Phase;
@@ -85,6 +86,7 @@ const loaded = (day: DayResponse, seenHowTo: boolean): Game => {
   if (ROUNDS.some((kind) => !chartOf(day, kind))) {
     return { ...base, phase: 'error', message: 'The charts for this day are not ready yet.' };
   }
+  if (day.closed) return { ...base, phase: 'closed' };
   if (base.round >= ROUNDS.length) return { ...base, phase: 'already-played' };
   return { ...base, phase: day.loggedIn ? startPhase(base) : 'logged-out' };
 };

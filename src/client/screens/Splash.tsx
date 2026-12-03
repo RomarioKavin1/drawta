@@ -138,6 +138,18 @@ export const Splash = () => {
   }, [reload]);
 
   const data = state.status === 'ready' ? state.data : null;
+  if (data?.retired) {
+    return (
+      <main className="splash">
+        <header className="splash-head">
+          <h1>
+            <Wordmark />
+          </h1>
+        </header>
+        <p className="tagline">This post has ended. Today's charts are in the newest drawta post.</p>
+      </main>
+    );
+  }
   return (
     <main className="splash">
       <header className="splash-head">
@@ -147,7 +159,15 @@ export const Splash = () => {
         <span className="plate day-pill">{data ? `Day ${data.day}` : 'Today'}</span>
       </header>
       <p className={data?.played ? 'tagline played' : 'tagline'}>
-        {data?.played && typeof data.total === 'number' ? (
+        {data?.closed ? (
+          data.played && typeof data.total === 'number' ? (
+            <>
+              Day over. You scored <span className="num">{data.total}</span>.
+            </>
+          ) : (
+            "This day is over. Today's charts are in the newest post."
+          )
+        ) : data?.played && typeof data.total === 'number' ? (
           <>
             You scored <span className="num">{data.total}</span>. New charts tomorrow.
           </>
@@ -166,9 +186,9 @@ export const Splash = () => {
           </li>
         ))}
       </ul>
-      {data?.charts[0] && !data.played && <p className="hook">Today: {data.charts[0].title}</p>}
+      {data?.charts[0] && !data.played && !data.closed && <p className="hook">Today: {data.charts[0].title}</p>}
       <button type="button" className="primary play" onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>
-        {data?.played ? 'See your shelf' : 'Shape today\'s charts'}
+        {data?.closed ? 'See the answers' : data?.played ? 'See your shelf' : 'Shape today\'s charts'}
       </button>
       {state.status === 'error' ? (
         <p className="splash-rail">
@@ -182,7 +202,7 @@ export const Splash = () => {
           {data && (
             <>
               <span>
-                <span className="num">{data.players}</span> played today
+                <span className="num">{data.players}</span> {data.closed ? 'played' : 'played today'}
               </span>
               {data.streak >= 2 && (
                 <span>

@@ -4,6 +4,7 @@ import { MAX_SCORE, ROUNDS, type ChartKind } from '../../shared/types';
 import { chartOf, summaryOf } from '../lib/gameState';
 import { useGame } from '../lib/useGame';
 import { About } from './About';
+import { Answers } from './Answers';
 import { HowTo } from './HowTo';
 import { ClayDefs, CloseIcon, HelpIcon, InfoIcon, Wordmark } from './Icons';
 import { Leaderboard } from './Leaderboard';
@@ -53,6 +54,7 @@ export const Game = () => {
     if (phase === 'reveal' && chart && result) {
       return <Reveal key={chart.kind} chart={chart} result={result} last={round === ROUNDS.length - 1} onNext={next} />;
     }
+    if (day && phase === 'closed') return <Answers day={day} results={game.results} />;
     if (day && (phase === 'result' || phase === 'already-played')) {
       return (
         <Result

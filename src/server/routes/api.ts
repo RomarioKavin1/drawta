@@ -9,7 +9,7 @@ import type {
   ShareResponse,
   SplashResponse,
 } from '../../shared/types';
-import { dayOf } from '../core/day';
+import { dayOf, RUN } from '../core/day';
 import { GameError, getDay, getLeaderboard, getPrevious, getSplash, lock, type Session } from '../core/game';
 import { shareScore } from '../core/post';
 
@@ -18,8 +18,12 @@ export const api = new Hono();
 /** The day comes from the post; today only when the post carries none. */
 const session = (): Session => {
   const day = context.postData?.day;
+  const run = context.postData?.run;
+  const fromPost = typeof day === 'number' && Number.isInteger(day) && day >= 0;
   return {
-    day: typeof day === 'number' && Number.isInteger(day) && day >= 0 ? day : dayOf(Date.now()),
+    day: fromPost ? day : dayOf(Date.now()),
+    // A post from before the day count restarted: its day number now means another day.
+    retired: fromPost && run !== RUN,
     postId: context.postId,
     userId: context.userId,
     username: context.username,

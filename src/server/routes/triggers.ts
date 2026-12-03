@@ -18,3 +18,17 @@ triggers.post('/on-app-install', async (c) => {
     return c.json<TriggerResponse>({ status: 'error', message: 'Failed to create post' }, 400);
   }
 });
+
+/** After an upgrade: post today's charts if today has no post yet (a restarted day count starts at once). */
+triggers.post('/on-app-upgrade', async (c) => {
+  try {
+    const result = await createDailyPost(dayOf(Date.now()));
+    return c.json<TriggerResponse>(
+      { status: 'success', message: `Day ${result.day} post: ${result.status}` },
+      200
+    );
+  } catch (error) {
+    console.error('upgrade post failed:', error);
+    return c.json<TriggerResponse>({ status: 'error', message: 'Failed to create post' }, 400);
+  }
+});

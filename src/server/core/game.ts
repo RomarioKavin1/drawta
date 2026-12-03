@@ -20,6 +20,8 @@ import * as store from './store';
 /** Who is playing which post. */
 export type Session = {
   day: number;
+  /** The post is from an earlier run of days; nothing on it can be played. */
+  retired?: boolean;
   postId: string | undefined;
   userId: string | undefined;
   username: string | undefined;
@@ -70,8 +72,19 @@ const summaryOf = async (
   return { total, beats: store.beats(hist, total), players: store.countPlayers(hist), streak };
 };
 
+const RETIRED = "This post has ended. Today's charts are in the newest drawta post.";
+const CLOSED = "This day is over. Today's charts are in the newest drawta post.";
+
+/** A day closes once a later day has been posted, so there is always one day to play. */
+const isClosed = async (day: number): Promise<boolean> => {
+  const latest = await store.getLatest();
+  return latest !== null && latest.day > day;
+};
+
 export const getDay = async (session: Session): Promise<DayResponse> => {
   const { day, userId } = session;
+  if (session.retired) throw new GameError(409, RETIRED);
+  const closed = await isClosed(day);
   const charts = chartsForDay(bank, day);
   const play = await playOf(session);
   const rounds: Promise<RoundResult>[] = [];
@@ -89,7 +102,11 @@ export const getDay = async (session: Session): Promise<DayResponse> => {
   ]);
   return {
     day,
-    charts: charts.map(({ chart, hidden }) => toPublic(chart, hidden, Boolean(play[chart.kind]))),
+    charts: charts.map(({ chart, hidden }) => toPublic(chart, hidden, closed || Boolean(play[chart.kind]))),
+    closed,
+    answers: closed
+      ? Object.fromEntries(charts.map(({ chart, hidden }) => [chart.kind, hiddenTruth(chart, hidden)]))
+      : undefined,
     rounds: results,
     loggedIn: Boolean(userId),
     streak,
@@ -121,13 +138,16 @@ export const getPrevious = async ({ day, userId }: Session): Promise<PreviousRes
 
 export const getSplash = async (session: Session): Promise<SplashResponse> => {
   const { day, userId } = session;
-  const [players, streak, play] = await Promise.all([
+  if (session.retired) return { day, players: 0, streak: 0, played: false, charts: [], retired: true };
+  const [players, streak, play, closed] = await Promise.all([
     store.getPlayers(day),
     store.getStreak(userId, day),
     playOf(session),
+    isClosed(day),
   ]);
   return {
     day,
+    closed,
     players,
     streak,
     played: store.totalOf(play) !== null,
@@ -149,6 +169,8 @@ export const lock = async (session: Session, body: unknown): Promise<LockRespons
   if (typeof body !== 'object' || body === null || !('round' in body) || !('answer' in body)) {
     throw new GameError(400, 'Bad request');
   }
+  if (session.retired) throw new GameError(409, RETIRED);
+  if (await isClosed(day)) throw new GameError(409, CLOSED);
   const { round } = body;
   const dayChart = chartsForDay(bank, day).find((c) => c.chart.kind === round);
   if (!isRound(round) || !dayChart) throw new GameError(400, 'Unknown round');

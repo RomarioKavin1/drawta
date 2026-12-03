@@ -2,7 +2,7 @@ import { context, reddit, redis } from '@devvit/web/server';
 import { isT1, isT3, type T3 } from '@devvit/web/shared';
 import { MAX_SCORE, ROUNDS } from '../../shared/types';
 import { bank } from './bank';
-import { chartsForDay, titleForDay } from './day';
+import { chartsForDay, RUN, titleForDay } from './day';
 import * as store from './store';
 
 /** How long a half-finished post creation blocks another attempt. */
@@ -88,7 +88,7 @@ export const createDailyPost = async (day: number): Promise<DailyPost> => {
     const post = await reddit.submitCustomPost({
       title: titleForDay(bank, day),
       subredditName: context.subredditName,
-      postData: { day },
+      postData: { day, run: RUN },
     });
     postId = post.id;
   } catch (error) {

@@ -70,6 +70,10 @@ export type DayResponse = {
   shared: boolean;
   /** Non-null once all three rounds are locked. */
   summary: DaySummary | null;
+  /** A later day has been posted: nothing can be played, the charts come complete. */
+  closed?: boolean;
+  /** On a closed day, the hidden values of each chart, in chart order. */
+  answers?: Partial<Record<ChartKind, number[]>>;
   /** The logged-in player's last 30 days; null when logged out. Always sent by the server. */
   recent?: RecentStats | null;
 };
@@ -121,6 +125,10 @@ export type SplashResponse = {
   total?: number | null;
   /** Today's three charts in round order: kind and title only, nothing hidden. */
   charts: { kind: ChartKind; title: string }[];
+  /** A later day has been posted; this post only shows the answers. */
+  closed?: boolean;
+  /** A post from before the day count restarted. */
+  retired?: boolean;
 };
 export type ShareResponse = { ok: boolean };
 export type ErrorResponse = { status: 'error'; message: string };

@@ -1,27 +1,27 @@
 import { redis } from '@devvit/web/server';
 import type { ChartKind, LeaderboardRow, RecentStats } from '../../shared/types';
 import { ROUNDS } from '../../shared/types';
-import { dayOf } from './day';
+import { dayOf, RUN } from './day';
 
 /** 30 days, the longest any key may live. */
 export const TTL = 30 * 86_400;
 export const MIN_PLAYERS = 10;
 
 export const keys = {
-  play: (day: number, userId: string) => `play:${day}:${userId}`,
-  agg: (day: number, round: ChartKind) => `agg:${day}:${round}`,
-  hist: (day: number) => `hist:${day}`,
-  lb: (day: number) => `lb:${day}`,
+  play: (day: number, userId: string) => `r${RUN}:play:${day}:${userId}`,
+  agg: (day: number, round: ChartKind) => `r${RUN}:agg:${day}:${round}`,
+  hist: (day: number) => `r${RUN}:hist:${day}`,
+  lb: (day: number) => `r${RUN}:lb:${day}`,
   /** Streak of each player on the leaderboard of `day`, by username. */
-  lbStreak: (day: number) => `lbstreak:${day}`,
-  streak: (userId: string) => `streak:${userId}`,
+  lbStreak: (day: number) => `r${RUN}:lbstreak:${day}`,
+  streak: (userId: string) => `r${RUN}:streak:${userId}`,
   /** The player's totals of the last 30 days and best streak; see Recent. */
-  stats: (userId: string) => `stats:${userId}`,
+  stats: (userId: string) => `r${RUN}:stats:${userId}`,
   /** A cached snoovatar URL, '' for none. Public data, kept one day. */
   avatar: (username: string) => `avatar:${username}`,
-  posted: (day: number) => `posted:${day}`,
+  posted: (day: number) => `r${RUN}:posted:${day}`,
   /** The newest daily post, as "day:postId". */
-  latest: 'latest',
+  latest: `r${RUN}:latest`,
   /** The app's stickied comment on a post. */
   sticky: (postId: string) => `sticky:${postId}`,
 };

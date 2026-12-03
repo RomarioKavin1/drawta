@@ -3,7 +3,7 @@ import { changeWorld, readWorld, resetWorld } from './mock-server';
 const frame = document.querySelector('iframe')!;
 const reload = (): void => frame.contentWindow?.location.reload();
 
-for (const name of ['loggedOut', 'offline', 'crowd'] as const) {
+for (const name of ['loggedOut', 'offline', 'crowd', 'closed'] as const) {
   const box = document.querySelector<HTMLInputElement>(`#${name}`)!;
   box.checked = readWorld()[name];
   box.addEventListener('change', () => {

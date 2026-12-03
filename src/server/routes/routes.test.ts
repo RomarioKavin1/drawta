@@ -5,7 +5,7 @@ import type {
   LockResponse,
   SplashResponse,
 } from '../../shared/types';
-import { chartsForDay, dayOf, LAUNCH, titleForDay } from '../core/day';
+import { chartsForDay, dayOf, LAUNCH, RUN, titleForDay } from '../core/day';
 import { fallbackBank } from '../core/fallbackBank';
 import { flairText } from '../core/social';
 import {
@@ -28,7 +28,7 @@ const fake = await vi.hoisted(async () => {
       userId: 't2_a' as string | undefined,
       username: 'alice' as string | undefined,
       postId: 't3_p5' as string | undefined,
-      postData: { day: 5 } as { day: number } | undefined,
+      postData: { day: 5, run: 2 } as { day: number; run?: number } | undefined,
     },
     posts: [] as { title: string; postData: unknown }[],
     comments: [] as { id: string; text: string; runAs: string }[],
@@ -108,7 +108,7 @@ const as = (userId: string | undefined, username: string | undefined) => {
   fake.context.username = username;
 };
 const onPost = (day: number, postId: string) => {
-  fake.context.postData = { day };
+  fake.context.postData = { day, run: RUN };
   fake.context.postId = postId;
 };
 const setLatest = (day: number, postId: string) =>
@@ -347,7 +347,7 @@ describe('daily post', () => {
     expect(fake.posts).toHaveLength(1);
     expect(fake.posts[0]).toMatchObject({
       title: titleForDay(fallbackBank, day),
-      postData: { day },
+      postData: { day, run: RUN },
     });
     expect(fake.comments).toHaveLength(1);
     expectTtls();
@@ -603,16 +603,51 @@ describe('recent stats', () => {
     expect((await getDay()).recent).toEqual({ days: 0, best: null, average: null, bestStreak: 0 });
   });
 
-  it('counts finished days, best and average total and the best streak', async () => {
+  it('closes a day once a later day is posted: answers only, no playing', async () => {
+    await setLatest(4, 't3_p4');
+    onPost(4, 't3_p4');
+    await lock('line');
     await setLatest(5, 't3_p5');
-    await playAll();
+    expect((await lock('bar')).status).toBe(409);
+    const day = await getDay();
+    expect(day.closed).toBe(true);
+    for (const { chart, hidden } of chartsForDay(fallbackBank, 4)) {
+      expect(day.answers?.[chart.kind]).toEqual(hidden.map((i) => chart.values[i]));
+    }
+    expect(day.rounds.map((r) => r.round)).toEqual(['line']);
+    const splash: SplashResponse = await (await api.request('/splash')).json();
+    expect(splash.closed).toBe(true);
+  });
+
+  it('keeps today open and sends no answers', async () => {
+    await setLatest(5, 't3_p5');
+    const day = await getDay();
+    expect(day.closed).toBe(false);
+    expect(day.answers).toBeUndefined();
+  });
+
+  it('retires posts from before the day count restarted', async () => {
+    fake.context.postData = { day: 1 };
+    expect((await api.request('/day')).status).toBe(409);
+    expect((await lock('line')).status).toBe(409);
+    const splash: SplashResponse = await (await api.request('/splash')).json();
+    expect(splash.retired).toBe(true);
+    expect(splash.charts).toEqual([]);
+  });
+
+  it('counts finished days, best and average total and the best streak', async () => {
+    await setLatest(4, 't3_p4');
     onPost(4, 't3_p4');
     for (const r of chartsForDay(fallbackBank, 4)) {
       expect((await lock(r.chart.kind, r.hidden.map(() => 1))).status).toBe(200);
     }
-    const { recent, summary } = await getDay();
-    expect(recent).toMatchObject({ days: 2, best: 100, bestStreak: 1 });
-    expect(recent?.average).toBe(Math.round((100 + (summary?.total ?? 0)) / 2));
+    const day4 = (await getDay()).summary?.total ?? 0;
+    await setLatest(5, 't3_p5');
+    onPost(5, 't3_p5');
+    await playAll();
+    const { recent } = await getDay();
+    expect(recent).toMatchObject({ days: 2, best: 100, bestStreak: 2 });
+    expect(recent?.average).toBe(Math.round((100 + day4) / 2));
     const ttl = fake.redis.ttl(keys.stats('t2_a')) ?? 0;
     expect(ttl).toBeGreaterThan(0);
     expect(ttl).toBeLessThanOrEqual(TTL);

@@ -1060,6 +1060,30 @@ g > .slice ~ text {
   display: grid;
   gap: 8px;
 }
+/* A day that is over: the three answers, one under the other. */
+.answers {
+  display: grid;
+  gap: 18px;
+  padding: 4px 2px 24px;
+  overflow-y: auto;
+}
+.answers-head h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.answers-head p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.answers .recap {
+  padding: 12px;
+  border-radius: var(--r-l);
+  background: var(--slab);
+  box-shadow: var(--puff);
+}
+.answers .chart-box-small {
+  height: clamp(170px, 34dvh, 280px);
+}
 .recap-title {
   font-size: 1.02rem;
   font-weight: 800;

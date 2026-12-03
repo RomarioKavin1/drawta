@@ -13,7 +13,13 @@ export type DayChart = { chart: Chart; hidden: number[] };
 const DAY_MS = 86_400_000;
 
 /** UTC midnight of day 0. Changing this, or a bank's length or order, changes every day's charts. */
-export const LAUNCH = Date.UTC(2026, 11, 2);
+/**
+ * Run 2 started on 3 Dec 2026, replacing the first two posts. Days turn at 11:00 UTC, an hour before the
+ * 12:00 UTC daily post, so the post made at noon is always the new day.
+ */
+export const LAUNCH = Date.UTC(2026, 11, 3, 11);
+/** Bumped when the day count restarts. Posts and saved data from another run are retired. */
+export const RUN = 2;
 
 /** Whole UTC days since LAUNCH, never negative. */
 export const dayOf = (now: number): number => Math.max(0, Math.floor((now - LAUNCH) / DAY_MS));

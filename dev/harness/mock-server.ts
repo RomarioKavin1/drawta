@@ -25,8 +25,8 @@ const KEY = 'drawta-harness';
 const DAY = 7;
 
 /** `rounds` holds locked rounds; the rest are switches on the harness page. */
-export type World = { rounds: RoundResult[]; loggedOut: boolean; offline: boolean; crowd: boolean };
-const fresh: World = { rounds: [], loggedOut: false, offline: false, crowd: true };
+export type World = { rounds: RoundResult[]; loggedOut: boolean; offline: boolean; crowd: boolean; closed: boolean };
+const fresh: World = { rounds: [], loggedOut: false, offline: false, crowd: true, closed: false };
 
 export const readWorld = (): World => ({ ...fresh, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') });
 export const changeWorld = (change: Partial<World>): void =>
@@ -82,7 +82,7 @@ const handle = (path: string, body: string): Response => {
   if (world.loggedOut) world.rounds = [];
   switch (path) {
     case '/api/splash': {
-      const out: SplashResponse = { day: DAY, players: 24, streak: 3, played: world.rounds.length === ROUNDS.length, total: world.rounds.length === ROUNDS.length ? world.rounds.reduce((s, r) => s + r.score, 0) : null, charts: charts.map(({ kind, title }) => ({ kind, title })) };
+      const out: SplashResponse = { day: DAY, players: 24, streak: 3, played: world.rounds.length === ROUNDS.length, total: world.rounds.length === ROUNDS.length ? world.rounds.reduce((s, r) => s + r.score, 0) : null, charts: charts.map(({ kind, title }) => ({ kind, title })), closed: world.closed };
       return reply(out);
     }
     case '/api/day': {
@@ -90,6 +90,8 @@ const handle = (path: string, body: string): Response => {
         day: DAY, charts: charts.map(publicChart), rounds: world.rounds,
         loggedIn: !world.loggedOut, streak: world.loggedOut ? 0 : 3, players: 24, shared: false, summary: summaryOf(world),
         recent: world.loggedOut ? null : { days: 6, best: 81, average: 58, bestStreak: 4 },
+        closed: world.closed,
+        answers: world.closed ? Object.fromEntries(charts.map((c) => [c.kind, hiddenTruth(c, hiddenIndexes(c, 0))])) : undefined,
       };
       return reply(out);
     }
