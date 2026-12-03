@@ -131,6 +131,7 @@ export const getSplash = async (session: Session): Promise<SplashResponse> => {
     players,
     streak,
     played: store.totalOf(play) !== null,
+    total: store.totalOf(play),
     charts: chartsForDay(bank, day).map(({ chart }) => ({ kind: chart.kind, title: chart.title })),
   };
 };

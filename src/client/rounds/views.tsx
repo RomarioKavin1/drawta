@@ -82,7 +82,7 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
       <text x={cut} y={size.height - 6} textAnchor="middle">
         {labels[first]}
       </text>
-      <text x={size.width - 4} y={size.height - 6} textAnchor="end">
+      <text x={frame.right} y={size.height - 6} textAnchor="end">
         {labels[count - 1]}
       </text>
       <path className="series" d={smoothPath(shown)} />
@@ -195,7 +195,7 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
             )}
             {k >= 0 && handleProps && (
               <text x={mid} y={(top ?? (frame.top + frame.bottom) / 2) - 5} textAnchor="middle">
-                {typeof value === 'number' ? formatValue(value) : '?'}
+                {typeof value === 'number' ? formatValue(Number(value.toPrecision(2))) : '?'}
               </text>
             )}
             {k >= 0 && mark(crowd?.[k], 'crowd')}
@@ -244,12 +244,14 @@ export const PieView = ({ chart, size, values, ghost, svgProps, handleProps }: P
           </g>
         );
       })}
+      {ghost && <circle className="truth-rim" cx={frame.cx} cy={frame.cy} r={frame.r + 5} />}
       {ghost &&
         arcs(ghost)
           .slice(0, -1)
           .map(({ to }, i) => {
-            const rim = pointAt(frame, to);
-            return <line key={i} className="ghost" x1={frame.cx} y1={frame.cy} x2={rim.x} y2={rim.y} />;
+            const a = pointAt(frame, to, 0.72);
+            const b = pointAt(frame, to, 1.12);
+            return <line key={i} className="ghost" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />;
           })}
       {handleProps &&
         slices.slice(0, -1).map(({ to }, i) => {
@@ -260,8 +262,28 @@ export const PieView = ({ chart, size, values, ghost, svgProps, handleProps }: P
   );
 };
 
-/** Slice names and shares; needed because the pie itself only has numbers. */
-export const PieLegend = ({ chart, values, ghost, crowd }: Omit<ViewProps, 'size' | 'svgProps'>) => (
+const pct = (v: number | undefined): string => `${Math.round(v ?? 0)}%`;
+
+/** Slice names as compact chips: the pie itself only has numbers. After firing, real share then yours. */
+export const PieLegend = ({ chart, values, ghost }: Omit<ViewProps, 'size' | 'svgProps' | 'crowd'>) => (
+  <ul className="pie-chips">
+    {chart.labels.map((label, i) => (
+      <li key={i}>
+        <span className="key">{i + 1}</span>
+        <span className="name">{label}</span>
+        <strong className="num">{pct(values[i])}</strong>
+        {ghost && (
+          <span className="you num" aria-label={`your guess ${pct(ghost[i])}`}>
+            {pct(ghost[i])}
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+);
+
+/** Full numbers, kept for the recap sheet. */
+export const PieTable = ({ chart, values, ghost, crowd }: Omit<ViewProps, 'size' | 'svgProps'>) => (
   <table className="legend">
     {ghost && (
       <thead>

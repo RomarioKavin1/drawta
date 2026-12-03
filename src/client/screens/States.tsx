@@ -17,12 +17,12 @@ export const ErrorState = ({ message, onRetry }: { message: string; onRetry: () 
 
 export const LoggedOutState = ({ onPlay }: { onPlay: () => void }) => (
   <div className="state">
-    <p>You're not logged in. You can play, but your score, streak and place won't be kept.</p>
+    <p>Playing logged out: nothing is saved.</p>
     <button type="button" className="primary" onClick={() => showLoginPrompt()}>
       Log in
     </button>
     <button type="button" onClick={onPlay}>
-      Play without saving
+      Play anyway
     </button>
   </div>
 );

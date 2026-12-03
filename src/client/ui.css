@@ -246,7 +246,6 @@ button.icon {
 }
 /* Each screen is kneaded into place: a soft squash that springs upright. */
 .round,
-.reveal,
 .result,
 .how-to-screen,
 .state {
@@ -303,14 +302,20 @@ button.icon {
   font-size: 1.2rem;
   line-height: 1;
 }
-.innings .num.max {
-  font-size: 0.95rem;
-  opacity: 0.8;
+.innings .num small {
+  font-size: 0.6em;
+  color: var(--ink-soft);
 }
+.innings li:not(.done) .label {
+  font-size: 0.8rem;
+}
+/* The piece on the wheel: lifted, ringed in ink. Coral stays for the truth. */
 .innings li[aria-current='step'] {
-  color: var(--coral-ink);
-  background: var(--coral);
-  box-shadow: var(--puff);
+  color: var(--ink);
+  background: var(--slab);
+  box-shadow:
+    var(--puff),
+    inset 0 0 0 2.5px var(--ink);
   transform: scale(1.06);
 }
 .innings li.done {
@@ -362,8 +367,32 @@ button.icon {
   font-size: 0.8rem;
   color: var(--ink-soft);
 }
+.chart-header .source.unrevealed {
+  visibility: hidden;
+}
+/* Source: a little clay ticket tied to the piece. */
 .chart-header .source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 4px;
+  padding: 2px 9px 1px 7px;
   font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--bisque);
+  box-shadow:
+    inset 1px 1px 2px rgb(255 255 255 / 0.7),
+    inset -1px -1px 2px rgb(185 141 118 / 0.5),
+    0 2px 4px -1px rgb(120 80 60 / 0.25);
+}
+.chart-header .source::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--studio-deep);
+  box-shadow: inset 1px 1px 1px rgb(74 48 69 / 0.4);
 }
 /* The slab: a recessed clay tray the chart is worked on. */
 .chart-box {
@@ -382,7 +411,8 @@ button.icon {
 }
 /* Fired: the slab glows kiln-hot, then cools as the glaze sets. */
 .chart-box.kiln {
-  animation: kiln 1.5s var(--ease) both;
+  animation: kiln 1.6s linear both;
+  cursor: pointer;
 }
 @keyframes kiln {
   0% {
@@ -390,16 +420,42 @@ button.icon {
       var(--recess),
       inset 0 0 0 0 rgb(240 138 104 / 0);
   }
-  30% {
+  20% {
     box-shadow:
       var(--recess),
       inset 0 0 60px 6px rgb(240 138 104 / 0.55);
+  }
+  70% {
+    box-shadow:
+      var(--recess),
+      inset 0 0 40px 3px rgb(240 138 104 / 0.3);
   }
   100% {
     box-shadow:
       var(--recess),
       inset 0 0 0 0 rgb(240 138 104 / 0);
   }
+}
+/* Hint during a round, score after it: the same footprint, so the slab never resizes. */
+.foot-status {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+}
+.reveal.waiting .answer,
+.reveal.waiting .bar-answer,
+.reveal.waiting .sheen {
+  opacity: 0;
+}
+.score-words {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.score-words .verdict {
+  min-height: 0;
+  font-size: 1.1rem;
+  text-align: left;
 }
 .hint {
   min-height: 1.4em;
@@ -428,6 +484,7 @@ button.icon {
 
 /* Score tag: pressed into the clay when the piece comes out of the kiln. */
 .score-row {
+  grid-auto-flow: column;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -450,6 +507,19 @@ button.icon {
   font-size: 1rem;
   color: var(--ink-soft);
 }
+/* Numbers pressed into the clay: lit edge below-right, shade above-left. */
+.score-plate,
+.linescore .total-plate .num {
+  text-shadow:
+    -1px -1.5px 1px rgb(74 48 69 / 0.28),
+    1px 1.5px 1px rgb(255 255 255 / 0.85);
+}
+.score-plate {
+  box-shadow:
+    var(--puff),
+    inset 0 0 0 5px var(--slab),
+    inset 2px 3px 6px 5px rgb(185 141 118 / 0.32);
+}
 .score-plate.stamp {
   animation: stamp 760ms var(--squish) both;
 }
@@ -470,7 +540,7 @@ button.icon {
   }
 }
 .bar-label {
-  font-size: 11px;
+  font-size: 12px;
 }
 .tick-tag {
   fill: var(--slab);
@@ -478,7 +548,7 @@ button.icon {
 }
 @media (max-width: 359px) {
   .bar-label {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 .tick-inside {
@@ -522,6 +592,68 @@ button.icon {
 
 /* ---------- Pie legend ---------- */
 
+.pie-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 10px;
+  font-size: 0.86rem;
+}
+.pie-chips li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pie-chips .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.pie-chips .num {
+  font-weight: 800;
+}
+.pie-chips .you {
+  padding: 1px 5px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 999px;
+  background: var(--bisque);
+}
+.pie-chips .key {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 50%;
+  background: var(--celadon);
+  box-shadow: var(--puff);
+}
+.pie-chips li:nth-child(6n + 2) .key {
+  background: var(--sky);
+}
+.pie-chips li:nth-child(6n + 3) .key {
+  background: var(--lilac);
+}
+.pie-chips li:nth-child(6n + 4) .key {
+  background: var(--butter);
+}
+.pie-chips li:nth-child(6n + 5) .key {
+  background: var(--rose);
+}
+.pie-chips li:nth-child(6n + 6) .key {
+  background: var(--bisque);
+}
+.truth-rim {
+  fill: none;
+  stroke: var(--coral);
+  stroke-width: 6;
+}
 .legend {
   width: 100%;
   border-collapse: separate;
@@ -574,10 +706,7 @@ button.icon {
 .legend tbody tr:nth-child(6n + 6) .key {
   background: var(--bisque);
 }
-/* Once fired the slices are all coral, so the keys go plain slab. */
-:is(.reveal, .sub-score) .legend tbody tr .key {
-  background: var(--slab);
-}
+
 
 /* ---------- Chart marks ---------- */
 
@@ -738,20 +867,9 @@ g > .slice ~ text {
   stroke-width: 5;
   stroke-linecap: round;
 }
-:is(.reveal, .sub-score) .slice,
-:is(.reveal, .sub-score) g:nth-of-type(n) > .slice {
-  fill: var(--coral);
-  stroke: var(--slab);
+/* Fired pie: the slices keep their glazes (they are the real shares now), ringed in coral. */
+:is(.reveal, .sub-score) .slice {
   filter: none;
-}
-:is(.reveal, .sub-score) g:nth-of-type(even) > .slice {
-  fill: var(--coral-deep);
-}
-:is(.reveal, .sub-score) g:nth-of-type(even) > .slice ~ text {
-  fill: #fff4ee;
-}
-:is(.reveal, .sub-score) g > .slice ~ text {
-  fill: var(--coral-ink);
 }
 
 /* ---------- Result: the shelf of the day ---------- */
@@ -783,16 +901,34 @@ g > .slice ~ text {
   padding: 12px 4px 8px;
   animation: knead 700ms var(--spring) both;
 }
-.linescore li:nth-child(1) {
+.linescore .piece {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 0;
+  padding: 12px 4px 8px;
+}
+.linescore li:has(.piece) {
+  padding: 0;
+}
+.linescore li:nth-child(1) .piece {
   background: var(--celadon);
 }
 .linescore li:nth-child(2) {
-  background: var(--sky);
   animation-delay: 80ms;
 }
+.linescore li:nth-child(2) .piece {
+  background: var(--sky);
+}
 .linescore li:nth-child(3) {
-  background: var(--lilac);
   animation-delay: 160ms;
+}
+.linescore li:nth-child(3) .piece {
+  background: var(--lilac);
+}
+.linescore .piece:disabled {
+  opacity: 1;
 }
 .linescore .label {
   font-size: 0.74rem;
@@ -822,6 +958,24 @@ g > .slice ~ text {
     inset -6px -8px 16px rgb(140 40 20 / 0.24),
     0 16px 28px -10px rgb(217 105 74 / 0.6);
   animation: stamp 820ms var(--squish) 240ms both;
+}
+.linescore .total-plate::before {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  box-shadow:
+    inset 2px 3px 5px rgb(140 40 20 / 0.35),
+    inset -2px -2px 4px rgb(255 225 205 / 0.55);
+  pointer-events: none;
+}
+.linescore .total-plate {
+  position: relative;
+}
+.linescore .total-plate .num {
+  text-shadow:
+    -1px -1.5px 1px rgb(110 30 10 / 0.45),
+    1px 1.5px 1px rgb(255 214 196 / 0.7);
 }
 .linescore .total-plate .label {
   color: var(--coral-ink);
@@ -860,17 +1014,31 @@ g > .slice ~ text {
     opacity: 0;
   }
 }
+/* The day's three pieces, set out on the same recessed shelf as the feed card. */
 .sub-scores {
   display: grid;
   gap: calc(var(--unit) * 1.5);
+  padding: calc(var(--unit) * 1.5);
+  border-radius: var(--r-l);
+  background: var(--studio-deep);
+  box-shadow: var(--recess);
 }
 .sub-score {
   display: grid;
   gap: 8px;
   padding: calc(var(--unit) * 1.5);
   border-radius: var(--r-l);
-  background: rgb(255 255 255 / 0.4);
+  background: color-mix(in srgb, var(--glaze, var(--slab)) 45%, var(--slab));
   box-shadow: var(--puff);
+}
+.sub-score:nth-of-type(1) {
+  --glaze: var(--celadon);
+}
+.sub-score:nth-of-type(2) {
+  --glaze: var(--sky);
+}
+.sub-score:nth-of-type(3) {
+  --glaze: var(--lilac);
 }
 .sub-score h3 {
   font-size: 1rem;
@@ -965,6 +1133,12 @@ g > .slice ~ text {
 }
 .sheet::backdrop {
   background: rgb(74 48 69 / 0.35);
+  animation: scrim 240ms var(--ease) both;
+}
+@keyframes scrim {
+  from {
+    opacity: 0;
+  }
 }
 .sheet > header {
   position: sticky;
@@ -1089,10 +1263,16 @@ g > .slice ~ text {
   gap: 12px;
 }
 .steps li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  gap: 12px;
-  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--r-m);
+  background: var(--celadon);
+  box-shadow: var(--puff);
+}
+.steps li:nth-child(2) {
+  background: var(--sky);
+}
+.steps li:nth-child(3) {
+  background: var(--lilac);
 }
 .steps .num {
   display: grid;
@@ -1123,9 +1303,44 @@ g > .slice ~ text {
 .credits li:last-child {
   border-bottom: 0;
 }
-.credits button {
+.credits button.link {
   justify-self: start;
   min-height: 40px;
+  padding: 0;
+  text-align: left;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  box-shadow: none;
+}
+.footnote {
+  margin-top: 8px;
+  font-size: 0.86rem;
+}
+.form-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.form-chips .plate {
+  padding: 8px 14px 6px;
+  border-radius: 999px;
+  background: var(--butter);
+}
+.streak-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 1px 6px 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background: var(--butter);
+  box-shadow: var(--puff);
 }
 .previous {
   display: grid;
@@ -1239,8 +1454,14 @@ g > .slice ~ text {
   overflow: visible;
 }
 .fixture .kind {
-  display: none;
+  font-size: 1rem;
   font-weight: 800;
+}
+.hook {
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .fixture .title {
   overflow-wrap: anywhere;
@@ -1272,7 +1493,8 @@ g > .slice ~ text {
 }
 /* Feed cards are often short: the Play button always stays in view. */
 @media (max-height: 480px) {
-  .tagline {
+  .tagline:not(.played),
+  .hook {
     display: none;
   }
   .splash {
@@ -1294,17 +1516,22 @@ g > .slice ~ text {
   .fixture svg {
     width: 36px;
   }
-  .fixture .title {
-    display: none;
-  }
-  .fixture .kind {
-    display: block;
-  }
   .wordmark {
     font-size: 2.3rem;
   }
 }
 
+@media (max-height: 620px) {
+  .chart-box {
+    min-height: 150px;
+  }
+  .foot-status {
+    min-height: 52px;
+  }
+  .pie-chips {
+    gap: 2px 8px;
+  }
+}
 @media (max-height: 560px) {
   .chart-header .source {
     display: none;

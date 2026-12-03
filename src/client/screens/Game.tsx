@@ -59,7 +59,6 @@ export const Game = () => {
           day={day}
           results={game.results}
           summary={summaryOf(game)}
-          alreadyPlayed={phase === 'already-played'}
           onLeaderboard={() => setOpen('leaderboard')}
           onPrevious={() => setOpen('previous')}
         />
@@ -78,12 +77,18 @@ export const Game = () => {
               const done = game.results.find((r) => r.round === k);
               const now = i === round;
               return (
-                <li key={k} className={done && !now ? 'done' : undefined} aria-current={now ? 'step' : undefined}>
+                <li
+                  key={k}
+                  className={done && !now ? 'done' : undefined}
+                  aria-current={now ? 'step' : undefined}
+                  aria-label={done && !now ? `${NAMES[k]}: ${done.score} of ${MAX_SCORE[k]}` : NAMES[k]}
+                >
                   <span className="label">{NAMES[k]}</span>
-                  {done && !now ? (
-                    <span className="num">{done.score}</span>
-                  ) : (
-                    <span className="num max">/{MAX_SCORE[k]}</span>
+                  {done && !now && (
+                    <span className="num">
+                      {done.score}
+                      <small>/{MAX_SCORE[k]}</small>
+                    </span>
                   )}
                 </li>
               );
@@ -94,7 +99,6 @@ export const Game = () => {
             {day ? `drawta · Day ${day.day}` : 'drawta'}
           </span>
         )}
-        {inRound && day && <span className="day-plate">Day {day.day}</span>}
         <button type="button" className="painted icon" aria-label="How to play" onClick={() => setOpen('how-to')}>
           <HelpIcon />
         </button>
@@ -119,7 +123,7 @@ export const Game = () => {
         </Sheet>
       )}
       {open === 'leaderboard' && (
-        <Sheet title="League table" onClose={() => setOpen(null)}>
+        <Sheet title="Today's top players" onClose={() => setOpen(null)}>
           <Leaderboard />
         </Sheet>
       )}

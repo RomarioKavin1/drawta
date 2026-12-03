@@ -38,12 +38,14 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
       {children}
     </div>
     {legend}
-    <p className={message ? 'hint error' : 'hint'} role="status">
-      {message ?? hint}
-    </p>
+    <div className="foot-status">
+      <p className={message ? 'hint error' : 'hint'} role="status">
+        {message ?? (answer ? 'Looks good? Fire it to see the real data.' : hint)}
+      </p>
+    </div>
     <footer className="actions">
       <button type="button" disabled={locking} onClick={onReset}>
-        Start over
+        Redo
       </button>
       <button
         type="button"
@@ -59,11 +61,18 @@ const RoundFrame = ({ chart, locking, message, onLock, boxRef, hint, answer, onR
   </section>
 );
 
+const barsLeft = (values: readonly (number | null | undefined)[]): string => {
+  const n = values.filter((v) => typeof v !== 'number').length;
+  return n === values.length
+    ? 'Drag each dashed bar to where you think it is.'
+    : `${n} more ${n === 1 ? 'bar' : 'bars'} to set.`;
+};
+
 const LineRound = (props: PlayProps) => {
   const { chart, size } = props;
   const round = useLineRound(chart, size ?? UNMEASURED);
   return (
-    <RoundFrame {...props} hint="Draw the rest of the line, all the way to the right." answer={round.answer} onReset={round.reset}>
+    <RoundFrame {...props} hint={`Draw the rest of the line, to ${chart.labels.at(-1) ?? 'the end'}.`} answer={round.answer} onReset={round.reset}>
       {size && (
         <LineView chart={chart} size={size} values={round.values} cursor={round.cursor} svgProps={round.svgProps} />
       )}
@@ -75,7 +84,7 @@ const BarRound = (props: PlayProps) => {
   const { chart, size } = props;
   const round = useBarRound(chart, size ?? UNMEASURED);
   return (
-    <RoundFrame {...props} hint="Drag each empty bar to where you think it is." answer={round.answer} onReset={round.reset}>
+    <RoundFrame {...props} hint={barsLeft(round.values)} answer={round.answer} onReset={round.reset}>
       {size && (
         <BarView
           chart={chart}
@@ -95,7 +104,7 @@ const PieRound = (props: PlayProps) => {
   return (
     <RoundFrame
       {...props}
-      hint="Drag the pegs on the edge to size the slices."
+      hint="Drag a peg on the edge to size the slices."
       answer={round.answer}
       onReset={round.reset}
       legend={<PieLegend chart={chart} values={round.values} />}

@@ -56,18 +56,26 @@ export const Splash = () => {
         <h1 className="wordmark">drawta</h1>
         <span className="plate day-pill">{data ? `Day ${data.day}` : 'Today'}</span>
       </header>
-      <p className="tagline">Three real charts, half made. Shape the rest, then fire it.</p>
+      <p className={data?.played ? 'tagline played' : 'tagline'}>
+        {data?.played && typeof data.total === 'number' ? (
+          <>
+            You scored <span className="num">{data.total}</span>. New charts tomorrow.
+          </>
+        ) : (
+          'Three real charts, half made. Finish them.'
+        )}
+      </p>
       <ul className="fixtures shelf" aria-label="Today's three charts">
         {FIXTURES.map((f, i) => (
           <li key={f.label} className="plate fixture">
             <svg viewBox="0 0 60 50" aria-hidden="true">
               {f.art}
             </svg>
-            <span className="title">{data?.charts[i]?.title ?? f.label}</span>
             <span className="kind">{f.label}</span>
           </li>
         ))}
       </ul>
+      {data?.charts[0] && !data.played && <p className="hook">Today: {data.charts[0].title}</p>}
       <button type="button" className="primary play" onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>
         {data?.played ? 'See your shelf' : 'Shape today\'s charts'}
       </button>
@@ -85,7 +93,7 @@ export const Splash = () => {
               <span>
                 <span className="num">{data.players}</span> played today
               </span>
-              {data.streak > 0 && (
+              {data.streak >= 2 && (
                 <span>
                   <span className="num">{data.streak}</span>-day streak
                 </span>

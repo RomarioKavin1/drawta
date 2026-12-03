@@ -117,6 +117,8 @@ export type SplashResponse = {
   players: number;
   streak: number;
   played: boolean;
+  /** The player's total today, once played. */
+  total?: number | null;
   /** Today's three charts in round order: kind and title only, nothing hidden. */
   charts: { kind: ChartKind; title: string }[];
 };

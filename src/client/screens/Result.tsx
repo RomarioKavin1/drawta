@@ -1,17 +1,18 @@
 import { showLoginPrompt } from '@devvit/web/client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import { ROUNDS, type ChartKind, type DayResponse, type DaySummary, type RoundResult } from '../../shared/types';
 import { chartOf } from '../lib/gameState';
-import { PieLegend, StaticView } from '../rounds/views';
-import { ChartBox } from './ChartArea';
+import { PieTable, StaticView } from '../rounds/views';
+import { ChartBox, ChartHeader } from './ChartArea';
 import { Pots } from './Icons';
 import { Share } from './Share';
+import { Sheet } from './Sheet';
 
 type ResultProps = {
   day: DayResponse;
   results: readonly RoundResult[];
   summary: DaySummary;
-  alreadyPlayed: boolean;
+  alreadyPlayed?: boolean;
   onLeaderboard: () => void;
   onPrevious: () => void;
 };
@@ -36,21 +37,55 @@ const useClock = (): number => {
   return now;
 };
 
-export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, onPrevious }: ResultProps) => {
+const GLAZE: Record<ChartKind, string> = { line: 'var(--celadon)', bar: 'var(--sky)', pie: 'var(--lilac)' };
+
+/** One fired piece, seen again: opened from the shelf. */
+const Recap = ({ day, result }: { day: DayResponse; result: RoundResult }) => {
+  const chart = chartOf(day, result.round);
+  if (!chart) return null;
+  return (
+    <article className="sub-score" style={{ '--glaze': GLAZE[result.round] } as CSSProperties}>
+      <ChartHeader chart={chart} source />
+      <ChartBox small>
+        {(size) => <StaticView chart={chart} size={size} values={result.truth} ghost={result.answer} />}
+      </ChartBox>
+      {result.round === 'pie' ? (
+        <PieTable chart={chart} values={result.truth} ghost={result.answer} />
+      ) : (
+        <p className="key-line">
+          <span>Real data</span>
+          <span className="you">Your guess</span>
+        </p>
+      )}
+    </article>
+  );
+};
+
+export const Result = ({ day, results, summary, onLeaderboard, onPrevious }: ResultProps) => {
   const now = useClock();
+  const [open, setOpen] = useState<ChartKind | null>(null);
+  const openResult = results.find((r) => r.round === open);
   return (
     <section className="result">
       <div className="full-time">
-        <ol className="linescore" aria-label="Score by chart">
+        <ol className="linescore" aria-label="Score by chart. Tap a piece to see it again.">
           {ROUNDS.map((kind) => {
             const r = results.find((x) => x.round === kind);
             return (
-              <li key={kind} className="plate">
-                <span className="label">{NAMES[kind]}</span>
-                <span className="num">
-                  {r?.score ?? 0}
-                  <small>/{r?.max ?? 0}</small>
-                </span>
+              <li key={kind}>
+                <button
+                  type="button"
+                  className="plate piece"
+                  disabled={!r}
+                  aria-label={`${NAMES[kind]}: ${r?.score ?? 0} of ${r?.max ?? 0}. See it again.`}
+                  onClick={() => setOpen(kind)}
+                >
+                  <span className="label">{NAMES[kind]}</span>
+                  <span className="num">
+                    {r?.score ?? 0}
+                    <small>/{r?.max ?? 0}</small>
+                  </span>
+                </button>
               </li>
             );
           })}
@@ -60,20 +95,19 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
           </li>
         </ol>
         <div className="full-time-facts">
-          <p className="beats">
-            {summary.beats !== null
-              ? `Closer than ${Math.round(summary.beats)}% of players`
-              : `Day ${day.day}, out of the kiln`}
-          </p>
+          {summary.beats !== null && (
+            <p className="beats">Closer than {Math.round(summary.beats)}% of players</p>
+          )}
           {day.loggedIn ? (
-            <p className="tally">
-              <Pots count={summary.streak} />
-              {summary.streak === 1 ? '1 day in a row' : `${summary.streak} days in a row`}
-            </p>
+            summary.streak > 0 && (
+              <p className="tally">
+                <Pots count={summary.streak} />
+                {summary.streak === 1 ? '1 day in a row' : `${summary.streak} days in a row`}
+              </p>
+            )
           ) : (
             <p className="tally">Not saved: you're logged out.</p>
           )}
-          {alreadyPlayed && <p className="muted">You've played today. Here's your shelf.</p>}
         </div>
       </div>
 
@@ -86,7 +120,7 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
           </button>
         )}
         <button type="button" onClick={onLeaderboard}>
-          League table
+          Top players
         </button>
         <button type="button" onClick={onPrevious}>
           Earlier days
@@ -94,32 +128,14 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
       </div>
 
       <p className="next-day">
-        Next charts go up in <span className="num">{untilNext(now)}</span>
+        Next charts in <span className="num">{untilNext(now)}</span>
       </p>
 
-      <div className="sub-scores">
-        <p className="key-line">
-          <span>Real data</span>
-          <span className="you">Your guess</span>
-        </p>
-        {ROUNDS.map((kind) => {
-          const chart = chartOf(day, kind);
-          const result = results.find((r) => r.round === kind);
-          if (!chart || !result) return null;
-          return (
-            <article key={kind} className="sub-score">
-              <h3>
-                <span className="muted">{NAMES[kind]} · </span>
-                {chart.title}
-              </h3>
-              <ChartBox small>
-                {(size) => <StaticView chart={chart} size={size} values={result.truth} ghost={result.answer} />}
-              </ChartBox>
-              {kind === 'pie' && <PieLegend chart={chart} values={result.truth} ghost={result.answer} />}
-            </article>
-          );
-        })}
-      </div>
+      {open && openResult && (
+        <Sheet title={NAMES[open]} onClose={() => setOpen(null)}>
+          <Recap day={day} result={openResult} />
+        </Sheet>
+      )}
     </section>
   );
 };

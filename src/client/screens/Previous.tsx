@@ -13,10 +13,13 @@ export const Previous = ({ recent }: { recent: RecentStats | null }) => {
   const { days } = state.data;
   const form =
     recent && recent.days > 0 ? (
-      <p className="form-line">
-        Last 30 days: <span className="num">{recent.days}</span> played, best{' '}
-        <span className="num">{recent.best}</span>, average <span className="num">{recent.average}</span>, longest
-        streak <span className="num">{recent.bestStreak}</span>.
+      <p className="form-chips">
+        <span className="plate">
+          Best <span className="num">{recent.best}</span>
+        </span>
+        <span className="plate">
+          Longest streak <span className="num">{recent.bestStreak}</span>
+        </span>
       </p>
     ) : null;
   if (days.length === 0) {

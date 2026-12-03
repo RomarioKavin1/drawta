@@ -8,10 +8,14 @@ export const Leaderboard = () => {
   if (state.status === 'error') {
     return <ErrorState message={state.message} onRetry={() => void reload()} />;
   }
-  const { rows, me, day } = state.data;
+  const { rows, me } = state.data;
   return (
     <>
-      <p className="muted">Day {day}, best totals so far.</p>
+      {me && (
+        <p className="me-line">
+          You: <span className="num">#{me.rank}</span> · <span className="num">{me.score}</span>
+        </p>
+      )}
       {rows.length === 0 ? (
         <p>Nobody has finished today's charts yet. Be the first on the table.</p>
       ) : (
@@ -20,11 +24,8 @@ export const Leaderboard = () => {
             <tr>
               <th scope="col">#</th>
               <th scope="col">Player</th>
-              <th scope="col" className="streak-col">
-                Streak
-              </th>
               <th scope="col" className="pts-col">
-                Pts
+                Score
               </th>
             </tr>
           </thead>
@@ -49,19 +50,18 @@ export const Leaderboard = () => {
                       <span className="no-avatar" aria-hidden="true" />
                     )}
                     <span>{r.username}</span>
+                    {(r.streak ?? 0) >= 2 && (
+                      <span className="streak-badge" aria-label={`${r.streak}-day streak`}>
+                        {r.streak}
+                      </span>
+                    )}
                   </span>
                 </td>
-                <td className="streak">{r.streak ? r.streak : '–'}</td>
                 <td className="pts">{r.score}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      )}
-      {me && !rows.some((r) => r.username === me.username) && (
-        <p className="me-line">
-          You: <span className="num">#{me.rank}</span> with <span className="num">{me.score}</span>
-        </p>
       )}
     </>
   );

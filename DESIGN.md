@@ -174,7 +174,7 @@ The direction explicitly refuses the category default (a white editorial chart w
 A warm plaster ground with plum ink, a restricted pastel glaze set, and one kiln coral that carries all the heat.
 
 ### Primary
-- **Kiln Coral** (coral): the real data once fired (line, bars, pie slices in reveal and result), the one primary button on any screen, the current step pebble, and the total medallion. Nothing decorative is ever coral.
+- **Kiln Coral** (coral): the real data once fired (line, bars, pie slices in reveal and result), the coral rim ring around a fired pie, the one primary button on any screen, and the total medallion. Nothing decorative is ever coral.
 - **Deep Kiln Coral** (coral-deep): the stroke on fired coral bars and the base of coral drop shadows.
 - **Coral Ink** (coral-ink): text on coral; also the error hint colour, underlined with a wavy coral line.
 
@@ -222,9 +222,9 @@ A warm plaster ground with plum ink, a restricted pastel glaze set, and one kiln
 
 ## Layout
 
-A single centred column: the game is capped at 720px, the feed card at 560px, sheets at 600px. Spacing is built from an 8px unit (multiples 1, 1.25, 1.5, 2, 2.25, 3); the top bar is a 56px rail. A round is a full-height flex column (100dvh, no page scroll while drawing): top bar with three step pebbles and Day plate, chart header, the chart slab taking all remaining height (min 200px), the hint, then the action row at the thumb in a 1:2 grid (Smooth, Fire it). The reveal swaps the action row for one full-width primary. The result screen is allowed to scroll.
+A single centred column: the game is capped at 720px, the feed card at 560px, sheets at 600px. Spacing is built from an 8px unit (multiples 1, 1.25, 1.5, 2, 2.25, 3); the top bar is a 56px rail. A round is a full-height flex column (100dvh, no page scroll while drawing): top bar with three step pebbles (no Day plate during rounds), chart header (unit only; the source ticket is held invisible until firing so the row height never changes), the chart slab taking all remaining height (min 200px, 150px under 620px tall), pie chips in a 2-column grid when the chart is a pie, a fixed 64px status row (the live hint during the round, the score plate plus verdict and key after firing), then the action row at the thumb in a 1:2 grid (Redo, Fire it). The reveal swaps the action row for one full-width primary. Nothing above the action row changes size at Fire. The result screen is short: tray (three tappable pieces, medallion, percentile, pots), share, Top players | Earlier days, countdown; each piece opens its chart again in a sheet. The result screen is allowed to scroll.
 
-The feed card is a vertically centred grid sized to the inline viewport and tiers by height: under 480px the tagline is dropped and gaps tighten to 10px; under 380px the shelf pieces become rows (36px-wide mini chart plus the kind name, titles hidden) and the wordmark drops to 2.3rem. Play always stays in view. Under 560px tall in the game, the source credit is hidden and the score row shrinks to 52px. Under 375px wide the round's Day plate is hidden.
+The feed card is a vertically centred grid sized to the inline viewport and tiers by height: under 480px the tagline is dropped and gaps tighten to 10px; under 380px the shelf pieces become rows (36px-wide mini chart plus the kind name, titles hidden) and the wordmark drops to 2.3rem. Play always stays in view. Under 560px tall in the game, the source credit is hidden and the score row shrinks to 52px. 
 
 Bar charts use a frame with a 40px left gutter for the y axis at widths of 360px and up (12px right), 8px each side below that, 30px top and 86px bottom for rotated labels. When equal bands would be narrower than a thumb, each hidden (draggable) bar keeps a 40px band and the visible bars share what is left, down to 8px; a press within 20px of a hidden bar's centre counts as a hit. Tick labels sit outside the plot when the gutter exists, inside with a slab halo when it does not.
 
@@ -263,14 +263,14 @@ Squishy clay pieces that give under the thumb.
 - **Icon:** a 44px circle with a hand-drawn 22px icon.
 
 ### Step pebbles
-Three pill pebbles (48 x 46px) in the top bar, one per chart, labelled with the chart kind and its points. Waiting pebbles are recessed deep plaster; the current one is coral, raised and scaled to 1.06; done ones turn celadon, sky, lilac in order and rise onto Puff.
+Three pill pebbles (48 x 46px) in the top bar, one per chart, labelled with the chart kind only until scored. Waiting pebbles are recessed deep plaster; the current one is slab, raised, ringed in 2.5px ink and scaled to 1.06 (coral stays for the truth); done ones show score with a small /max, turn celadon, sky, lilac in order and rise onto Puff.
 
 ### Chart slab
 The recessed slab (22px, Recess) the chart is worked on. When fired it runs the kiln glow: a 1.5s coral inner glow that peaks at 30% and cools as the glaze sets. Chart marks:
 - **Given data:** plum ink, 3.5px rolled line or 6px-rounded bars.
 - **Guess:** a 7px bisque-deep coil, or bisque bars with a bisque-deep stroke, both through #clay.
-- **Truth:** coral, 5px, through #glaze; fired bars coral with a coral-deep stroke; fired pie slices alternate coral and a lighter coral.
-- **Ghost of the guess after reveal:** a 5px bisque-deep coil (lines in pie and bar are 5px, unfiltered).
+- **Truth:** coral, 5px, through #glaze; fired bars coral with a coral-deep stroke and a drawn white sheen streak; a fired pie keeps its slice glazes (they are the real shares) inside a 6px coral rim ring, with a white sheen arc inside each slice.
+- **Ghost of the guess after reveal:** a 5px bisque-deep coil (bar marks are 5px unfiltered lines; pie guesses are short ticks across the rim, never spokes from the centre).
 - **Crowd:** crowd-blue round dots (3.5px, 0.1/8 dash).
 - **Handles:** plum ink with a 3px slab ring and #glaze; they swell to 1.15 on hover and squash to (1.3, 1.1) while held.
 - **Draw area:** a faint bisque wash with a dashed bisque outline marking where to shape.
@@ -280,7 +280,7 @@ The recessed slab (22px, Recess) the chart is worked on. When fired it runs the 
 The round's score is a slab pill pressed in by the stamp (drops from above, squashes to 1.22 x 0.78, settles) on the squish curve. On the result, the three line scores are kneaded in on celadon, sky, lilac with 80ms staggers, and the total is a round coral medallion (max 104px) stamped 240ms after them.
 
 ### Shelf and fixture pieces (feed card)
-A recessed 32px tray of deep plaster holding three raised pieces in celadon, sky and lilac, each with a mini half-drawn chart and the chart title (clamped to three lines), kneaded in with 70ms staggers. One wide coral Play sits below; players today and streak sit in a soft-plum rail under it.
+A recessed 32px tray of deep plaster holding three raised pieces in celadon, sky and lilac, each with a mini half-drawn chart and the chart kind, kneaded in with 70ms staggers. One hook line under the tray names the first chart (hidden under 480px tall). Once played, the tagline becomes the player's score. One wide coral Play sits below; players today and streak sit in a soft-plum rail under it.
 
 ### Pots (streak)
 The streak on the result is a row of little glazed pots, one per day up to ten, cycling celadon, sky, lilac, butter with a soft-plum outline and #glaze. Each pops up from a squashed scale(1.2, 0.6) with a 60ms stagger.
