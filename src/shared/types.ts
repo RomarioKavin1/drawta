@@ -100,6 +100,8 @@ export type LeaderboardRow = {
   rank: number;
   username: string;
   score: number;
+  /** The player's streak when they finished this day; 0 when it didn't count. */
+  streak?: number;
   /**
    * Snoovatar image URL (https) for the top 10 rows; null for other rows, users without
    * one, or a failed lookup. Always sent by the server.

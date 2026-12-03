@@ -20,7 +20,10 @@ export const Leaderboard = () => {
             <tr>
               <th scope="col">#</th>
               <th scope="col">Player</th>
-              <th scope="col" className="pts">
+              <th scope="col" className="streak-col">
+                Streak
+              </th>
+              <th scope="col" className="pts-col">
                 Pts
               </th>
             </tr>
@@ -45,9 +48,10 @@ export const Leaderboard = () => {
                     ) : (
                       <span className="no-avatar" aria-hidden="true" />
                     )}
-                    {r.username}
+                    <span>{r.username}</span>
                   </span>
                 </td>
+                <td className="streak">{r.streak ? r.streak : '–'}</td>
                 <td className="pts">{r.score}</td>
               </tr>
             ))}

@@ -41,18 +41,30 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
   return (
     <section className="result">
       <div className="full-time">
-        <div className="plate total-plate">
-          <span className="num">{summary.total}</span>
-          <span className="of">out of 100</span>
-        </div>
+        <ol className="linescore" aria-label="Score by chart">
+          {ROUNDS.map((kind) => {
+            const r = results.find((x) => x.round === kind);
+            return (
+              <li key={kind} className="plate">
+                <span className="label">{NAMES[kind]}</span>
+                <span className="num">
+                  {r?.score ?? 0}
+                  <small>/{r?.max ?? 0}</small>
+                </span>
+              </li>
+            );
+          })}
+          <li className="plate total-plate">
+            <span className="label">Total</span>
+            <span className="num">{summary.total}</span>
+          </li>
+        </ol>
         <div className="full-time-facts">
-          {summary.beats !== null ? (
-            <p className="beats">
-              Closer than <strong>{Math.round(summary.beats)}%</strong> of players
-            </p>
-          ) : (
-            <p className="beats">Day {day.day}, full time</p>
-          )}
+          <p className="beats">
+            {summary.beats !== null
+              ? `Closer than ${Math.round(summary.beats)}% of players`
+              : `Day ${day.day}, full time`}
+          </p>
           {day.loggedIn ? (
             <p className="tally">
               <Tally count={summary.streak} />
@@ -60,12 +72,6 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
             </p>
           ) : (
             <p className="tally">Not saved: you're logged out.</p>
-          )}
-          {day.recent && day.recent.days > 1 && (
-            <p className="form-line">
-              Last 30 days: <span className="num">{day.recent.days}</span> played · best{' '}
-              <span className="num">{day.recent.best}</span> · average <span className="num">{day.recent.average}</span>
-            </p>
           )}
           {alreadyPlayed && <p className="muted">You've played today. Here's your board.</p>}
         </div>
@@ -102,15 +108,10 @@ export const Result = ({ day, results, summary, alreadyPlayed, onLeaderboard, on
           if (!chart || !result) return null;
           return (
             <article key={kind} className="sub-score">
-              <header>
-                <h3>
-                  <span className="muted">{NAMES[kind]} · </span>
-                  {chart.title}
-                </h3>
-                <span className="plate points">
-                  {result.score}/{result.max}
-                </span>
-              </header>
+              <h3>
+                <span className="muted">{NAMES[kind]} · </span>
+                {chart.title}
+              </h3>
               <ChartBox small>
                 {(size) => <StaticView chart={chart} size={size} values={result.truth} ghost={result.answer} />}
               </ChartBox>

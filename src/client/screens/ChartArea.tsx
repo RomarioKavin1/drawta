@@ -5,7 +5,7 @@ import { useChartSize } from '../rounds/useChartSize';
 
 export const ChartHeader = ({ chart }: { chart: PublicChart }) => (
   <header className="chart-header">
-    <h2>{chart.title}</h2>
+    <h2 className="plate title-plate">{chart.title}</h2>
     <p>
       {chart.unit} <span className="source">· {chart.source}</span>
     </p>

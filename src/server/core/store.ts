@@ -12,6 +12,8 @@ export const keys = {
   agg: (day: number, round: ChartKind) => `agg:${day}:${round}`,
   hist: (day: number) => `hist:${day}`,
   lb: (day: number) => `lb:${day}`,
+  /** Streak of each player on the leaderboard of `day`, by username. */
+  lbStreak: (day: number) => `lbstreak:${day}`,
   streak: (userId: string) => `streak:${userId}`,
   /** The player's totals of the last 30 days and best streak; see Recent. */
   stats: (userId: string) => `stats:${userId}`,
@@ -237,6 +239,8 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
         if (username) {
           await tx.zAdd(lbKey, { member: username, score: total });
           if (lbTtl) await tx.expire(lbKey, TTL);
+          await tx.hSet(keys.lbStreak(day), { [username]: String(streak?.count ?? 0) });
+          if (lbTtl) await tx.expire(keys.lbStreak(day), TTL);
         }
         if (streak) {
           await tx.set(streakKey, `${streak.day}:${streak.count}`, { expiration: expiresIn(TTL) });
@@ -342,10 +346,12 @@ export const getLeaderboard = async (
 ): Promise<{ rows: LeaderboardRow[]; me: LeaderboardRow | null }> => {
   const key = keys.lb(day);
   const top = await redis.zRange(key, 0, 49, { by: 'rank', reverse: true });
-  const rows = top.map(({ member, score }) => ({
+  const streaks = top.length > 0 ? await redis.hMGet(keys.lbStreak(day), top.map((x) => x.member)) : [];
+  const rows = top.map(({ member, score }, i) => ({
     rank: top.findIndex((x) => x.score === score) + 1,
     username: member,
     score,
+    streak: Number(streaks[i] ?? 0) || 0,
     avatarUrl: null,
   }));
   if (!username) return { rows, me: null };
@@ -355,5 +361,6 @@ export const getLeaderboard = async (
   if (score === undefined) return { rows, me: null };
   let rank = 1;
   for (const [s, n] of await getHistogram(day)) if (s > score) rank += n;
-  return { rows, me: { rank, username, score, avatarUrl: null } };
+  const own = Number(await redis.hGet(keys.lbStreak(day), username)) || 0;
+  return { rows, me: { rank, username, score, streak: own, avatarUrl: null } };
 };

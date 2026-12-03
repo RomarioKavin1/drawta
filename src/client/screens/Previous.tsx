@@ -1,17 +1,35 @@
 import { navigateTo } from '@devvit/web/client';
+import type { RecentStats } from '../../shared/types';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
 import { ErrorState, LoadingState } from './States';
 
-export const Previous = () => {
+export const Previous = ({ recent }: { recent: RecentStats | null }) => {
   const { state, reload } = useLoad(api.previous);
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error') {
     return <ErrorState message={state.message} onRetry={() => void reload()} />;
   }
   const { days } = state.data;
-  if (days.length === 0) return <p>This is the first day. Earlier boards will show up here.</p>;
+  const form =
+    recent && recent.days > 0 ? (
+      <p className="form-line">
+        Last 30 days: <span className="num">{recent.days}</span> played, best{' '}
+        <span className="num">{recent.best}</span>, average <span className="num">{recent.average}</span>, longest
+        streak <span className="num">{recent.bestStreak}</span>.
+      </p>
+    ) : null;
+  if (days.length === 0) {
+    return (
+      <>
+        {form}
+        <p>This is the first day. Earlier boards will show up here.</p>
+      </>
+    );
+  }
   return (
+    <>
+    {form}
     <ul className="previous">
       {days.map((d) => (
         <li key={d.day}>
@@ -22,5 +40,6 @@ export const Previous = () => {
         </li>
       ))}
     </ul>
+    </>
   );
 };

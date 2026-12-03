@@ -259,6 +259,13 @@ describe('crowd, percentile and leaderboard', () => {
     expect(lb.me).toMatchObject({ rank: 3, username: 'carol' });
   });
 
+  it('shows each player\'s streak in the league table', async () => {
+    await setLatest(5, 't3_p5');
+    await playAll();
+    const lb: LeaderboardResponse = await (await api.request('/leaderboard')).json();
+    expect(lb.rows[0]).toMatchObject({ username: 'alice', streak: 1 });
+  });
+
   it('finds my rank outside the top 50', async () => {
     for (let i = 0; i < 51; i++) {
       await fake.redis.zAdd(keys.lb(5), { member: `u${i}`, score: 90 });
@@ -267,7 +274,7 @@ describe('crowd, percentile and leaderboard', () => {
     await fake.redis.zAdd(keys.lb(5), { member: 'alice', score: 12 });
     const lb: LeaderboardResponse = await (await api.request('/leaderboard')).json();
     expect(lb.rows).toHaveLength(50);
-    expect(lb.me).toEqual({ rank: 52, username: 'alice', score: 12, avatarUrl: null });
+    expect(lb.me).toEqual({ rank: 52, username: 'alice', score: 12, streak: 0, avatarUrl: null });
   });
 });
 
@@ -449,6 +456,7 @@ describe('expiry', () => {
         keys.agg(5, 'pie'),
         keys.hist(5),
         keys.lb(5),
+        keys.lbStreak(5),
         keys.streak('t2_a'),
         keys.stats('t2_a'),
         keys.latest,

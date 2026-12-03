@@ -4,7 +4,7 @@ import type { PublicChart } from '../../shared/types';
 export const About = ({ charts }: { charts: readonly PublicChart[] }) => (
   <>
     <p>Every chart is real, published data. Numbers may be rounded so they fit the board.</p>
-    <h3>Today's sources</h3>
+    <h3 className="heading">Where today's numbers come from</h3>
     <ul className="credits">
       {charts.map((c) => (
         <li key={c.id}>
@@ -22,7 +22,7 @@ export const About = ({ charts }: { charts: readonly PublicChart[] }) => (
         </li>
       ))}
     </ul>
-    <h3>Something wrong?</h3>
+    <h3 className="heading">Spotted a wrong number?</h3>
     <p>Leave a comment on this post with the chart's title and we'll check it.</p>
   </>
 );

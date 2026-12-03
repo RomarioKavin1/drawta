@@ -4,7 +4,8 @@ export const MIN_HIT = 40;
 const MIN_VISIBLE = 8;
 
 export const barFrame = ({ width, height }: Size): Frame => ({
-  left: 4,
+  // A gutter for the y axis only where hidden bars still get a thumb's width.
+  left: width >= 360 ? 34 : 4,
   right: width - 4,
   top: 20,
   bottom: height - 76,

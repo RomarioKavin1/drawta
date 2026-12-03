@@ -108,7 +108,36 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
   );
 };
 
-const short = (s: string): string => (s.length > 11 ? `${s.slice(0, 10)}…` : s);
+/** Bar labels: shortened on purpose, never cut mid-word when a word boundary fits. */
+const short = (s: string): string => {
+  const t = s.replace(/ and /g, ' & ');
+  if (t.length <= 13) return t;
+  const cut = t.lastIndexOf(' ', 12);
+  return `${t.slice(0, cut > 5 ? cut : 12)}…`;
+};
+
+/** Ticks at the ends, plus zero when the range crosses it (or the middle when it doesn't). */
+const ticks = (chart: PublicChart): number[] =>
+  chart.yMin < 0 && chart.yMax > 0 ? [chart.yMin, 0, chart.yMax] : [chart.yMin, midValue(chart), chart.yMax];
+
+/** Y axis outside the plot, so tick numbers never sit on a bar. */
+const BarYAxis = ({ chart, frame }: { chart: PublicChart; frame: Frame }) =>
+  ticks(chart).map((v) => {
+    const y = yAt(frame, chart, v);
+    return (
+      <g key={v}>
+        <line className="grid" x1={frame.left} x2={frame.right} y1={y} y2={y} />
+        <text
+          className={frame.left > 20 ? undefined : 'tick-inside'}
+          x={frame.left > 20 ? frame.left - 4 : frame.left + 2}
+          y={frame.left > 20 ? y + 4 : y - 4}
+          textAnchor={frame.left > 20 ? 'end' : 'start'}
+        >
+          {formatValue(v)}
+        </text>
+      </g>
+    );
+  });
 
 type BarViewProps = ViewProps & { handleProps?: (k: number) => SVGProps<SVGRectElement> };
 export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handleProps }: BarViewProps) => {
@@ -117,6 +146,7 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
   const zero = yAt(frame, chart, clamp(0, chart.yMin, chart.yMax));
   return (
     <SvgFrame chart={chart} size={size} svgProps={svgProps}>
+      <BarYAxis chart={chart} frame={frame} />
       {chart.labels.map((label, i) => {
         const band = bands[i];
         if (!band) return null;
@@ -165,8 +195,6 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
         );
       })}
       <line className="axis" x1={frame.left} x2={frame.right} y1={zero} y2={zero} />
-      {/* Last, so bars at the edge don't cover the numbers. */}
-      <YAxis chart={chart} frame={frame} />
     </SvgFrame>
   );
 };

@@ -80,7 +80,11 @@ export const Game = () => {
               return (
                 <li key={k} className={done && !now ? 'done' : undefined} aria-current={now ? 'step' : undefined}>
                   <span className="label">{NAMES[k]}</span>
-                  <span className="num">{done && !now ? done.score : MAX_SCORE[k]}</span>
+                  {done && !now ? (
+                    <span className="num">{done.score}</span>
+                  ) : (
+                    <span className="num max">/{MAX_SCORE[k]}</span>
+                  )}
                 </li>
               );
             })}
@@ -121,7 +125,7 @@ export const Game = () => {
       )}
       {open === 'previous' && (
         <Sheet title="Earlier days" onClose={() => setOpen(null)}>
-          <Previous />
+          <Previous recent={day?.recent ?? null} />
         </Sheet>
       )}
     </main>

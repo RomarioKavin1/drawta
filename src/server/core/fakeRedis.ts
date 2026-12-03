@@ -68,6 +68,15 @@ export class FakeRedis {
     this.touch(key);
     return 1;
   }
+  async hSet(key: string, fieldValues: Record<string, string>) {
+    const h = this.hash(key);
+    for (const [f, v] of Object.entries(fieldValues)) h.set(f, v);
+    this.touch(key);
+    return Object.keys(fieldValues).length;
+  }
+  async hMGet(key: string, fields: string[]) {
+    return fields.map((f) => this.hashes.get(key)?.get(f) ?? null);
+  }
   async hDel(key: string, fields: string[]) {
     for (const f of fields) this.hashes.get(key)?.delete(f);
     this.touch(key);
@@ -120,6 +129,7 @@ export class FakeRedis {
       hSetNX: (key: string, field: string, value: string) =>
         add(() => this.hSetNX(key, field, value)),
       hIncrBy: (key: string, field: string, by: number) => add(() => this.hIncrBy(key, field, by)),
+      hSet: (key: string, fieldValues: Record<string, string>) => add(() => this.hSet(key, fieldValues)),
       zAdd: (key: string, ...m: { member: string; score: number }[]) =>
         add(() => this.zAdd(key, ...m)),
     };
