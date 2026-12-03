@@ -343,7 +343,10 @@ button.icon {
   text-align: center;
 }
 .hint.error {
-  color: var(--amber);
+  color: var(--chalk);
+  font-weight: 700;
+  text-decoration: underline wavy var(--board-ink) 1px;
+  text-underline-offset: 4px;
 }
 .actions {
   display: grid;
@@ -824,7 +827,8 @@ g > .slice ~ text {
   color: var(--plate-ink-soft);
 }
 .league tr[aria-current='true'] td {
-  background: rgb(245 178 29 / 0.28);
+  background: var(--plate-edge);
+  font-weight: 700;
 }
 .league .name {
   max-width: 0;

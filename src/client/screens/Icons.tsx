@@ -58,7 +58,7 @@ export const Tally = ({ count }: { count: number }) => {
         return k < 4 ? (
           <path key={i} d={`M${x0 + k * 5} 3V19`} stroke="var(--chalk)" strokeWidth={2.4} strokeLinecap="round" />
         ) : (
-          <path key={i} d={`M${x0 - 2} 16L${x0 + 18} 6`} stroke="var(--amber)" strokeWidth={2.4} strokeLinecap="round" />
+          <path key={i} d={`M${x0 - 2} 16L${x0 + 18} 6`} stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" />
         );
       })}
     </svg>

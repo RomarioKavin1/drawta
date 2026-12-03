@@ -1,0 +1,479 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T09:42:11.023658+00:00",
+  "title": "Design System: drawta",
+  "extensions": {
+    "colorMeta": {
+      "board": {
+        "role": "neutral",
+        "displayName": "Painted Board Green",
+        "canonical": "#17402f",
+        "tonalRamp": [
+          "#1c3128",
+          "#2d5a47",
+          "#3a8767",
+          "#43b888",
+          "#72c4a2",
+          "#9fd1bc",
+          "#c9e1d7",
+          "#eff5f3"
+        ]
+      },
+      "board-deep": {
+        "role": "neutral",
+        "displayName": "Deep Board",
+        "canonical": "#10301f",
+        "tonalRamp": [
+          "#1b3126",
+          "#2b5c42",
+          "#378a5e",
+          "#3fbc7a",
+          "#6fc698",
+          "#9ed2b6",
+          "#c9e2d4",
+          "#eff5f2"
+        ]
+      },
+      "board-line": {
+        "role": "neutral",
+        "displayName": "Board Line",
+        "canonical": "#2b5a45",
+        "tonalRamp": [
+          "#1e2e27",
+          "#325445",
+          "#437e64",
+          "#52aa82",
+          "#7cba9e",
+          "#a6caba",
+          "#ccded6",
+          "#f0f4f2"
+        ]
+      },
+      "board-line-alt": {
+        "role": "neutral",
+        "displayName": "Board Line Alternate",
+        "canonical": "#23503d",
+        "tonalRamp": [
+          "#1e2f28",
+          "#305646",
+          "#408166",
+          "#4dae85",
+          "#79bda0",
+          "#a4ccbb",
+          "#cbdfd7",
+          "#f0f5f3"
+        ]
+      },
+      "board-ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "#c3d4c8",
+        "tonalRamp": [
+          "#232a25",
+          "#3b4b40",
+          "#536e5b",
+          "#699275",
+          "#8ca995",
+          "#afc1b4",
+          "#d1d9d3",
+          "#f1f3f2"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Enamel Cream",
+        "canonical": "#e8ece5",
+        "tonalRamp": [
+          "#262a23",
+          "#424b3c",
+          "#5f6d54",
+          "#7b916a",
+          "#99a88d",
+          "#b7c0b0",
+          "#d5d9d1",
+          "#f2f3f1"
+        ]
+      },
+      "plate-edge": {
+        "role": "neutral",
+        "displayName": "Plate Edge",
+        "canonical": "#c9d0c6",
+        "tonalRamp": [
+          "#252824",
+          "#42483f",
+          "#5d6859",
+          "#798a72",
+          "#97a392",
+          "#b6bdb3",
+          "#d4d8d3",
+          "#f2f3f2"
+        ]
+      },
+      "plate-ink": {
+        "role": "neutral",
+        "displayName": "Plate Ink",
+        "canonical": "#12261b",
+        "tonalRamp": [
+          "#1e2e25",
+          "#325542",
+          "#437e5e",
+          "#51aa79",
+          "#7cba98",
+          "#a5cbb6",
+          "#ccded4",
+          "#f0f4f2"
+        ]
+      },
+      "plate-ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Plate Ink",
+        "canonical": "#3f5a4a",
+        "tonalRamp": [
+          "#222a26",
+          "#3b4c42",
+          "#526f5e",
+          "#68947a",
+          "#8baa98",
+          "#afc1b6",
+          "#d1dad4",
+          "#f1f3f2"
+        ]
+      },
+      "plate-disabled": {
+        "role": "neutral",
+        "displayName": "Disabled Plate",
+        "canonical": "#b8c2b9",
+        "tonalRamp": [
+          "#252825",
+          "#404740",
+          "#5a675c",
+          "#748776",
+          "#94a196",
+          "#b4bcb5",
+          "#d3d7d4",
+          "#f2f3f2"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk White",
+        "canonical": "#f4f6f0",
+        "tonalRamp": [
+          "#282c21",
+          "#474f37",
+          "#67754c",
+          "#889d5f",
+          "#a2b185",
+          "#bcc5ab",
+          "#d7dbcf",
+          "#f3f4f1"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Scoreboard Amber",
+        "canonical": "#f5b21d",
+        "tonalRamp": [
+          "#3b2e12",
+          "#705417",
+          "#ac7d15",
+          "#f0a90c",
+          "#ebb94b",
+          "#e8ca88",
+          "#ecdebe",
+          "#f8f4ed"
+        ]
+      },
+      "amber-deep": {
+        "role": "primary",
+        "displayName": "Deep Amber",
+        "canonical": "#d48e06",
+        "tonalRamp": [
+          "#3b2d11",
+          "#715216",
+          "#ae7a13",
+          "#f3a308",
+          "#edb548",
+          "#e9c887",
+          "#edddbd",
+          "#f8f4ed"
+        ]
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "#2b1b00",
+        "tonalRamp": [
+          "#3c2c10",
+          "#745013",
+          "#b3760e",
+          "#fa9e01",
+          "#f2b144",
+          "#ecc584",
+          "#eedcbc",
+          "#f8f4ec"
+        ]
+      },
+      "amber-disabled": {
+        "role": "primary",
+        "displayName": "Disabled Amber",
+        "canonical": "#b99a54",
+        "tonalRamp": [
+          "#302a1d",
+          "#584b2f",
+          "#836e3e",
+          "#b29249",
+          "#bfa976",
+          "#cec0a2",
+          "#e0d9cb",
+          "#f5f3f0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Wordmark",
+        "purpose": "The drawta wordmark on the feed card only."
+      },
+      "headline": {
+        "displayName": "Board Headline",
+        "purpose": "Chart titles, verdicts, sheet and how-to headings."
+      },
+      "score": {
+        "displayName": "Stencil Score",
+        "purpose": "Numbers hung on plates: score plate, linescore, Day plate, league ranks and points."
+      },
+      "number": {
+        "displayName": "Board Number",
+        "purpose": "Numbers painted on the board: rails, legend values, axis ticks."
+      },
+      "title": {
+        "displayName": "Plate Title",
+        "purpose": "Per-chart headings on the result."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, hints, captions, sources."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Uppercase plate button labels."
+      },
+      "label": {
+        "displayName": "Scoreboard Label",
+        "purpose": "Uppercase captions on innings and linescore plates and table column heads."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-rest",
+        "value": "0 2px 5px rgb(0 0 0 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.7)",
+        "purpose": "Every plate and button."
+      },
+      {
+        "name": "plate-lift",
+        "value": "0 4px 9px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.7)",
+        "purpose": "Button hover, with translateY(-1px)."
+      },
+      {
+        "name": "plate-press",
+        "value": "0 1px 2px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.5)",
+        "purpose": "Button active, with translateY(1px)."
+      },
+      {
+        "name": "board-recess",
+        "value": "inset 0 2px 10px rgb(0 0 0 / 0.35)",
+        "purpose": "The chart box cut into the board."
+      },
+      {
+        "name": "sheet",
+        "value": "0 18px 40px rgb(0 0 0 / 0.55)",
+        "purpose": "Dialogs over a rgb(8 24 16 / 0.7) backdrop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The single easing for all motion."
+      },
+      {
+        "name": "press",
+        "value": "160ms",
+        "purpose": "Button lift and press transitions."
+      },
+      {
+        "name": "hang",
+        "value": "900ms keyframes: translateY(-22px) rotate(-9deg) -> rotate(4deg) -> rotate(-1.5deg) -> rest; transform-origin 50% -14px",
+        "purpose": "The one motion moment: the score plate swinging onto its hook after the reveal."
+      },
+      {
+        "name": "drop",
+        "value": "420ms from translateY(-16px), opacity 0",
+        "purpose": "Sheets swinging down over the board."
+      },
+      {
+        "name": "cue",
+        "value": "1.6s infinite scale(0.6 -> 2.2), fading",
+        "purpose": "Amber ring marking where the line guess starts."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration 1ms, iteration-count 1, transition-duration 1ms",
+        "purpose": "prefers-reduced-motion: reduce collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "top-rail-day",
+        "value": "max-width: 374px"
+      },
+      {
+        "name": "bar-y-gutter",
+        "value": "chart width >= 360px"
+      },
+      {
+        "name": "round-short",
+        "value": "max-height: 560px"
+      },
+      {
+        "name": "feed-short",
+        "value": "max-height: 480px"
+      },
+      {
+        "name": "feed-shortest",
+        "value": "max-height: 380px"
+      }
+    ],
+    "plankBoard": "background-image: repeating-linear-gradient(180deg, transparent 0 63px, rgb(0 0 0 / 0.12) 63px 64px)",
+    "chalkFilter": "feTurbulence fractalNoise baseFrequency 0.9 numOctaves 2 seed 3; feDisplacementMap scale 2.2; alpha holes via feFuncA discrete 1 1 1 0.55 1 (src/client/screens/Icons.tsx ChalkDefs)",
+    "fonts": [
+      {
+        "family": "Board",
+        "source": "@fontsource-variable/big-shoulders-display"
+      },
+      {
+        "family": "Stencil",
+        "source": "@fontsource-variable/big-shoulders-stencil-display"
+      },
+      {
+        "family": "Plate",
+        "source": "@fontsource-variable/archivo"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Plate Button",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "Default action: a bolted cream enamel plate.",
+      "html": "<div class=\"ds-board\"><button class=\"ds-plate ds-btn\">Wipe</button></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-btn{min-height:44px;min-width:44px;padding:0 20px;cursor:pointer;letter-spacing:.02em;text-transform:uppercase;font-size:.86rem;transition:transform 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1);}.ds-btn:hover{transform:translateY(-1px);box-shadow:0 4px 9px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .7);}.ds-btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .5);}.ds-btn:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}"
+    },
+    {
+      "name": "Primary Plate Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one amber action per screen: Play, Lock it in, Post my score.",
+      "html": "<div class=\"ds-board\"><button class=\"ds-plate ds-btn ds-primary\">Lock it in</button></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-btn{min-height:44px;min-width:44px;padding:0 20px;cursor:pointer;letter-spacing:.02em;text-transform:uppercase;font-size:.86rem;transition:transform 160ms cubic-bezier(.16,1,.3,1),box-shadow 160ms cubic-bezier(.16,1,.3,1);}.ds-btn:hover{transform:translateY(-1px);box-shadow:0 4px 9px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .7);}.ds-btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgb(0 0 0 / .4),inset 0 1px 0 rgb(255 255 255 / .5);}.ds-btn:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}.ds-primary{min-height:52px;color:var(--amber-ink,#2b1b00);background-color:var(--amber,#f5b21d);border-color:var(--amber-deep,#d48e06);--bolt:rgb(43 27 0 / .55);}"
+    },
+    {
+      "name": "Painted Button",
+      "kind": "button",
+      "refersTo": "button-painted",
+      "description": "Quiet chalk action painted straight on the board.",
+      "html": "<div class=\"ds-board\"><button class=\"ds-painted\">Try again</button></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-painted{min-height:44px;padding:0 10px;font:700 .86rem/1 var(--word,'Plate',system-ui,sans-serif);letter-spacing:.02em;text-transform:uppercase;color:var(--chalk,#f4f6f0);background:none;border:1px solid transparent;border-radius:3px;cursor:pointer;}.ds-painted:hover{background:rgb(255 255 255 / .08);}.ds-painted:focus-visible{outline:3px solid var(--amber,#f5b21d);outline-offset:2px;}"
+    },
+    {
+      "name": "Innings Rail",
+      "kind": "nav",
+      "refersTo": "innings-current",
+      "description": "Round progress: done plates, current amber plate, upcoming recessed cells.",
+      "html": "<div class=\"ds-board\"><ol class=\"ds-innings\"><li class=\"ds-done\"><span class=\"ds-l\">Line</span><span class=\"ds-n\">32</span></li><li class=\"ds-now\"><span class=\"ds-l\">Bars</span><span class=\"ds-n\">/30</span></li><li><span class=\"ds-l\">Pie</span><span class=\"ds-n\">/30</span></li></ol></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-innings{display:flex;gap:4px;margin:0;padding:0;list-style:none;}.ds-innings li{display:grid;justify-items:center;align-content:center;min-width:44px;height:44px;padding:0 6px;border:1px solid var(--board-line,#2b5a45);border-radius:3px;color:var(--board-ink,#c3d4c8);background:var(--board-deep,#10301f);}.ds-l{font:700 .58rem/1 var(--word,'Plate',sans-serif);letter-spacing:.08em;text-transform:uppercase;}.ds-n{font:800 1.25rem/1 var(--stencil,'Stencil',sans-serif);font-variant-numeric:tabular-nums;}.ds-innings .ds-now{color:var(--amber-ink,#2b1b00);background:var(--amber,#f5b21d);border-color:var(--amber-deep,#d48e06);}.ds-innings .ds-done{color:var(--plate-ink,#12261b);background:var(--plate,#e8ece5);border-color:var(--plate-edge,#c9d0c6);}"
+    },
+    {
+      "name": "Score Plate",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "Round score hung on the board after the reveal; swings onto its hook once.",
+      "html": "<div class=\"ds-board\"><span class=\"ds-plate ds-score\">27<small>/40</small></span></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;text-align:center;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-score{display:inline-flex;align-items:baseline;gap:4px;padding:6px 22px 4px;font:800 2.3rem/1 var(--stencil,'Stencil',sans-serif);transform-origin:50% -14px;animation:ds-hang 900ms cubic-bezier(.16,1,.3,1) both;}.ds-score small{font-size:1rem;color:var(--plate-ink-soft,#3f5a4a);}@keyframes ds-hang{0%{transform:translateY(-22px) rotate(-9deg);opacity:0}35%{opacity:1}55%{transform:translateY(0) rotate(4deg)}78%{transform:rotate(-1.5deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion:reduce){.ds-score{animation-duration:1ms}}"
+    },
+    {
+      "name": "Linescore",
+      "kind": "card",
+      "refersTo": "total-plate",
+      "description": "The board at full time: three innings plates and the wider amber Total plate.",
+      "html": "<div class=\"ds-board\"><ol class=\"ds-ls\"><li class=\"ds-plate\"><span class=\"ds-l\">Line</span><span class=\"ds-n\">12<small>/40</small></span></li><li class=\"ds-plate\"><span class=\"ds-l\">Bars</span><span class=\"ds-n\">21<small>/30</small></span></li><li class=\"ds-plate\"><span class=\"ds-l\">Pie</span><span class=\"ds-n\">18<small>/30</small></span></li><li class=\"ds-plate ds-total\"><span class=\"ds-l\">Total</span><span class=\"ds-n\">51</span></li></ol></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-plate{font:700 1rem/1 var(--word,'Plate',system-ui,sans-serif);color:var(--plate-ink,#12261b);background-color:var(--plate,#e8ece5);border:1px solid var(--plate-edge,#c9d0c6);border-radius:3px;box-shadow:0 2px 5px rgb(0 0 0 / .38),inset 0 1px 0 rgb(255 255 255 / .7);--bolt:var(--plate-ink-soft,#3f5a4a);background-image:radial-gradient(circle at 6px 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) 6px,var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at 6px calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px),radial-gradient(circle at calc(100% - 6px) calc(100% - 6px),var(--bolt) 0 1.4px,transparent 2px);}.ds-ls{display:grid;grid-template-columns:repeat(3,1fr) 1.35fr;gap:6px;margin:0;padding:12px;list-style:none;background:var(--board-deep,#10301f);border:1px solid var(--board-line,#2b5a45);border-radius:4px;}.ds-ls li{display:grid;justify-items:center;align-content:center;gap:4px;padding:12px 4px 8px;}.ds-l{font:700 .62rem/1 var(--word,'Plate',sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--plate-ink-soft,#3f5a4a);}.ds-n{font:800 2rem/.9 var(--stencil,'Stencil',sans-serif);font-variant-numeric:tabular-nums;}.ds-n small{font-size:.5em;color:var(--plate-ink-soft,#3f5a4a);}.ds-total{color:var(--amber-ink,#2b1b00);background-color:var(--amber,#f5b21d)!important;border-color:var(--amber-deep,#d48e06)!important;--bolt:rgb(43 27 0 / .55);}.ds-total .ds-l{color:var(--amber-ink,#2b1b00);}.ds-total .ds-n{font-size:3rem;}"
+    },
+    {
+      "name": "Chart Board",
+      "kind": "card",
+      "refersTo": "chart-board",
+      "description": "Recessed board with shown data in cream, the guess in chalk, the crowd dotted, the truth in amber.",
+      "html": "<div class=\"ds-board\"><svg class=\"ds-chart\" viewBox=\"0 0 240 120\" width=\"100%\"><filter id=\"ds-chalk\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.9\" numOctaves=\"2\" seed=\"3\" result=\"g\"/><feDisplacementMap in=\"SourceGraphic\" in2=\"g\" scale=\"2.2\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter><line class=\"ds-grid\" x1=\"0\" x2=\"240\" y1=\"60\" y2=\"60\"/><path class=\"ds-series\" d=\"M8 96 L40 84 L72 90 L110 70\"/><path class=\"ds-crowd\" d=\"M110 70 L170 58 L232 44\"/><path class=\"ds-truth\" d=\"M110 70 L150 30 L190 80 L232 50\"/><path class=\"ds-guess\" d=\"M110 70 L170 62 L232 36\"/></svg></div>",
+      "css": ".ds-board{background:var(--board,#17402f);padding:16px;}.ds-chart{display:block;background:var(--board-deep,#10301f);border:1px solid var(--board-line,#2b5a45);border-radius:4px;box-shadow:inset 0 2px 10px rgb(0 0 0 / .35);}.ds-grid{stroke:var(--board-line,#2b5a45);}.ds-series,.ds-crowd,.ds-truth,.ds-guess{fill:none;stroke-linecap:round;stroke-linejoin:round;}.ds-series{stroke:var(--plate,#e8ece5);stroke-width:3;}.ds-crowd{stroke:var(--board-ink,#c3d4c8);opacity:.75;stroke-width:3;stroke-dasharray:.1 7;}.ds-truth{stroke:var(--amber,#f5b21d);stroke-width:4;}.ds-guess{stroke:var(--chalk,#f4f6f0);stroke-width:3.5;filter:url(#ds-chalk);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Hand-Hung Scoreboard",
+    "overview": "**Creative North Star: \"The Hand-Hung Scoreboard\"**\n\ndrawta is a painted stadium scoreboard at full bleed. The ground is scoreboard green with faint horizontal planks; everything that carries a fact is a cream enamel plate screwed onto it, with a hairline edge, a soft drop shadow and a bolt in each corner. What the player makes is chalked onto the board in rough white; what is true is hung up in amber. Each day is a match of three innings (line, bar, pie), and the result is the board at full time.\n\nThe system is dense and tactile, built for a phone in the feed at 320 px and up. Colour is rationed: green and cream carry the whole screen, chalk marks the player's hand, and amber is the one hot colour, kept for the truth, for \"now\", for the primary action and for the total. Numbers speak in a condensed display face, stencil-cut when they sit on a plate; words on plates and in running text use a plain grotesque. Motion is almost absent: the one moment is the score plate swinging onto its hook when the truth is up. Everything else is utility motion (a sheet dropping in, a pulsing start cue, a 1 px button press).",
+    "keyCharacteristics": [
+      "Full-bleed painted green board with 64 px plank lines; no white surfaces except plates and sheets.",
+      "One module: the bolted cream plate. Buttons are plates.",
+      "Chalk (textured SVG filter) for every mark the player draws, in every view.",
+      "Amber as a reserved signal, never decoration.",
+      "Condensed numerals everywhere; stencil-cut numerals on plates.",
+      "One motion moment (the hung score plate); reduced motion collapses every animation and transition."
+    ],
+    "rules": [
+      {
+        "name": "The Amber Is Truth Rule",
+        "body": "Amber means \"this is real\" or \"this is now\": the revealed data, the current innings, the one primary action, the total. Never use it for decoration, categories or emphasis.",
+        "section": "colors"
+      },
+      {
+        "name": "The Chalk Is You Rule",
+        "body": "The player's guess is chalk white with the `#chalk` filter in every view: while drawing, in the reveal, and in the result. The crowd is dotted board ink. Real data is amber. Those three never swap.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stencil On Plates Rule",
+        "body": "A number painted on the board is Board; the same number hung on a plate is Stencil. Words never take the stencil.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Every number uses tabular figures so scores and percentages line up in columns.",
+        "section": "typography"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Shadows are soft and short, as from stadium light on enamel. No hard offset shadows, no glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every new surface from the bolted cream plate on the green board; a new control is a plate before it is anything else.",
+      "**Do** chalk every stroke the player makes with `filter: url(#chalk)` in `--chalk`, in every view where the guess appears.",
+      "**Do** show the crowd as a dotted `--board-ink` line, and the truth in amber.",
+      "**Do** keep the hang on the score plate as the only celebratory motion, and let `prefers-reduced-motion` collapse every animation and transition to 1 ms and one iteration.",
+      "**Do** keep hidden bars at least 40 px wide and drop the bar y-axis gutter below 360 px chart width rather than squeezing the targets.",
+      "**Do** keep the Play plate in view on short feed cards by shedding the tagline (max-height 480 px), then sketches (max-height 380 px).",
+      "**Do** keep text on the board on `--chalk` or `--board-ink`, and text on plates on `--plate-ink` or `--plate-ink-soft`."
+    ],
+    "donts": [
+      "**Don't** use amber for decoration, error states, categories or emphasis; it is spent on truth, now, the primary action and the total.",
+      "**Don't** put more than one amber primary plate on a screen.",
+      "**Don't** add ornaments beyond the four corner bolts: no shading on plates, no badges, no glows.",
+      "**Don't** use hard offset shadows or radii above 6 px.",
+      "**Don't** load fonts or images from outside the bundle; all faces are self-hosted.",
+      "**Don't** set `touch-action` or `overscroll-behavior` globally; the feed card runs inline and only the chart surfaces claim gestures."
+    ]
+  }
+}
