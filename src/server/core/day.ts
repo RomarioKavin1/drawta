@@ -112,7 +112,10 @@ export const TITLE_MAX = 120;
 
 /** The subject of a chart title: the part before the colon, without a trailing year. */
 export const topicOf = (title: string): string =>
-  (title.split(':')[0] ?? '').replace(/,?\s*\b(19|20)\d\d$/, '').trim();
+  ((title.split(':')[0] ?? '').split(',')[0] ?? '')
+    .replace(/\s+(in|since|from|by month in)\s+(19|20)\d\d\b.*$/, '')
+    .replace(/\s*\b(19|20)\d\d$/, '')
+    .trim();
 
 /**
  * The daily post title, built from chart titles only (never values), e.g.

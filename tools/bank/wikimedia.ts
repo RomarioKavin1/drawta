@@ -10,10 +10,10 @@ const FROM = 2022;
 const TO = 2025;
 
 /** Articles people look up at certain times of the year. Drawn as 36 months. */
-const LINES = `Pumpkin|Groundhog Day|Daylight saving time|Perseids|Cherry blossom|Tulip|Oktoberfest|Aurora|Eggnog|Snowman|Sunflower|Watermelon|Strawberry|Asparagus|Mango|Cicada|Monarch butterfly|Firefly|Reindeer|Summer solstice|Winter solstice|Equinox|Meteor shower|April Fools' Day|Pi Day|Gingerbread|Mulled wine|Pumpkin pie|Cranberry sauce|Lemonade|Chestnut|Scarecrow|Fireworks|Alpine skiing|Photosynthesis|Pythagorean theorem|Periodic table|Water cycle|Mitosis|Plate tectonics|Leap year|Bonfire|Hibernation|Monsoon|Snowboarding|Maple syrup`.split('|');
+const LINES = `Pumpkin|Groundhog Day|Daylight saving time|Perseids|Cherry blossom|Tulip|Oktoberfest|Aurora|Eggnog|Snowman|Sunflower|Watermelon|Strawberry|Asparagus|Mango|Cicada|Monarch butterfly|Firefly|Reindeer|Summer solstice|Winter solstice|Equinox|Meteor shower|April Fools' Day|Pi Day|Gingerbread|Mulled wine|Pumpkin pie|Cranberry sauce|Lemonade|Chestnut|Scarecrow|Fireworks|Alpine skiing|Photosynthesis|Pythagorean theorem|Periodic table|Water cycle|Mitosis|Plate tectonics|Leap year|Bonfire|Hibernation|Monsoon|Snowboarding|Maple syrup|Super Bowl|Halloween|Thanksgiving|Valentine's Day|Mother's Day|New Year's Eve|Academy Awards|Grammy Awards|Met Gala|Eurovision Song Contest|Wimbledon Championships|Tour de France|Hay fever|Sunburn|Sunscreen|Ice cream|Barbecue|Air conditioning|Boston Marathon|Kentucky Derby|Wordle|Mariah Carey|Taylor Swift|Snow day`.split('|');
 
 /** Same idea, drawn as the twelve months of one year. Kept apart from LINES so no article appears twice. */
-const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb|Igloo|Sled dog|Corn maze|Cross-country skiing|Ski jumping|Surfing|Quadratic formula|Food chain|Wasp|Hot chocolate|Iced tea|Blizzard|Sledding|Nutcracker|Geminids|Orionids|Supermoon|Holly`.split('|');
+const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb|Igloo|Sled dog|Corn maze|Cross-country skiing|Ski jumping|Surfing|Quadratic formula|Food chain|Wasp|Hot chocolate|Iced tea|Blizzard|Sledding|Nutcracker|Geminids|Orionids|Supermoon|Holly|Heat wave|Ice skating|Kite|Picnic|Camping|Candy corn|Marshmallow Peeps|Saint Patrick's Day|Cinco de Mayo|Pumpkin spice latte|S'more|Popsicle`.split('|');
 
 /** Twelve articles side by side. `Article>Label` renames an article. */
 const THEMES: readonly (readonly [string, string])[] = [
@@ -30,6 +30,17 @@ const THEMES: readonly (readonly [string, string])[] = [
   ['Birds', 'Bald eagle|Peregrine falcon|Emu|Ostrich|Shoebill|Kiwi (bird)>Kiwi|Flamingo|Hummingbird|Puffin|Toucan|Kakapo|Magpie'],
   ['Chemical elements', 'Gold|Silver|Uranium|Helium|Lithium|Mercury (element)>Mercury|Titanium|Neon|Plutonium|Bismuth|Gallium|Sodium'],
   ['Mythical creatures', 'Dragon|Unicorn|Phoenix (mythology)>Phoenix|Kraken|Minotaur|Griffin|Basilisk|Mermaid|Werewolf|Banshee|Cyclopes|Sphinx'],
+  ['Pokémon', 'Pikachu|Charizard|Bulbasaur|Squirtle|Charmander|Eevee|Mewtwo|Gengar|Snorlax|Jigglypuff|Lucario|Psyduck'],
+  ['Game consoles', 'PlayStation 5|Nintendo Switch|Xbox Series X and Series S>Xbox Series X|Game Boy|Nintendo 64|PlayStation 2|Wii|Sega Genesis|Atari 2600|Nintendo Entertainment System>NES|Steam Deck|Dreamcast'],
+  ['Social apps', 'Instagram|TikTok|Facebook|X (social network)>X|Reddit|Snapchat|Pinterest|LinkedIn|Tumblr|Discord|Threads (social network)>Threads|Bluesky'],
+  ['Coffee drinks', 'Espresso|Cappuccino|Latte|Caffè Americano>Americano|Flat white|Caffè mocha>Mocha|Caffè macchiato>Macchiato|Cold brew coffee>Cold brew|Frappuccino|Affogato|Irish coffee|Turkish coffee'],
+  ['Superheroes', 'Superman|Batman|Spider-Man|Wonder Woman|Iron Man|Captain America|Hulk|Thor (Marvel Comics)>Thor|Black Panther (character)>Black Panther|Wolverine (character)>Wolverine|Deadpool|Aquaman'],
+  ['Disney films', 'Frozen (2013 film)>Frozen|The Lion King>The Lion King|Moana (2016 film)>Moana|Encanto|Aladdin (1992 Disney film)>Aladdin|The Little Mermaid (1989 film)>The Little Mermaid|Beauty and the Beast (1991 film)>Beauty and the Beast|Tangled|Mulan (1998 film)>Mulan|Zootopia|Coco (2017 film)>Coco|Bambi'],
+  ['Sports', 'Association football>Football|Basketball|Cricket|Baseball|Tennis|Golf|Rugby union|American football|Ice hockey|Volleyball|Formula One|Boxing'],
+  ['Cryptids', 'Bigfoot|Loch Ness Monster|Chupacabra|Mothman|Yeti|Jersey Devil|Ogopogo|Bunyip|Mokele-mbembe|Jackalope|Flatwoods monster|Skunk ape'],
+  ['Fast food chains', "McDonald's|Burger King|KFC|Subway (restaurant)>Subway|Taco Bell|Wendy's|Domino's|Pizza Hut|Chick-fil-A|Five Guys|In-N-Out Burger>In-N-Out|Starbucks"],
+  ['Taylor Swift albums', 'Fearless (Taylor Swift album)>Fearless|Speak Now|Red (Taylor Swift album)>Red|1989 (Taylor Swift album)>1989|Reputation (album)>Reputation|Lover (album)>Lover|Folklore (Taylor Swift album)>Folklore|Evermore|Midnights|The Tortured Poets Department>Tortured Poets|Taylor Swift (album)>Taylor Swift|The Life of a Showgirl>Showgirl'],
+  ['Space missions', 'Apollo 11|Voyager 1|Hubble Space Telescope>Hubble|James Webb Space Telescope>James Webb|International Space Station>ISS|Sputnik 1|Curiosity (rover)>Curiosity|Perseverance (rover)>Perseverance|Cassini–Huygens>Cassini|New Horizons|Apollo 13|Artemis program>Artemis'],
   ['Mountains', 'Mount Everest>Everest|K2|Kilimanjaro|Matterhorn|Mont Blanc|Denali|Mount Fuji>Fuji|Kangchenjunga|Aconcagua|Mount Elbrus>Elbrus|Mount Olympus>Olympus|Annapurna'],
 ];
 
@@ -53,6 +64,14 @@ const PIES: readonly (readonly [string, string])[] = [
   ['Metals', 'Gold|Silver|Copper|Platinum|Zinc'],
   ['Continents', 'Europe|Asia|Africa|South America|Antarctica|North America'],
   ['Sea creatures', 'Octopus|Jellyfish|Seahorse|Starfish|Squid'],
+  ['The Beatles', 'John Lennon|Paul McCartney|George Harrison|Ringo Starr'],
+  ['First Pokémon partners', 'Pikachu|Bulbasaur|Charmander|Squirtle'],
+  ['Streaming services', 'Netflix|Disney+|Max (streaming service)>Max|Hulu|Amazon Prime Video>Prime Video'],
+  ['Coffee chains', "Starbucks|Dunkin' Donuts>Dunkin'|Costa Coffee>Costa|Tim Hortons|Peet's Coffee>Peet's"],
+  ['Star Wars films', 'Star Wars (film)>A New Hope|The Empire Strikes Back|Return of the Jedi|Star Wars: Episode I – The Phantom Menace>The Phantom Menace'],
+  ['Seasons', 'Spring (season)>Spring|Summer|Autumn|Winter'],
+  ['Weather', 'Rain|Snow|Hail|Fog|Thunderstorm'],
+  ['Social apps for photos', 'Instagram|Snapchat|Pinterest|Flickr|BeReal'],
 ];
 
 const parse = (text: string): { article: string; label: string }[] =>

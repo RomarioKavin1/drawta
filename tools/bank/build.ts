@@ -7,12 +7,18 @@ import { KEPT } from './indicators';
 import { licencesMarkdown } from './licences';
 import { shuffled } from './make';
 import { noaaCandidates } from './noaa';
+import { npsCandidates } from './nps';
+import { ssaCandidates } from './ssa';
 import { duplicateIds, prune, validate } from './validate';
 import { wikimediaCandidates } from './wikimedia';
 import { checkLicense, worldBankCandidates } from './worldbank';
+import { PINNED as PINS } from '../../src/server/core/pins';
+
+/** Charts that posted days are pinned to: always kept, whatever the caps say. */
+const PINNED = new Set(Object.values(PINS).flat());
 
 export type Candidate = {
-  source: 'worldbank' | 'noaa' | 'wikimedia';
+  source: 'worldbank' | 'noaa' | 'wikimedia' | 'ssa' | 'nps';
   /** Charts of one series look alike, so each series is capped. */
   series: string;
   /** Country, city, group or article. */
@@ -33,12 +39,20 @@ const SERIES_CAPS: Readonly<Record<string, number>> = {
   'noaa-rain-bars': 14,
   'noaa-snow-bars': 8,
   'noaa-city-bars': 3,
-  'wiki-line': 34,
-  'wiki-month-bars': 20,
-  'wiki-theme-bars': 30,
-  'wiki-pie': 24,
+  'wiki-line': 60,
+  'wiki-month-bars': 35,
+  'wiki-theme-bars': 50,
+  'wiki-pie': 40,
   'wb-pie-age': 18,
   'wb-line-SM.POP.NETM': 10,
+  'nps-month-line': 20,
+  'nps-year-line': 10,
+  'nps-month-bars': 12,
+  'nps-park-bars': 12,
+  'ssa-line-girls': 16,
+  'ssa-line-boys': 10,
+  'ssa-bar-theme': 10,
+  'ssa-bar-years': 10,
 };
 
 /** Taste rules on top of the validator: charts that pass but would be dull to play. */
@@ -68,6 +82,8 @@ const main = async (): Promise<void> => {
     ...(await worldBankCandidates()),
     ...(await noaaCandidates()),
     ...(await wikimediaCandidates()),
+    ...(await npsCandidates()),
+    ...(await ssaCandidates()),
   ];
 
   const rejected = new Map<string, number>();
@@ -97,6 +113,13 @@ const main = async (): Promise<void> => {
         continue;
       }
       const entityKey = `${kind}:${cand.entity}`;
+      if (PINNED.has(chart.id)) {
+        tally(perSeries, series);
+        tally(perEntity, entityKey);
+        tally(bySource, `${kind}: ${cand.source}`);
+        bank[kind].push(chart);
+        continue;
+      }
       if ((perSeries.get(series) ?? 0) >= (SERIES_CAPS[series] ?? SERIES_CAP[kind])) {
         tally(rejected, `${kind}: over the cap for its series`);
         continue;
@@ -114,6 +137,8 @@ const main = async (): Promise<void> => {
   }
 
   const all = Object.values(bank).flat();
+  const missing = [...PINNED].filter((id) => !all.some((c) => c.id === id));
+  if (missing.length > 0) throw new Error(`Pinned charts missing from the bank: ${missing.join(', ')}`);
   const bad = all.flatMap((c) => validate(c).map((p) => `${c.id}: ${p}`));
   const dup = duplicateIds(all);
   if (bad.length > 0 || dup.length > 0) throw new Error(`Invalid bank: ${[...bad, ...dup].join('; ')}`);
