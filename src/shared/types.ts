@@ -70,6 +70,22 @@ export type DayResponse = {
   shared: boolean;
   /** Non-null once all three rounds are locked. */
   summary: DaySummary | null;
+  /** The logged-in player's last 30 days; null when logged out. Always sent by the server. */
+  recent?: RecentStats | null;
+};
+/**
+ * A player's own numbers over the last 30 days (by day number), kept in one key that
+ * expires 30 days after the last finished day. Includes archive days played.
+ */
+export type RecentStats = {
+  /** Days finished in the last 30 days. */
+  days: number;
+  /** Best total in the last 30 days, or null with no finished day. */
+  best: number | null;
+  /** Mean total in the last 30 days, rounded, or null with no finished day. */
+  average: number | null;
+  /** Longest streak reached; forgotten after 30 days without a finished day. */
+  bestStreak: number;
 };
 export type DaySummary = {
   total: number;
@@ -80,11 +96,27 @@ export type DaySummary = {
 };
 export type LockRequest = { round: ChartKind; answer: number[] };
 export type LockResponse = { result: RoundResult; summary: DaySummary | null };
-export type LeaderboardRow = { rank: number; username: string; score: number };
+export type LeaderboardRow = {
+  rank: number;
+  username: string;
+  score: number;
+  /**
+   * Snoovatar image URL (https) for the top 10 rows; null for other rows, users without
+   * one, or a failed lookup. Always sent by the server.
+   */
+  avatarUrl?: string | null;
+};
 export type LeaderboardResponse = { day: number; rows: LeaderboardRow[]; me: LeaderboardRow | null };
 /** A past daily post; score is null until the player finished that day. */
 export type PreviousDay = { day: number; url: string; score: number | null };
 export type PreviousResponse = { days: PreviousDay[] };
-export type SplashResponse = { day: number; players: number; streak: number; played: boolean };
+export type SplashResponse = {
+  day: number;
+  players: number;
+  streak: number;
+  played: boolean;
+  /** Today's three charts in round order: kind and title only, nothing hidden. */
+  charts: { kind: ChartKind; title: string }[];
+};
 export type ShareResponse = { ok: boolean };
 export type ErrorResponse = { status: 'error'; message: string };

@@ -98,3 +98,27 @@ export const cleanAnswer = (
   const sum = out.reduce((s, x) => s + x, 0);
   return sum > 0 ? out.map((x) => (x * 100) / sum) : null;
 };
+
+/** Reddit allows 300; shorter reads better in a feed. */
+export const TITLE_MAX = 120;
+
+/** The subject of a chart title: the part before the colon, without a trailing year. */
+export const topicOf = (title: string): string =>
+  (title.split(':')[0] ?? '').replace(/,?\s*\b(19|20)\d\d$/, '').trim();
+
+/**
+ * The daily post title, built from chart titles only (never values), e.g.
+ * "drawta Day 4: finish the charts on Norway, Central Europe and Peru".
+ * Falls back to the plain title when a topic is missing or the result is too long.
+ */
+export const titleForDay = (bank: Bank, day: number): string => {
+  const plain = `drawta Day ${day}: three charts to finish`;
+  const topics = chartsForDay(bank, day).map(({ chart }) => topicOf(chart.title));
+  const [a, b, c] = topics;
+  // No digits at all, so no number (hidden or not) can ever be in the title.
+  if (!a || !b || !c || new Set(topics).size < topics.length || /\d/.test(topics.join(''))) {
+    return plain;
+  }
+  const title = `drawta Day ${day}: finish the charts on ${a}, ${b} and ${c}`;
+  return title.length <= TITLE_MAX ? title : plain;
+};

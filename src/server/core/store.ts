@@ -1,6 +1,7 @@
 import { redis } from '@devvit/web/server';
-import type { ChartKind, LeaderboardRow } from '../../shared/types';
+import type { ChartKind, LeaderboardRow, RecentStats } from '../../shared/types';
 import { ROUNDS } from '../../shared/types';
+import { dayOf } from './day';
 
 /** 30 days, the longest any key may live. */
 export const TTL = 30 * 86_400;
@@ -12,6 +13,10 @@ export const keys = {
   hist: (day: number) => `hist:${day}`,
   lb: (day: number) => `lb:${day}`,
   streak: (userId: string) => `streak:${userId}`,
+  /** The player's totals of the last 30 days and best streak; see Recent. */
+  stats: (userId: string) => `stats:${userId}`,
+  /** A cached snoovatar URL, '' for none. Public data, kept one day. */
+  avatar: (username: string) => `avatar:${username}`,
   posted: (day: number) => `posted:${day}`,
   /** The newest daily post, as "day:postId". */
   latest: 'latest',
@@ -73,7 +78,7 @@ export const totalOf = (play: Play): number | null => {
 
 export type Streak = { day: number; count: number };
 
-const parseStreak = (raw: string | undefined): Streak | null => {
+export const parseStreak = (raw: string | undefined): Streak | null => {
   if (!raw) return null;
   const [day, count] = raw.split(':').map(Number);
   return day !== undefined && count !== undefined ? { day, count } : null;
@@ -97,6 +102,74 @@ export const getStreak = async (userId: string | undefined, day: number): Promis
   const streak = parseStreak(raw);
   return streak && streak.day >= (latest?.day ?? day) - 1 ? streak.count : 0;
 };
+
+// Recent stats
+
+/** How many days of totals the stats key keeps. */
+export const RECENT_DAYS = 30;
+
+/**
+ * Stored as JSON: totals by day (pruned to the last RECENT_DAYS) and the best streak.
+ * No answers. The key's TTL is renewed on every finished day, so the best streak is
+ * forgotten only after 30 days without one.
+ */
+export type Recent = { totals: [day: number, total: number][]; bestStreak: number };
+
+/** Entries older than RECENT_DAYS before `today` are dropped. */
+const inWindow = (day: number, today: number) => day > today - RECENT_DAYS;
+
+export const parseRecent = (raw: string | undefined): Recent => {
+  const empty: Recent = { totals: [], bestStreak: 0 };
+  if (!raw) return empty;
+  try {
+    const data: unknown = JSON.parse(raw);
+    if (typeof data !== 'object' || data === null) return empty;
+    const totals =
+      'totals' in data && Array.isArray(data.totals)
+        ? data.totals.flatMap((x: unknown): [number, number][] =>
+            Array.isArray(x) && typeof x[0] === 'number' && typeof x[1] === 'number'
+              ? [[x[0], x[1]]]
+              : []
+          )
+        : [];
+    const bestStreak =
+      'bestStreak' in data && typeof data.bestStreak === 'number' ? data.bestStreak : 0;
+    return { totals, bestStreak };
+  } catch {
+    return empty;
+  }
+};
+
+/** Adds a finished day (once) and a streak, and prunes old days. */
+export const addToRecent = (
+  prev: Recent,
+  day: number,
+  total: number,
+  streak: number,
+  today: number
+): Recent => ({
+  totals: [
+    ...prev.totals.filter(([d]) => d !== day && inWindow(d, today)),
+    ...(inWindow(day, today) ? [[day, total] as [number, number]] : []),
+  ].sort((a, b) => a[0] - b[0]),
+  bestStreak: Math.max(prev.bestStreak, streak),
+});
+
+export const summarizeRecent = ({ totals, bestStreak }: Recent, today: number): RecentStats => {
+  const kept = totals.filter(([d]) => inWindow(d, today)).map(([, t]) => t);
+  const days = kept.length;
+  return {
+    days,
+    best: days ? Math.max(...kept) : null,
+    average: days ? Math.round(kept.reduce((s, t) => s + t, 0) / days) : null,
+    bestStreak,
+  };
+};
+
+export const getRecent = async (userId: string | undefined): Promise<RecentStats | null> =>
+  userId
+    ? summarizeRecent(parseRecent(await redis.get(keys.stats(userId))), dayOf(Date.now()))
+    : null;
 
 // Locking
 
@@ -123,10 +196,11 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
   const streakKey = keys.streak(userId);
   const histKey = keys.hist(day);
   const lbKey = keys.lb(day);
+  const statsKey = keys.stats(userId);
   const value = JSON.stringify({ ...locked, token: crypto.randomUUID() });
 
   for (let attempt = 0; attempt < 3; attempt++) {
-    const tx = await redis.watch(playKey, streakKey);
+    const tx = await redis.watch(playKey, streakKey, statsKey);
     let stage: 'watch' | 'multi' | 'done' = 'watch';
     try {
       const play = await getPlay(day, userId);
@@ -142,6 +216,16 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
         total !== null && countsForStreak
           ? nextStreak(parseStreak(await redis.get(streakKey)), day)
           : null;
+      const recent =
+        total !== null
+          ? addToRecent(
+              parseRecent(await redis.get(statsKey)),
+              day,
+              total,
+              streak?.count ?? 0,
+              dayOf(Date.now())
+            )
+          : null;
 
       await tx.multi();
       stage = 'multi';
@@ -156,6 +240,9 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
         }
         if (streak) {
           await tx.set(streakKey, `${streak.day}:${streak.count}`, { expiration: expiresIn(TTL) });
+        }
+        if (recent) {
+          await tx.set(statsKey, JSON.stringify(recent), { expiration: expiresIn(TTL) });
         }
       }
       stage = 'done';
@@ -259,6 +346,7 @@ export const getLeaderboard = async (
     rank: top.findIndex((x) => x.score === score) + 1,
     username: member,
     score,
+    avatarUrl: null,
   }));
   if (!username) return { rows, me: null };
   const mine = rows.find((r) => r.username === username);
@@ -267,5 +355,5 @@ export const getLeaderboard = async (
   if (score === undefined) return { rows, me: null };
   let rank = 1;
   for (const [s, n] of await getHistogram(day)) if (s > score) rank += n;
-  return { rows, me: { rank, username, score } };
+  return { rows, me: { rank, username, score, avatarUrl: null } };
 };
