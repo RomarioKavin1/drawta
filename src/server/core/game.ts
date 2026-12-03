@@ -46,11 +46,7 @@ const usernameOf = async ({ userId, username }: Session): Promise<string | undef
 const playOf = async ({ day, userId }: Session): Promise<store.Play> =>
   userId ? await store.getPlay(day, userId) : {};
 
-const roundResult = async (
-  day: number,
-  { chart, hidden }: DayChart,
-  locked: store.Locked
-): Promise<RoundResult> => ({
+const roundResult = async (day: number, { chart, hidden }: DayChart, locked: store.Locked): Promise<RoundResult> => ({
   round: chart.kind,
   score: locked.score,
   max: MAX_SCORE[chart.kind],
@@ -59,17 +55,16 @@ const roundResult = async (
   crowd: await store.getCrowd(day, chart.kind, rangeOf(chart), hidden.length),
 });
 
-const summaryOf = async (
-  { day, userId }: Session,
-  play: store.Play
-): Promise<DaySummary | null> => {
+const summaryOf = async ({ day, userId }: Session, play: store.Play): Promise<DaySummary | null> => {
   const total = store.totalOf(play);
   if (total === null) return null;
-  const [hist, streak] = await Promise.all([
-    store.getHistogram(day),
-    store.getStreak(userId, day),
-  ]);
-  return { total, beats: store.beats(hist, total), players: store.countPlayers(hist), streak };
+  const [hist, streak] = await Promise.all([store.getHistogram(day), store.getStreak(userId, day)]);
+  return {
+    total,
+    beats: store.beats(hist, total),
+    players: store.countPlayers(hist),
+    streak,
+  };
 };
 
 const RETIRED = "This post has ended. Today's charts are in the newest drawta post.";
@@ -138,7 +133,15 @@ export const getPrevious = async ({ day, userId }: Session): Promise<PreviousRes
 
 export const getSplash = async (session: Session): Promise<SplashResponse> => {
   const { day, userId } = session;
-  if (session.retired) return { day, players: 0, streak: 0, played: false, charts: [], retired: true };
+  if (session.retired)
+    return {
+      day,
+      players: 0,
+      streak: 0,
+      played: false,
+      charts: [],
+      retired: true,
+    };
   const [players, streak, play, closed] = await Promise.all([
     store.getPlayers(day),
     store.getStreak(userId, day),
@@ -152,7 +155,10 @@ export const getSplash = async (session: Session): Promise<SplashResponse> => {
     streak,
     played: store.totalOf(play) !== null,
     total: store.totalOf(play),
-    charts: chartsForDay(bank, day).map(({ chart }) => ({ kind: chart.kind, title: chart.title })),
+    charts: chartsForDay(bank, day).map(({ chart }) => ({
+      kind: chart.kind,
+      title: chart.title,
+    })),
   };
 };
 
@@ -179,14 +185,22 @@ export const lock = async (session: Session, body: unknown): Promise<LockRespons
   if (!answer) throw new GameError(400, 'Bad answer');
   const locked = { answer, score: score(chart, hidden, answer) };
 
-  if (!userId) return { result: await roundResult(day, dayChart, locked), summary: null };
+  // Logged out, the real values would come back with nothing saved: a free look at the answers.
+  if (!userId) throw new GameError(409, 'Log in to play');
 
   const latest = await store.getLatest();
   const username = await usernameOf(session);
   const countsForStreak = latest !== null && latest.day === day && latest.postId === postId;
   const finishing = countsForStreak && round === ROUNDS[ROUNDS.length - 1];
   const streakBefore = finishing ? await redis.get(store.keys.streak(userId)) : undefined;
-  const outcome = await store.lockRound({ day, userId, username, round, locked, countsForStreak });
+  const outcome = await store.lockRound({
+    day,
+    userId,
+    username,
+    round,
+    locked,
+    countsForStreak,
+  });
   if (outcome === 'already') throw new GameError(409, 'This round is already locked');
   if (outcome === 'order') throw new GameError(409, 'Lock the earlier rounds first');
   if (outcome === 'busy') throw new GameError(503, 'Please try again');

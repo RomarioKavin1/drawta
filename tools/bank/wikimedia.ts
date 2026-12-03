@@ -17,10 +17,10 @@ const MONTH_BARS = `Jack-o'-lantern|Solar eclipse|Lunar eclipse|Mooncake|Rhubarb
 
 /** Twelve articles side by side. `Article>Label` renames an article. */
 const THEMES: readonly (readonly [string, string])[] = [
-  ['Dinosaurs', 'Tyrannosaurus|Triceratops|Velociraptor|Stegosaurus|Spinosaurus|Brachiosaurus|Ankylosaurus|Allosaurus|Diplodocus|Iguanodon|Parasaurolophus|Carnotaurus'],
+  ['Dinosaurs', 'Tyrannosaurus>T. rex|Triceratops|Velociraptor|Stegosaurus|Spinosaurus|Brachiosaurus|Ankylosaurus|Allosaurus|Diplodocus|Iguanodon|Parasaurolophus>Parasaur.|Carnotaurus'],
   ['Fruits', 'Apple|Banana|Orange (fruit)>Orange|Mango|Durian|Pineapple|Kiwifruit|Papaya|Lychee|Pomegranate|Jackfruit|Blueberry'],
   ['Cheeses', 'Mozzarella|Cheddar cheese>Cheddar|Feta|Parmesan|Gouda cheese>Gouda|Brie|Camembert|Gruyère cheese>Gruyère|Halloumi|Ricotta|Manchego|Paneer'],
-  ['Dog breeds', 'Labrador Retriever|German Shepherd|Poodle|Border Collie|Dachshund|Beagle|Pug|Dalmatian dog>Dalmatian|Greyhound|Shiba Inu|Chihuahua (dog)>Chihuahua|Great Dane'],
+  ['Dog breeds', 'Labrador Retriever>Labrador|German Shepherd>Ger. Shepherd|Poodle|Border Collie|Dachshund|Beagle|Pug|Dalmatian dog>Dalmatian|Greyhound|Shiba Inu|Chihuahua (dog)>Chihuahua|Great Dane'],
   ['Musical instruments', 'Piano|Violin|Guitar|Accordion|Theremin|Bagpipes|Harp|Cello|Trumpet|Saxophone|Banjo|Didgeridoo'],
   ['Pasta shapes', 'Spaghetti|Penne|Fusilli|Farfalle|Tagliatelle|Ravioli|Rigatoni|Orecchiette|Gnocchi|Linguine|Macaroni|Orzo'],
   ['Gemstones', 'Diamond|Ruby|Emerald|Sapphire|Opal|Amethyst|Topaz|Garnet|Turquoise|Jade|Aquamarine (gem)>Aquamarine|Moonstone (gemstone)>Moonstone'],
@@ -31,12 +31,12 @@ const THEMES: readonly (readonly [string, string])[] = [
   ['Chemical elements', 'Gold|Silver|Uranium|Helium|Lithium|Mercury (element)>Mercury|Titanium|Neon|Plutonium|Bismuth|Gallium|Sodium'],
   ['Mythical creatures', 'Dragon|Unicorn|Phoenix (mythology)>Phoenix|Kraken|Minotaur|Griffin|Basilisk|Mermaid|Werewolf|Banshee|Cyclopes|Sphinx'],
   ['Pokémon', 'Pikachu|Charizard|Bulbasaur|Squirtle|Charmander|Eevee|Mewtwo|Gengar|Snorlax|Jigglypuff|Lucario|Psyduck'],
-  ['Game consoles', 'PlayStation 5|Nintendo Switch|Xbox Series X and Series S>Xbox Series X|Game Boy|Nintendo 64|PlayStation 2|Wii|Sega Genesis|Atari 2600|Nintendo Entertainment System>NES|Steam Deck|Dreamcast'],
-  ['Social apps', 'Instagram|TikTok|Facebook|X (social network)>X|Reddit|Snapchat|Pinterest|LinkedIn|Tumblr|Discord|Threads (social network)>Threads|Bluesky'],
+  ['Game consoles', 'PlayStation 5>PS5|Nintendo Switch>Switch|Xbox Series X and Series S>Xbox Series|Game Boy|Nintendo 64>N64|PlayStation 2>PS2|Wii|Sega Genesis>Genesis|Atari 2600|Nintendo Entertainment System>NES|Steam Deck|Dreamcast'],
+  ['Social apps', 'Instagram|TikTok|Facebook|YouTube|Reddit|Snapchat|Pinterest|LinkedIn|Tumblr|Discord|Threads (social network)>Threads|Bluesky'],
   ['Coffee drinks', 'Espresso|Cappuccino|Latte|Caffè Americano>Americano|Flat white|Caffè mocha>Mocha|Caffè macchiato>Macchiato|Cold brew coffee>Cold brew|Frappuccino|Affogato|Irish coffee|Turkish coffee'],
-  ['Superheroes', 'Superman|Batman|Spider-Man|Wonder Woman|Iron Man|Captain America|Hulk|Thor (Marvel Comics)>Thor|Black Panther (character)>Black Panther|Wolverine (character)>Wolverine|Deadpool|Aquaman'],
-  ['Disney films', 'Frozen (2013 film)>Frozen|The Lion King>The Lion King|Moana (2016 film)>Moana|Encanto|Aladdin (1992 Disney film)>Aladdin|The Little Mermaid (1989 film)>The Little Mermaid|Beauty and the Beast (1991 film)>Beauty and the Beast|Tangled|Mulan (1998 film)>Mulan|Zootopia|Coco (2017 film)>Coco|Bambi'],
-  ['Sports', 'Association football>Football|Basketball|Cricket|Baseball|Tennis|Golf|Rugby union|American football|Ice hockey|Volleyball|Formula One|Boxing'],
+  ['Superheroes', 'Superman|Batman|Spider-Man|Wonder Woman|Iron Man|Captain America>Cap. America|Hulk|Thor (Marvel Comics)>Thor|Black Panther (character)>Black Panther|Wolverine (character)>Wolverine|Deadpool|Aquaman'],
+  ['Disney films', 'Frozen (2013 film)>Frozen|The Lion King>Lion King|Moana (2016 film)>Moana|Encanto|Aladdin (1992 Disney film)>Aladdin|The Little Mermaid (1989 film)>Little Mermaid|Beauty and the Beast (1991 film)>Beauty and the Beast|Tangled|Mulan (1998 film)>Mulan|Zootopia|Coco (2017 film)>Coco|Bambi'],
+  ['Sports', 'Association football>Soccer|Basketball|Cricket|Baseball|Tennis|Golf|Rugby union>Rugby|American football>Am. football|Ice hockey|Volleyball|Formula One>F1|Boxing'],
   ['Cryptids', 'Bigfoot|Loch Ness Monster|Chupacabra|Mothman|Yeti|Jersey Devil|Ogopogo|Bunyip|Mokele-mbembe|Jackalope|Flatwoods monster|Skunk ape'],
   ['Fast food chains', "McDonald's|Burger King|KFC|Subway (restaurant)>Subway|Taco Bell|Wendy's|Domino's|Pizza Hut|Chick-fil-A|Five Guys|In-N-Out Burger>In-N-Out|Starbucks"],
   ['Taylor Swift albums', 'Fearless (Taylor Swift album)>Fearless|Speak Now|Red (Taylor Swift album)>Red|1989 (Taylor Swift album)>1989|Reputation (album)>Reputation|Lover (album)>Lover|Folklore (Taylor Swift album)>Folklore|Evermore|Midnights|The Tortured Poets Department>Tortured Poets|Taylor Swift (album)>Taylor Swift|The Life of a Showgirl>Showgirl'],
@@ -44,16 +44,16 @@ const THEMES: readonly (readonly [string, string])[] = [
   ['Mountains', 'Mount Everest>Everest|K2|Kilimanjaro|Matterhorn|Mont Blanc|Denali|Mount Fuji>Fuji|Kangchenjunga|Aconcagua|Mount Elbrus>Elbrus|Mount Olympus>Olympus|Annapurna'],
   ['Pixar films', "Toy Story|A Bug's Life|Monsters, Inc.|Finding Nemo|The Incredibles|Cars (film)>Cars|Ratatouille (film)>Ratatouille|WALL-E|Up (2009 film)>Up|Inside Out (2015 film)>Inside Out|Coco (2017 film)>Coco|Soul (2020 film)>Soul"],
   ['Candy', "M&M's|Skittles|Snickers|Kit Kat|Twix|Reese's Peanut Butter Cups>Reese's|Haribo|Jolly Rancher|Starburst (confectionery)>Starburst|Nerds (candy)>Nerds|Sour Patch Kids|Twizzlers"],
-  ['Cartoon characters', 'Mickey Mouse|SpongeBob SquarePants (character)>SpongeBob|Bugs Bunny|Homer Simpson>Homer|Scooby-Doo (character)>Scooby-Doo|Tom Cat>Tom|Jerry Mouse>Jerry|Snoopy|Garfield (character)>Garfield|Peter Griffin|Pikachu|Shrek (character)>Shrek'],
+  ['Cartoon characters', 'Mickey Mouse|SpongeBob SquarePants (character)>SpongeBob|Bugs Bunny|Homer Simpson>Homer|Scooby-Doo (character)>Scooby-Doo|Tom Cat>Tom (cat)|Jerry Mouse>Jerry (mouse)|Snoopy|Garfield (character)>Garfield|Peter Griffin|Pikachu|Shrek (character)>Shrek'],
   ['Video games', 'Minecraft|Fortnite|Roblox|Tetris|Pac-Man|Among Us|Grand Theft Auto V>GTA V|The Legend of Zelda: Breath of the Wild>Breath of the Wild|Animal Crossing: New Horizons>Animal Crossing|Super Mario Bros.|Pokémon Go|Call of Duty: Warzone>Warzone'],
   ['Car brands', 'Tesla, Inc.>Tesla|Toyota|Ford Motor Company>Ford|BMW|Honda|Mercedes-Benz|Ferrari|Lamborghini|Porsche|Volkswagen|Audi|Chevrolet'],
   ['Big cities', 'Tokyo|New York City>New York|London|Paris|Dubai|Los Angeles|Singapore|Rome|Sydney|Hong Kong|Barcelona|Istanbul'],
-  ['Famous landmarks', 'Eiffel Tower|Statue of Liberty|Great Wall of China|Taj Mahal|Colosseum|Big Ben|Golden Gate Bridge|Machu Picchu|Sydney Opera House|Mount Rushmore|Stonehenge|Burj Khalifa'],
+  ['Famous landmarks', 'Eiffel Tower|Statue of Liberty>Lady Liberty|Great Wall of China>Great Wall|Taj Mahal|Colosseum|Big Ben|Golden Gate Bridge>Golden Gate|Machu Picchu|Sydney Opera House>Opera House|Mount Rushmore>Rushmore|Stonehenge|Burj Khalifa'],
   ['Desserts', 'Cheesecake|Tiramisu|Brownie|Crème brûlée|Apple pie|Churro|Macaron|Baklava|Mochi|Cupcake|Pavlova (dessert)>Pavlova|Doughnut'],
   ['Snacks', "Doritos|Pringles|Cheetos|Lay's|Oreo|Popcorn|Pretzel|Nachos|Goldfish (cracker)>Goldfish|Ritz Crackers|Takis|Funyuns"],
-  ['Sitcoms', 'Friends|The Office (American TV series)>The Office|Seinfeld|How I Met Your Mother|The Big Bang Theory|Brooklyn Nine-Nine|Parks and Recreation|Modern Family|Arrested Development|Community (TV series)>Community|Frasier|The Simpsons'],
-  ['Hit TV shows', 'Stranger Things|Squid Game|Wednesday (TV series)>Wednesday|The Crown (TV series)>The Crown|Bridgerton|The Witcher (TV series)>The Witcher|Breaking Bad|Game of Thrones|The Mandalorian|The Last of Us (TV series)>The Last of Us|Money Heist|Ted Lasso'],
-  ['Pop stars', 'Taylor Swift|Beyoncé|Rihanna|Ariana Grande|Billie Eilish|Dua Lipa|Lady Gaga|Ed Sheeran|Bruno Mars|Harry Styles|Sabrina Carpenter|Olivia Rodrigo'],
+  ['Sitcoms', 'Friends|The Office (American TV series)>The Office|Seinfeld|How I Met Your Mother>HIMYM|The Big Bang Theory>Big Bang|Brooklyn Nine-Nine>Brooklyn 99|Parks and Recreation>Parks & Rec|Modern Family|Arrested Development>Arrested Dev.|Community (TV series)>Community|Frasier|The Simpsons'],
+  ['Hit TV shows', 'Stranger Things|Squid Game|Wednesday (TV series)>Wednesday|The Crown (TV series)>The Crown|Bridgerton|The Witcher (TV series)>The Witcher|Breaking Bad|Game of Thrones>Thrones|The Mandalorian>Mandalorian|The Last of Us (TV series)>The Last of Us|Money Heist|Ted Lasso'],
+  ['Pop stars', 'Taylor Swift>Taylor|Beyoncé|Rihanna|Ariana Grande>Ariana|Billie Eilish>Billie|Dua Lipa|Lady Gaga|Ed Sheeran|Bruno Mars|Harry Styles|Sabrina Carpenter>Sabrina|Olivia Rodrigo>Olivia'],
   ['Theme parks', "Disneyland|Magic Kingdom|Universal Studios Hollywood|Disneyland Paris|Tokyo Disneyland|Cedar Point|Six Flags Magic Mountain|Europa-Park|Legoland|Busch Gardens Tampa Bay|Universal Studios Florida|Knott's Berry Farm"],
   ['Planets and friends', 'Mercury (planet)>Mercury|Venus|Earth|Mars|Jupiter|Saturn|Uranus|Neptune|Pluto|Moon|Sun|Ceres (dwarf planet)>Ceres'],
 ];
@@ -196,6 +196,14 @@ const loadViews = async (article: string): Promise<Map<string, number> | null> =
 };
 
 const key = (y: number, m: number): string => `${y}-${String(m).padStart(2, '0')}`;
+/** How an article is named in a title: no disambiguator, and the everyday name where Wikipedia's differs. */
+const TITLE_NAMES: Record<string, string> = {
+  'Independence Day (United States)': 'Fourth of July',
+  'Black Friday (shopping)': 'Black Friday',
+  'Back-to-school': 'Back to school',
+};
+const nameOf = (a: string): string => TITLE_NAMES[a] ?? a.replace(/\s*\([^)]*\)$/, '');
+
 const slugOf = (s: string): string =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const pageviewsUrl = (articles: readonly string[], from: string, to: string): string =>
@@ -222,7 +230,7 @@ export const wikimediaCandidates = async (): Promise<Candidate[]> => {
       source: 'wikimedia', series: 'wiki-line', entity: a,
       chart: makeLine(
         {
-          ...common, id, unit, title: `${a}: Wikipedia views per month`,
+          ...common, id, unit, title: `${nameOf(a)}: Wikipedia views per month`,
           sourceUrl: pageviewsUrl([a], `${TO - 2}-01`, `${TO}-12`), tags: ['wikipedia', 'season'],
         },
         run.map((r) => r.label), values
@@ -237,7 +245,7 @@ export const wikimediaCandidates = async (): Promise<Candidate[]> => {
       source: 'wikimedia', series: 'wiki-month-bars', entity: a,
       chart: makeBar(
         {
-          ...common, id: `wiki-bar-month-${slugOf(a)}`, unit, title: `${a}: Wikipedia views by month, ${year}`,
+          ...common, id: `wiki-bar-month-${slugOf(a)}`, unit, title: `${nameOf(a)}: Wikipedia views by month, ${year}`,
           sourceUrl: pageviewsUrl([a], `${year}-01`, `${year}-12`), tags: ['wikipedia', 'season'],
         },
         MONTHS, values

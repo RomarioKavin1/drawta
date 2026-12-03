@@ -8,9 +8,7 @@ import * as store from './store';
 /** How long a half-finished post creation blocks another attempt. */
 const CLAIM_SECONDS = 120;
 
-export type DailyPost =
-  | { status: 'created' | 'exists'; day: number; postId: T3 }
-  | { status: 'busy'; day: number };
+export type DailyPost = { status: 'created' | 'exists'; day: number; postId: T3 } | { status: 'busy'; day: number };
 
 /** Yesterday's average and hardest chart, or null when nobody finished. */
 const yesterdayText = async (day: number): Promise<string | null> => {
@@ -78,27 +76,37 @@ export const createOrReplaceDailyPost = async (day: number): Promise<DailyPost> 
 export const createDailyPost = async (day: number): Promise<DailyPost> => {
   const key = store.keys.posted(day);
   const claim = `claim:${crypto.randomUUID()}`;
-  await redis.set(key, claim, { nx: true, expiration: store.expiresIn(CLAIM_SECONDS) });
+  await redis.set(key, claim, {
+    nx: true,
+    expiration: store.expiresIn(CLAIM_SECONDS),
+  });
   const holder = await redis.get(key);
   if (isT3(holder)) return { status: 'exists', day, postId: holder };
   if (holder !== claim) return { status: 'busy', day };
 
-  let postId: T3;
-  try {
-    const post = await reddit.submitCustomPost({
-      title: titleForDay(bank, day),
-      subredditName: context.subredditName,
-      postData: { day, run: RUN },
-    });
-    postId = post.id;
-  } catch (error) {
-    await redis.del(key);
-    throw error;
-  }
+  // If this throws, Reddit may still have made the post (a timeout), so the claim is left to expire
+  // rather than freed at once: a quick retry cannot post the same day twice.
+  const post = await reddit.submitCustomPost({
+    title: titleForDay(bank, day),
+    subredditName: context.subredditName,
+    postData: { day, run: RUN },
+  });
+  const postId: T3 = post.id;
 
   const expiration = store.expiresIn(store.TTL);
-  await redis.set(key, postId, { expiration });
-  await redis.set(store.keys.latest, `${day}:${postId}`, { expiration });
+  try {
+    const before = await store.getLatest();
+    if (before && before.day < day) {
+      await redis.set(store.keys.prevPosted(day), String(before.day), {
+        expiration,
+      });
+    }
+    await redis.set(key, postId, { expiration });
+    await redis.set(store.keys.latest, `${day}:${postId}`, { expiration });
+  } catch (error) {
+    // The post exists: report success so nothing retries and posts the day again.
+    console.error('recording the daily post failed:', error);
+  }
   try {
     await addComment(postId, day);
   } catch (error) {
@@ -117,10 +125,7 @@ export const shareScore = async (
   postId: string | undefined
 ): Promise<boolean> => {
   if (!userId || !postId) return false;
-  const [play, sticky] = await Promise.all([
-    store.getPlay(day, userId),
-    redis.get(store.keys.sticky(postId)),
-  ]);
+  const [play, sticky] = await Promise.all([store.getPlay(day, userId), redis.get(store.keys.sticky(postId))]);
   const total = store.totalOf(play);
   if (total === null || !isT1(sticky)) return false;
 

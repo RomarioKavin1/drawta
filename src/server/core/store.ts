@@ -20,6 +20,8 @@ export const keys = {
   /** A cached snoovatar URL, '' for none. Public data, kept one day. */
   avatar: (username: string) => `avatar:${username}`,
   posted: (day: number) => `r${RUN}:posted:${day}`,
+  /** The day posted just before `day` (normally day - 1; earlier when a daily post was missed). */
+  prevPosted: (day: number) => `r${RUN}:prev:${day}`,
   /** The newest daily post, as "day:postId". */
   latest: `r${RUN}:latest`,
   /** The app's stickied comment on a post. */
@@ -86,13 +88,28 @@ export const parseStreak = (raw: string | undefined): Streak | null => {
   return day !== undefined && count !== undefined ? { day, count } : null;
 };
 
-/** The streak after finishing `day`. Counts a day once and never goes back in time. */
-export const nextStreak = (prev: Streak | null, day: number): Streak => {
+/**
+ * The streak after finishing `day`. Counts a day once and never goes back in time. `before` is the
+ * day posted before this one, so a daily post that never went up does not break anyone's streak.
+ */
+export const nextStreak = (prev: Streak | null, day: number, before = day - 1): Streak => {
   if (prev && prev.day >= day) return prev;
-  return { day, count: prev && prev.day === day - 1 ? prev.count + 1 : 1 };
+  return {
+    day,
+    count: prev && (prev.day === before || prev.day === day - 1) ? prev.count + 1 : 1,
+  };
 };
 
-export const getLatest = async (): Promise<{ day: number; postId: string } | null> => {
+/** The day posted before `day`; day - 1 when nothing was recorded. */
+export const getPrevPosted = async (day: number): Promise<number> => {
+  const raw = Number(await redis.get(keys.prevPosted(day)));
+  return Number.isInteger(raw) && raw >= 0 && raw < day ? raw : day - 1;
+};
+
+export const getLatest = async (): Promise<{
+  day: number;
+  postId: string;
+} | null> => {
   const [day, postId] = ((await redis.get(keys.latest)) ?? '').split(':');
   return day && postId ? { day: Number(day), postId } : null;
 };
@@ -102,7 +119,8 @@ export const getStreak = async (userId: string | undefined, day: number): Promis
   if (!userId) return 0;
   const [raw, latest] = await Promise.all([redis.get(keys.streak(userId)), getLatest()]);
   const streak = parseStreak(raw);
-  return streak && streak.day >= (latest?.day ?? day) - 1 ? streak.count : 0;
+  const before = latest ? await getPrevPosted(latest.day) : day - 1;
+  return streak && streak.day >= before ? streak.count : 0;
 };
 
 // Recent stats
@@ -115,7 +133,10 @@ export const RECENT_DAYS = 30;
  * No answers. The key's TTL is renewed on every finished day, so the best streak is
  * forgotten only after 30 days without one.
  */
-export type Recent = { totals: [day: number, total: number][]; bestStreak: number };
+export type Recent = {
+  totals: [day: number, total: number][];
+  bestStreak: number;
+};
 
 /** Entries older than RECENT_DAYS before `today` are dropped. */
 const inWindow = (day: number, today: number) => day > today - RECENT_DAYS;
@@ -129,13 +150,10 @@ export const parseRecent = (raw: string | undefined): Recent => {
     const totals =
       'totals' in data && Array.isArray(data.totals)
         ? data.totals.flatMap((x: unknown): [number, number][] =>
-            Array.isArray(x) && typeof x[0] === 'number' && typeof x[1] === 'number'
-              ? [[x[0], x[1]]]
-              : []
+            Array.isArray(x) && typeof x[0] === 'number' && typeof x[1] === 'number' ? [[x[0], x[1]]] : []
           )
         : [];
-    const bestStreak =
-      'bestStreak' in data && typeof data.bestStreak === 'number' ? data.bestStreak : 0;
+    const bestStreak = 'bestStreak' in data && typeof data.bestStreak === 'number' ? data.bestStreak : 0;
     return { totals, bestStreak };
   } catch {
     return empty;
@@ -143,13 +161,7 @@ export const parseRecent = (raw: string | undefined): Recent => {
 };
 
 /** Adds a finished day (once) and a streak, and prunes old days. */
-export const addToRecent = (
-  prev: Recent,
-  day: number,
-  total: number,
-  streak: number,
-  today: number
-): Recent => ({
+export const addToRecent = (prev: Recent, day: number, total: number, streak: number, today: number): Recent => ({
   totals: [
     ...prev.totals.filter(([d]) => d !== day && inWindow(d, today)),
     ...(inWindow(day, today) ? [[day, total] as [number, number]] : []),
@@ -169,9 +181,7 @@ export const summarizeRecent = ({ totals, bestStreak }: Recent, today: number): 
 };
 
 export const getRecent = async (userId: string | undefined): Promise<RecentStats | null> =>
-  userId
-    ? summarizeRecent(parseRecent(await redis.get(keys.stats(userId))), dayOf(Date.now()))
-    : null;
+  userId ? summarizeRecent(parseRecent(await redis.get(keys.stats(userId))), dayOf(Date.now())) : null;
 
 // Locking
 
@@ -216,17 +226,11 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
       const lbTtl = total !== null && (await needsTtl(lbKey));
       const streak =
         total !== null && countsForStreak
-          ? nextStreak(parseStreak(await redis.get(streakKey)), day)
+          ? nextStreak(parseStreak(await redis.get(streakKey)), day, await getPrevPosted(day))
           : null;
       const recent =
         total !== null
-          ? addToRecent(
-              parseRecent(await redis.get(statsKey)),
-              day,
-              total,
-              streak?.count ?? 0,
-              dayOf(Date.now())
-            )
+          ? addToRecent(parseRecent(await redis.get(statsKey)), day, total, streak?.count ?? 0, dayOf(Date.now()))
           : null;
 
       await tx.multi();
@@ -239,14 +243,20 @@ export const lockRound = async (input: LockInput): Promise<LockOutcome> => {
         if (username) {
           await tx.zAdd(lbKey, { member: username, score: total });
           if (lbTtl) await tx.expire(lbKey, TTL);
-          await tx.hSet(keys.lbStreak(day), { [username]: String(streak?.count ?? 0) });
+          await tx.hSet(keys.lbStreak(day), {
+            [username]: String(streak?.count ?? 0),
+          });
           if (lbTtl) await tx.expire(keys.lbStreak(day), TTL);
         }
         if (streak) {
-          await tx.set(streakKey, `${streak.day}:${streak.count}`, { expiration: expiresIn(TTL) });
+          await tx.set(streakKey, `${streak.day}:${streak.count}`, {
+            expiration: expiresIn(TTL),
+          });
         }
         if (recent) {
-          await tx.set(statsKey, JSON.stringify(recent), { expiration: expiresIn(TTL) });
+          await tx.set(statsKey, JSON.stringify(recent), {
+            expiration: expiresIn(TTL),
+          });
         }
       }
       stage = 'done';
@@ -323,12 +333,9 @@ export const getRoundAverage = async (day: number, round: ChartKind): Promise<nu
 export type Histogram = Map<number, number>;
 
 export const getHistogram = async (day: number): Promise<Histogram> =>
-  new Map(
-    Object.entries(await redis.hGetAll(keys.hist(day))).map(([k, v]) => [Number(k), Number(v)])
-  );
+  new Map(Object.entries(await redis.hGetAll(keys.hist(day))).map(([k, v]) => [Number(k), Number(v)]));
 
-export const countPlayers = (hist: Histogram): number =>
-  [...hist.values()].reduce((s, n) => s + n, 0);
+export const countPlayers = (hist: Histogram): number => [...hist.values()].reduce((s, n) => s + n, 0);
 
 /** Percent of the other players with a lower total, or null below MIN_PLAYERS. */
 export const beats = (hist: Histogram, total: number): number | null => {
@@ -346,7 +353,13 @@ export const getLeaderboard = async (
 ): Promise<{ rows: LeaderboardRow[]; me: LeaderboardRow | null }> => {
   const key = keys.lb(day);
   const top = await redis.zRange(key, 0, 49, { by: 'rank', reverse: true });
-  const streaks = top.length > 0 ? await redis.hMGet(keys.lbStreak(day), top.map((x) => x.member)) : [];
+  const streaks =
+    top.length > 0
+      ? await redis.hMGet(
+          keys.lbStreak(day),
+          top.map((x) => x.member)
+        )
+      : [];
   const rows = top.map(({ member, score }, i) => ({
     rank: top.findIndex((x) => x.score === score) + 1,
     username: member,

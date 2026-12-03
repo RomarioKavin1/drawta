@@ -1,23 +1,8 @@
-import type {
-  ChartKind,
-  DayResponse,
-  DaySummary,
-  LockResponse,
-  PublicChart,
-  RoundResult,
-} from '../../shared/types';
+import type { ChartKind, DayResponse, DaySummary, LockResponse, PublicChart, RoundResult } from '../../shared/types';
 import { ROUNDS } from '../../shared/types';
 
 export type Phase =
-  | 'loading'
-  | 'error'
-  | 'logged-out'
-  | 'how-to'
-  | 'round'
-  | 'reveal'
-  | 'result'
-  | 'already-played'
-  | 'closed';
+  'loading' | 'error' | 'logged-out' | 'how-to' | 'round' | 'reveal' | 'result' | 'already-played' | 'closed';
 
 export type Game = {
   phase: Phase;
@@ -29,13 +14,16 @@ export type Game = {
   locking: boolean;
   /** Why loading or locking failed. */
   message: string | null;
+  /** The error cannot go away by trying again (the post has ended). */
+  final?: boolean;
   seenHowTo: boolean;
 };
 
 export type Action =
   | { type: 'load' }
   | { type: 'loaded'; day: DayResponse; seenHowTo: boolean }
-  | { type: 'load-failed'; message: string }
+  | { type: 'load-failed'; message: string; final?: boolean }
+  | { type: 'dismiss' }
   | { type: 'continue' }
   | { type: 'lock' }
   | { type: 'locked'; response: LockResponse }
@@ -71,8 +59,7 @@ export const summaryOf = (game: Game): DaySummary =>
     streak: game.day?.streak ?? 0,
   };
 
-const startPhase = (game: Game): Phase =>
-  game.seenHowTo || game.results.length > 0 ? 'round' : 'how-to';
+const startPhase = (game: Game): Phase => (game.seenHowTo || game.results.length > 0 ? 'round' : 'how-to');
 
 const loaded = (day: DayResponse, seenHowTo: boolean): Game => {
   const base: Game = {
@@ -84,7 +71,11 @@ const loaded = (day: DayResponse, seenHowTo: boolean): Game => {
     round: nextRound(day.rounds),
   };
   if (ROUNDS.some((kind) => !chartOf(day, kind))) {
-    return { ...base, phase: 'error', message: 'The charts for this day are not ready yet.' };
+    return {
+      ...base,
+      phase: 'error',
+      message: 'The charts for this day are not ready yet.',
+    };
   }
   if (day.closed) return { ...base, phase: 'closed' };
   if (base.round >= ROUNDS.length) return { ...base, phase: 'already-played' };
@@ -98,13 +89,20 @@ export const reduce = (game: Game, action: Action): Game => {
     case 'loaded':
       return loaded(action.day, action.seenHowTo);
     case 'load-failed':
-      return { ...game, phase: 'error', message: action.message };
+      return {
+        ...game,
+        phase: 'error',
+        message: action.message,
+        final: action.final === true,
+      };
     case 'continue':
       if (game.phase === 'logged-out') return { ...game, phase: startPhase(game) };
       if (game.phase === 'how-to') return { ...game, phase: 'round', seenHowTo: true };
       return game;
     case 'lock':
       return { ...game, locking: true, message: null };
+    case 'dismiss':
+      return game.message ? { ...game, message: null } : game;
     case 'lock-failed':
       return { ...game, locking: false, message: action.message };
     case 'locked': {
@@ -122,7 +120,11 @@ export const reduce = (game: Game, action: Action): Game => {
     case 'next': {
       if (game.phase !== 'reveal') return game;
       const round = nextRound(game.results);
-      return { ...game, round, phase: round >= ROUNDS.length ? 'result' : 'round' };
+      return {
+        ...game,
+        round,
+        phase: round >= ROUNDS.length ? 'result' : 'round',
+      };
     }
   }
 };

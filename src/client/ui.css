@@ -34,22 +34,15 @@
 
   /* Clay light: highlight from the top left, shade bottom right, a soft long drop. */
   --puff:
-    inset 3px 3px 6px rgb(255 255 255 / 0.7),
-    inset -5px -6px 12px rgb(110 55 80 / 0.14),
-    0 12px 24px -10px rgb(120 60 85 / 0.38),
-    0 2px 5px rgb(120 60 85 / 0.1);
+    inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14),
+    0 12px 24px -10px rgb(120 60 85 / 0.38), 0 2px 5px rgb(120 60 85 / 0.1);
   --puff-lift:
-    inset 3px 3px 6px rgb(255 255 255 / 0.7),
-    inset -5px -6px 12px rgb(110 55 80 / 0.14),
-    0 18px 30px -12px rgb(120 60 85 / 0.42),
-    0 3px 7px rgb(120 60 85 / 0.12);
+    inset 3px 3px 6px rgb(255 255 255 / 0.7), inset -5px -6px 12px rgb(110 55 80 / 0.14),
+    0 18px 30px -12px rgb(120 60 85 / 0.42), 0 3px 7px rgb(120 60 85 / 0.12);
   --puff-pressed:
-    inset 4px 5px 10px rgb(110 55 80 / 0.2),
-    inset -2px -2px 6px rgb(255 255 255 / 0.55),
+    inset 4px 5px 10px rgb(110 55 80 / 0.2), inset -2px -2px 6px rgb(255 255 255 / 0.55),
     0 2px 4px rgb(120 60 85 / 0.12);
-  --recess:
-    inset 5px 6px 12px rgb(120 60 85 / 0.13),
-    inset -5px -5px 12px rgb(255 255 255 / 0.85);
+  --recess: inset 5px 6px 12px rgb(120 60 85 / 0.13), inset -5px -5px 12px rgb(255 255 255 / 0.85);
 
   --r-s: 14px;
   --r-m: 22px;
@@ -115,8 +108,18 @@ ol {
   list-style: none;
 }
 :focus-visible {
-  outline: 3px solid var(--crowd);
+  outline: 3px solid var(--ink);
   outline-offset: 3px;
+}
+/* WebKit paints no outline on SVG shapes: chart controls show focus with their own stroke. */
+.draw-area:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.handle:focus-visible {
+  stroke: var(--ink);
+  stroke-width: 4;
 }
 
 /* ---------- Clay pieces: the one material everything is made of ---------- */
@@ -240,7 +243,8 @@ button.icon {
   gap: calc(var(--unit) * 1.25);
 }
 .game[data-phase='result'],
-.game[data-phase='already-played'] {
+.game[data-phase='already-played'],
+.game[data-phase='closed'] {
   height: auto;
   min-height: 100dvh;
 }
@@ -615,6 +619,20 @@ button.icon {
 .pie-chips .num {
   font-weight: 800;
 }
+/* With your guess beside the real share there is less room: let the name wrap rather than cut. */
+@media (max-width: 400px) {
+  .pie-chips li:has(.you) .name {
+    display: -webkit-box;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.12;
+    font-size: 0.8rem;
+  }
+  .pie-chips li:has(.you) {
+    gap: 4px;
+  }
+}
 .pie-chips .you {
   padding: 1px 5px;
   font-size: 0.74rem;
@@ -747,7 +765,6 @@ button.icon {
 .legend tbody tr:nth-child(6n + 6) .key {
   background: var(--bisque);
 }
-
 
 /* ---------- Chart marks ---------- */
 
@@ -1081,7 +1098,7 @@ g > .slice ~ text {
   background: var(--slab);
   box-shadow: var(--puff);
 }
-.answers .chart-box-small {
+.answers .recap .chart-box-small {
   height: clamp(170px, 34dvh, 280px);
 }
 .recap-title {
@@ -1381,7 +1398,8 @@ g > .slice ~ text {
   gap: 8px;
   min-width: 0;
 }
-.who > :last-child {
+.who .uname {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1619,7 +1637,7 @@ g > .slice ~ text {
 /* The shelf: a recessed ledge holding today's three pieces. */
 .fixtures {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   padding: 12px;
   border-radius: var(--r-l);
@@ -1688,7 +1706,7 @@ g > .slice ~ text {
   color: var(--ink);
 }
 .splash-rail button {
-  min-height: 36px;
+  min-height: 40px;
 }
 /* Feed cards are often short: the Play button always stays in view. */
 @media (max-height: 480px) {
@@ -1713,7 +1731,11 @@ g > .slice ~ text {
     padding: 8px 10px 6px;
   }
   .fixture svg {
-    width: 36px;
+    width: 30px;
+  }
+  .fixture {
+    gap: 6px;
+    min-width: 0;
   }
   .wordmark .underline {
     display: none;
@@ -1748,6 +1770,7 @@ g > .slice ~ text {
   *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 1ms !important;
   }
   button:active:not(:disabled) {

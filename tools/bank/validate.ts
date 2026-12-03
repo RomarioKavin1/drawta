@@ -4,7 +4,7 @@ import type { Chart } from '../../src/shared/types';
 export const MAX_LAZY = 0.3;
 export const ALLOWED_TOPICS: readonly string[] = [
   'economy', 'trade', 'farming', 'fishing', 'land', 'population', 'emissions', 'weather', 'wikipedia',
-  'names', 'parks',
+  'names', 'parks', 'food', 'tech',
 ];
 export const ALLOWED_LICENSES: readonly string[] = ['CC BY 4.0', 'CC0 1.0', 'Public domain (US federal)'];
 

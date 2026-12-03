@@ -38,6 +38,15 @@ api.onError((error, c) => {
   return c.json<ErrorResponse>({ status: 'error', message: 'Something went wrong' }, 500);
 });
 
+/** A retired post only shows its splash and its ended state; nothing else answers. */
+api.use('*', async (c, next) => {
+  const path = c.req.path;
+  if (session().retired && !path.endsWith('/splash') && !path.endsWith('/day')) {
+    throw new GameError(409, "This post has ended. Today's charts are in the newest drawta post.");
+  }
+  await next();
+});
+
 api.get('/splash', async (c) => c.json<SplashResponse>(await getSplash(session())));
 
 api.get('/day', async (c) => c.json<DayResponse>(await getDay(session())));
@@ -49,9 +58,7 @@ api.get('/result', async (c) => {
   return c.json<DayResponse>(day);
 });
 
-api.get('/leaderboard', async (c) =>
-  c.json<LeaderboardResponse>(await getLeaderboard(session()))
-);
+api.get('/leaderboard', async (c) => c.json<LeaderboardResponse>(await getLeaderboard(session())));
 
 api.get('/previous', async (c) => c.json<PreviousResponse>(await getPrevious(session())));
 

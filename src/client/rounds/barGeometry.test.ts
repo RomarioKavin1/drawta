@@ -16,10 +16,13 @@ describe('bar layout', () => {
     }
     expect(x).toBeCloseTo(frame.right);
   });
-  it.each([304, 320, 375, 900])('gives every hidden bar at least 40 px at %i px', (width) => {
-    const bands = bandsAt(width);
-    for (const i of hidden) expect(bands[i]?.width).toBeGreaterThanOrEqual(40);
-  });
+  it.each([304, 320, 375, 900])(
+    'gives every hidden bar at least 32 px at %i px (presses reach 20 px either side)',
+    (width) => {
+      const bands = bandsAt(width);
+      for (const i of hidden) expect(bands[i]?.width).toBeGreaterThanOrEqual(32);
+    }
+  );
   it('is equal when there is room', () => {
     expect(new Set(bandsAt(900).map((b) => b.width.toFixed(6))).size).toBe(1);
   });

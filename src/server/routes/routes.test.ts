@@ -1,23 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type {
-  DayResponse,
-  LeaderboardResponse,
-  LockResponse,
-  SplashResponse,
-} from '../../shared/types';
+import type { DayResponse, LeaderboardResponse, LockResponse, SplashResponse } from '../../shared/types';
 import { chartsForDay, dayOf, LAUNCH, RUN, titleForDay } from '../core/day';
 import { fallbackBank } from '../core/fallbackBank';
 import { flairText } from '../core/social';
-import {
-  addToRecent,
-  beats,
-  keys,
-  lockRound,
-  nextStreak,
-  parseRecent,
-  summarizeRecent,
-  TTL,
-} from '../core/store';
+import { addToRecent, beats, keys, lockRound, nextStreak, parseRecent, summarizeRecent, TTL } from '../core/store';
 
 const fake = await vi.hoisted(async () => {
   const { FakeRedis } = await import('../core/fakeRedis');
@@ -32,15 +18,27 @@ const fake = await vi.hoisted(async () => {
     },
     posts: [] as { title: string; postData: unknown }[],
     comments: [] as { id: string; text: string; runAs: string }[],
-    flags: { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false },
+    flags: {
+      postFails: false,
+      commentFails: false,
+      sticky: true,
+      gone: false,
+      lookupFails: false,
+    },
     /** User flair by username, as Reddit would return it. */
     flair: new Map<string, { flairText?: string; flairCssClass?: string }>(),
-    flairSets: [] as { subredditName: string; username: string; text?: string }[],
+    flairSets: [] as {
+      subredditName: string;
+      username: string;
+      text?: string;
+    }[],
     social: { flairFails: false, avatarFails: false, avatarLookups: 0 },
   };
 });
 
-vi.mock('../core/bank', async () => ({ bank: (await import('../core/fallbackBank')).fallbackBank }));
+vi.mock('../core/bank', async () => ({
+  bank: (await import('../core/fallbackBank')).fallbackBank,
+}));
 vi.mock('@devvit/web/server', () => ({
   redis: fake.redis,
   context: fake.context,
@@ -48,7 +46,10 @@ vi.mock('@devvit/web/server', () => ({
     getCurrentUsername: async () => fake.context.username,
     getPostById: async () => {
       if (fake.flags.lookupFails) throw new Error('reddit down');
-      return { removed: fake.flags.gone, removedByCategory: fake.flags.gone ? 'moderator' : undefined };
+      return {
+        removed: fake.flags.gone,
+        removedByCategory: fake.flags.gone ? 'moderator' : undefined,
+      };
     },
     submitCustomPost: async (o: { title: string; postData: unknown }) => {
       if (fake.flags.postFails) throw new Error('reddit down');
@@ -73,7 +74,11 @@ vi.mock('@devvit/web/server', () => ({
     submitComment: async (o: { id: string; text: string; runAs: string }) => {
       if (fake.flags.commentFails) throw new Error('reddit down');
       fake.comments.push(o);
-      const comment = { id: `t1_c${fake.comments.length}`, stickied: false, distinguish: async () => {} };
+      const comment = {
+        id: `t1_c${fake.comments.length}`,
+        stickied: false,
+        distinguish: async () => {},
+      };
       comment.distinguish = async () => {
         comment.stickied = fake.flags.sticky;
       };
@@ -92,11 +97,9 @@ const truth = (round: string): number[] => {
   const c = charts.find((x) => x.chart.kind === round);
   return c ? c.hidden.map((i) => c.chart.values[i] ?? 0) : [];
 };
-const post = (path: string, body: unknown = {}) =>
-  api.request(path, { method: 'POST', body: JSON.stringify(body) });
+const post = (path: string, body: unknown = {}) => api.request(path, { method: 'POST', body: JSON.stringify(body) });
 const lock = (round: string, answer = truth(round)) => post('/lock', { round, answer });
-const lockBody = async (round: string, answer?: number[]): Promise<LockResponse> =>
-  (await lock(round, answer)).json();
+const lockBody = async (round: string, answer?: number[]): Promise<LockResponse> => (await lock(round, answer)).json();
 const getDay = async (): Promise<DayResponse> => (await api.request('/day')).json();
 const playAll = async (answer?: (round: string) => number[]) => {
   let last: LockResponse | undefined;
@@ -112,7 +115,9 @@ const onPost = (day: number, postId: string) => {
   fake.context.postId = postId;
 };
 const setLatest = (day: number, postId: string) =>
-  fake.redis.set(keys.latest, `${day}:${postId}`, { expiration: new Date(Date.now() + 1e6) });
+  fake.redis.set(keys.latest, `${day}:${postId}`, {
+    expiration: new Date(Date.now() + 1e6),
+  });
 const expectTtls = () => {
   expect(fake.redis.allKeys().length).toBeGreaterThan(0);
   for (const key of fake.redis.allKeys()) {
@@ -131,8 +136,18 @@ beforeEach(() => {
   fake.comments.length = 0;
   fake.flair.clear();
   fake.flairSets.length = 0;
-  Object.assign(fake.social, { flairFails: false, avatarFails: false, avatarLookups: 0 });
-  Object.assign(fake.flags, { postFails: false, commentFails: false, sticky: true, gone: false, lookupFails: false });
+  Object.assign(fake.social, {
+    flairFails: false,
+    avatarFails: false,
+    avatarLookups: 0,
+  });
+  Object.assign(fake.flags, {
+    postFails: false,
+    commentFails: false,
+    sticky: true,
+    gone: false,
+    lookupFails: false,
+  });
   as('t2_a', 'alice');
   onPost(5, 't3_p5');
 });
@@ -156,7 +171,12 @@ describe('playing', () => {
 
   it('scores the real answer 100 and returns a summary', async () => {
     const last = await playAll();
-    expect(last?.summary).toEqual({ total: 100, beats: null, players: 1, streak: 0 });
+    expect(last?.summary).toEqual({
+      total: 100,
+      beats: null,
+      players: 1,
+      streak: 0,
+    });
     const result: DayResponse = await (await api.request('/result')).json();
     expect(result.summary?.total).toBe(100);
     expect(result.players).toBe(1);
@@ -183,7 +203,9 @@ describe('playing', () => {
     const watch = fake.redis.watch.bind(fake.redis);
     const spy = vi.spyOn(fake.redis, 'watch').mockImplementationOnce(async (...names) => {
       const tx = await watch(...names);
-      await fake.redis.set(keys.streak('t2_a'), '3:1', { expiration: new Date(Date.now() + 1e6) });
+      await fake.redis.set(keys.streak('t2_a'), '3:1', {
+        expiration: new Date(Date.now() + 1e6),
+      });
       return tx;
     });
     expect((await lock('line')).status).toBe(200);
@@ -206,11 +228,11 @@ describe('playing', () => {
     expect(fake.redis.allKeys()).toEqual([]);
   });
 
-  it('lets logged-out users play and stores nothing', async () => {
+  it('asks logged-out users to log in and never sends them answers', async () => {
     as(undefined, undefined);
-    const body = await lockBody('bar');
-    expect(body.result.score).toBe(30);
-    expect(body.summary).toBeNull();
+    const res = await lock('bar');
+    expect(res.status).toBe(409);
+    expect(JSON.stringify(await res.json())).not.toContain('truth');
     expect((await getDay()).loggedIn).toBe(false);
     expect((await post('/share')).status).toBe(200);
     expect(fake.redis.allKeys()).toEqual([]);
@@ -226,7 +248,10 @@ describe('crowd, percentile and leaderboard', () => {
   it('stays null below 10 players and appears at 10', async () => {
     for (let i = 1; i <= 10; i++) {
       as(`t2_${i}`, `user${i}`);
-      const body = await lockBody('line', truth('line').map(() => i * 10));
+      const body = await lockBody(
+        'line',
+        truth('line').map(() => i * 10)
+      );
       if (i < 10) expect(body.result.crowd).toBeNull();
       else {
         expect(body.result.crowd?.players).toBe(10);
@@ -245,7 +270,15 @@ describe('crowd, percentile and leaderboard', () => {
     expect(beats(hist, 50)).toBe(44);
     expect(beats(hist, 90)).toBe(77);
     expect(beats(new Map([[50, 9]]), 50)).toBeNull();
-    expect(beats(new Map([[50, 9], [90, 1]]), 90)).toBe(100);
+    expect(
+      beats(
+        new Map([
+          [50, 9],
+          [90, 1],
+        ]),
+        90
+      )
+    ).toBe(100);
   });
 
   it('ranks players, sharing a rank on ties', async () => {
@@ -259,7 +292,7 @@ describe('crowd, percentile and leaderboard', () => {
     expect(lb.me).toMatchObject({ rank: 3, username: 'carol' });
   });
 
-  it('shows each player\'s streak in the league table', async () => {
+  it("shows each player's streak in the league table", async () => {
     await setLatest(5, 't3_p5');
     await playAll();
     const lb: LeaderboardResponse = await (await api.request('/leaderboard')).json();
@@ -274,7 +307,13 @@ describe('crowd, percentile and leaderboard', () => {
     await fake.redis.zAdd(keys.lb(5), { member: 'alice', score: 12 });
     const lb: LeaderboardResponse = await (await api.request('/leaderboard')).json();
     expect(lb.rows).toHaveLength(50);
-    expect(lb.me).toEqual({ rank: 52, username: 'alice', score: 12, streak: 0, avatarUrl: null });
+    expect(lb.me).toEqual({
+      rank: 52,
+      username: 'alice',
+      score: 12,
+      streak: 0,
+      avatarUrl: null,
+    });
   });
 });
 
@@ -285,13 +324,24 @@ describe('previous days', () => {
     await fake.redis.set(keys.posted(3), 'claim:x');
     onPost(4, 't3_p4');
     for (const r of chartsForDay(fallbackBank, 4)) {
-      await lock(r.chart.kind, r.hidden.map((i) => r.chart.values[i] ?? 0));
+      await lock(
+        r.chart.kind,
+        r.hidden.map((i) => r.chart.values[i] ?? 0)
+      );
     }
     onPost(5, 't3_p5');
     expect(await (await api.request('/previous')).json()).toEqual({
       days: [
-        { day: 4, url: 'https://www.reddit.com/r/test/comments/p4', score: 100 },
-        { day: 2, url: 'https://www.reddit.com/r/test/comments/p2', score: null },
+        {
+          day: 4,
+          url: 'https://www.reddit.com/r/test/comments/p4',
+          score: 100,
+        },
+        {
+          day: 2,
+          url: 'https://www.reddit.com/r/test/comments/p2',
+          score: null,
+        },
       ],
     });
   });
@@ -315,7 +365,10 @@ describe('streak', () => {
 
     onPost(4, 't3_p4');
     for (const r of chartsForDay(fallbackBank, 4)) {
-      await lock(r.chart.kind, r.hidden.map((i) => r.chart.values[i] ?? 0));
+      await lock(
+        r.chart.kind,
+        r.hidden.map((i) => r.chart.values[i] ?? 0)
+      );
     }
     expect(await fake.redis.get(keys.streak('t2_a'))).toBe('5:1');
   });
@@ -378,8 +431,12 @@ describe('daily post', () => {
   it('returns 200 on failure and can be retried', async () => {
     fake.flags.postFails = true;
     expect((await run()).status).toBe(200);
-    expect(fake.redis.allKeys()).toEqual([]);
+    // The claim is kept until it expires, in case Reddit made the post before failing.
+    expect(fake.redis.allKeys()).toEqual([keys.posted(dayOf(Date.now()))]);
     fake.flags.postFails = false;
+    await run();
+    expect(fake.posts).toHaveLength(0);
+    await fake.redis.del(keys.posted(dayOf(Date.now())));
     await run();
     expect(fake.posts).toHaveLength(1);
   });
@@ -492,9 +549,7 @@ describe('expiry', () => {
 describe('splash', () => {
   it("names today's charts by kind and title, and nothing hidden", async () => {
     const splash: SplashResponse = await (await api.request('/splash')).json();
-    expect(splash.charts).toEqual(
-      charts.map(({ chart }) => ({ kind: chart.kind, title: chart.title }))
-    );
+    expect(splash.charts).toEqual(charts.map(({ chart }) => ({ kind: chart.kind, title: chart.title })));
     const text = JSON.stringify(splash.charts);
     for (const r of ['line', 'bar', 'pie']) {
       for (const v of truth(r)) expect(text).not.toContain(`${v}`);
@@ -507,14 +562,21 @@ describe('streak flair', () => {
     onPost(day, `t3_p${day}`);
     await setLatest(day, `t3_p${day}`);
     for (const r of chartsForDay(fallbackBank, day)) {
-      await lock(r.chart.kind, r.hidden.map((i) => r.chart.values[i] ?? 0));
+      await lock(
+        r.chart.kind,
+        r.hidden.map((i) => r.chart.values[i] ?? 0)
+      );
     }
   };
 
   it('sets the streak as flair when a current day is finished', async () => {
     await finishDay(5);
     expect(fake.flairSets).toEqual([
-      { subredditName: 'test', username: 'alice', text: 'drawta streak: 1 day' },
+      {
+        subredditName: 'test',
+        username: 'alice',
+        text: 'drawta streak: 1 day',
+      },
     ]);
     await finishDay(6);
     expect(fake.flairSets.at(-1)?.text).toBe('drawta streak: 2 days');
@@ -557,8 +619,7 @@ describe('streak flair', () => {
 });
 
 describe('snoovatars', () => {
-  const board = async (): Promise<LeaderboardResponse> =>
-    (await api.request('/leaderboard')).json();
+  const board = async (): Promise<LeaderboardResponse> => (await api.request('/leaderboard')).json();
 
   it('looks up the top 10 only, caches them a day and marks missing ones null', async () => {
     for (let i = 0; i < 12; i++) {
@@ -600,7 +661,12 @@ describe('recent stats', () => {
     expect((await getDay()).recent).toBeNull();
     as('t2_a', 'alice');
     await lock('line');
-    expect((await getDay()).recent).toEqual({ days: 0, best: null, average: null, bestStreak: 0 });
+    expect((await getDay()).recent).toEqual({
+      days: 0,
+      best: null,
+      average: null,
+      bestStreak: 0,
+    });
   });
 
   it('closes a day once a later day is posted: answers only, no playing', async () => {
@@ -630,16 +696,50 @@ describe('recent stats', () => {
     fake.context.postData = { day: 1 };
     expect((await api.request('/day')).status).toBe(409);
     expect((await lock('line')).status).toBe(409);
+    expect((await post('/share')).status).toBe(409);
+    expect((await api.request('/leaderboard')).status).toBe(409);
+    expect((await api.request('/previous')).status).toBe(409);
     const splash: SplashResponse = await (await api.request('/splash')).json();
     expect(splash.retired).toBe(true);
     expect(splash.charts).toEqual([]);
+  });
+
+  it('keeps streaks going when a daily post never went up', async () => {
+    const finish = async (day: number) => {
+      let last: LockResponse | undefined;
+      for (const r of chartsForDay(fallbackBank, day))
+        last = await lockBody(
+          r.chart.kind,
+          r.hidden.map(() => 1)
+        );
+      return last;
+    };
+    await setLatest(4, 't3_p4');
+    onPost(4, 't3_p4');
+    await finish(4);
+    // Day 5's post failed; day 6 is posted next.
+    await fake.redis.set(keys.prevPosted(6), '4', {
+      expiration: new Date(Date.now() + 1e6),
+    });
+    await setLatest(6, 't3_p6');
+    onPost(6, 't3_p6');
+    expect((await getDay()).streak).toBe(1);
+    const last = await finish(6);
+    expect(last?.summary?.streak).toBe(2);
   });
 
   it('counts finished days, best and average total and the best streak', async () => {
     await setLatest(4, 't3_p4');
     onPost(4, 't3_p4');
     for (const r of chartsForDay(fallbackBank, 4)) {
-      expect((await lock(r.chart.kind, r.hidden.map(() => 1))).status).toBe(200);
+      expect(
+        (
+          await lock(
+            r.chart.kind,
+            r.hidden.map(() => 1)
+          )
+        ).status
+      ).toBe(200);
     }
     const day4 = (await getDay()).summary?.total ?? 0;
     await setLatest(5, 't3_p5');
@@ -659,8 +759,18 @@ describe('recent stats', () => {
     r = addToRecent(r, 1, 50, 4, 10);
     r = addToRecent(r, 9, 80, 2, 10);
     r = addToRecent(r, 9, 70, 0, 10);
-    expect(summarizeRecent(r, 10)).toEqual({ days: 2, best: 70, average: 60, bestStreak: 4 });
-    expect(summarizeRecent(r, 31)).toEqual({ days: 1, best: 70, average: 70, bestStreak: 4 });
+    expect(summarizeRecent(r, 10)).toEqual({
+      days: 2,
+      best: 70,
+      average: 60,
+      bestStreak: 4,
+    });
+    expect(summarizeRecent(r, 31)).toEqual({
+      days: 1,
+      best: 70,
+      average: 70,
+      bestStreak: 4,
+    });
     r = addToRecent(r, 40, 90, 1, 40);
     expect(r.totals).toEqual([[40, 90]]);
     expect(parseRecent('{bad')).toEqual({ totals: [], bestStreak: 0 });

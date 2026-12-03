@@ -1,5 +1,5 @@
 /** Rebuilds src/server/bank/*.json and LICENCES.md from cached source data. Fetches only what is not cached. */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Chart, ChartKind } from '../../src/shared/types';
@@ -13,13 +13,14 @@ import { duplicateIds, prune, validate } from './validate';
 import { wikimediaCandidates } from './wikimedia';
 import { checkLicense, worldBankCandidates } from './worldbank';
 import { niche } from './fun';
-import { PINNED as PINS } from '../../src/server/core/pins';
+import { surveyCandidates } from './surveys';
+import { PINNED as PINS, POSTED_THROUGH } from '../../src/server/core/pins';
 
 /** Charts that posted days are pinned to: always kept, whatever the caps say. */
 const PINNED = new Set(Object.values(PINS).flat());
 
 export type Candidate = {
-  source: 'worldbank' | 'noaa' | 'wikimedia' | 'ssa' | 'nps';
+  source: 'worldbank' | 'noaa' | 'wikimedia' | 'ssa' | 'nps' | 'surveys';
   /** Charts of one series look alike, so each series is capped. */
   series: string;
   /** Country, city, group or article. */
@@ -86,6 +87,7 @@ const main = async (): Promise<void> => {
     ...(await wikimediaCandidates()),
     ...(await npsCandidates()),
     ...(await ssaCandidates()),
+    ...(await surveyCandidates()),
   ];
 
   const rejected = new Map<string, number>();
@@ -98,7 +100,10 @@ const main = async (): Promise<void> => {
   // Take one chart from each series in turn, so no series eats the per-country allowance.
   const queues = new Map<string, Candidate[]>();
   for (const c of candidates) queues.set(c.series, [...(queues.get(c.series) ?? []), c]);
-  const order = [...queues.entries()].map(([series, q]) => ({ series, q: shuffled(q, series) }));
+  const order = [...queues.entries()].map(([series, q]) => ({
+    series,
+    q: shuffled(q, series),
+  }));
   for (let i = 0; order.some(({ q }) => i < q.length); i++) {
     for (const { series, q } of order) {
       const cand = q[i];
@@ -140,6 +145,19 @@ const main = async (): Promise<void> => {
       tally(perEntity, entityKey);
       tally(bySource, `${kind}: ${cand.source}`);
       bank[kind].push(chart);
+    }
+  }
+
+  // Posted days keep exactly the charts players saw, even if the source data or code changed since.
+  const frozen = new Set(
+    Object.entries(PINS)
+      .filter(([d]) => Number(d) <= POSTED_THROUGH)
+      .flatMap(([, ids]) => ids)
+  );
+  for (const kind of ['line', 'bar', 'pie'] as const) {
+    const before: Chart[] = JSON.parse(readFileSync(join(OUT, `${kind}.json`), 'utf8'));
+    for (const old of before.filter((c) => frozen.has(c.id))) {
+      bank[kind] = [...bank[kind].filter((c) => c.id !== old.id), old];
     }
   }
 

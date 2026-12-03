@@ -8,8 +8,7 @@ export const ChartHeader = ({ chart, source }: { chart: PublicChart; source?: bo
   <header className="chart-header">
     <h2 className="plate title-plate">{chart.title}</h2>
     <p>
-      {chart.unit}{' '}
-      {/* Held in place before firing so the row, and the slab under it, never change height. */}
+      {chart.unit} {/* Held in place before firing so the row, and the slab under it, never change height. */}
       <span className={source ? 'source' : 'source unrevealed'} aria-hidden={!source}>
         {chart.source}
       </span>
@@ -27,7 +26,7 @@ export const ChartBox = ({
 }: {
   small?: boolean;
   /** A tap anywhere on the slab, e.g. to finish the pour early. */
-  onTap?: () => void;
+  onTap?: (() => void) | undefined;
   label?: string;
   /** True while the round is in the kiln: the slab glows, then cools. */
   kiln?: boolean;

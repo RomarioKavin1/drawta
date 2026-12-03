@@ -147,3 +147,16 @@ b10af862de8b3bb8d315b2e11d1a334813b3ed8d: https://huggingface.co/datasets/nkrish
 (its README: the data comes from SSA names.zip and the compilation is CC0 1.0). Counts were spot-checked against the
 CC0 babynames R package (https://github.com/hadley/babynames). Only counts are used. Charts link to
 https://www.ssa.gov/oact/babynames/.
+
+## FiveThirtyEight data: kept
+
+"Unless otherwise noted, our data sets are available under the Creative Commons Attribution 4.0 International License"
+(https://github.com/fivethirtyeight/data/blob/master/README.md; https://creativecommons.org/licenses/by/4.0/).
+Used: thanksgiving-2015 (SurveyMonkey poll), steak-survey and candy-power-ranking. Only answer counts and win
+rates are used, credited to FiveThirtyEight on every chart.
+
+## Our World in Data: kept
+
+"All visualizations, data, and code produced by Our World in Data are completely open access under the Creative
+Commons BY license" (https://ourworldindata.org/faqs#can-i-use-or-reproduce-your-data). The two series used come
+from the World Bank / ITU (internet users) and FAO (meat supply), both CC BY 4.0. Credited on every chart.

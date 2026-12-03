@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react';
 import { ROUNDS } from '../../shared/types';
-import { api, messageOf } from './api';
+import { ApiError, api, messageOf } from './api';
 import { initialGame, reduce } from './gameState';
 
 const HOW_TO_KEY = 'drawta:how-to';
@@ -30,7 +30,11 @@ export const useGame = () => {
       const day = await api.day();
       dispatch({ type: 'loaded', day, seenHowTo: readSeenHowTo() });
     } catch (err) {
-      dispatch({ type: 'load-failed', message: messageOf(err) });
+      dispatch({
+        type: 'load-failed',
+        message: messageOf(err),
+        final: err instanceof ApiError && err.status === 409,
+      });
     }
   }, []);
 
@@ -56,13 +60,32 @@ export const useGame = () => {
       busy.current = true;
       dispatch({ type: 'lock' });
       try {
-        dispatch({ type: 'locked', response: await api.lock({ round: kind, answer }) });
+        dispatch({
+          type: 'locked',
+          response: await api.lock({ round: kind, answer }),
+        });
       } catch (err) {
         // The lock may have been saved although its answer got lost, or been made in another tab.
-        const fresh = day?.loggedIn ? await api.day().catch(() => null) : null;
-        const saved = fresh?.rounds.find((r) => r.round === kind);
-        if (fresh && saved) {
-          dispatch({ type: 'locked', response: { result: saved, summary: fresh.summary } });
+        // A refusal (the day closed, or the rounds got out of step) is settled by showing the day as it now is.
+        const refused = err instanceof ApiError && err.status === 409;
+        const fresh = day?.loggedIn || refused ? await api.day().catch((e: unknown) => e) : null;
+        if (fresh instanceof ApiError && fresh.status === 409) {
+          dispatch({
+            type: 'load-failed',
+            message: messageOf(fresh),
+            final: true,
+          });
+          return;
+        }
+        const now = fresh && !(fresh instanceof Error) ? (fresh as Awaited<ReturnType<typeof api.day>>) : null;
+        const saved = now?.rounds.find((r) => r.round === kind);
+        if (now && saved) {
+          dispatch({
+            type: 'locked',
+            response: { result: saved, summary: now.summary },
+          });
+        } else if (now && refused) {
+          dispatch({ type: 'loaded', day: now, seenHowTo: true });
         } else {
           dispatch({ type: 'lock-failed', message: messageOf(err) });
         }
@@ -74,6 +97,7 @@ export const useGame = () => {
   );
 
   const next = useCallback((): void => dispatch({ type: 'next' }), []);
+  const dismiss = useCallback((): void => dispatch({ type: 'dismiss' }), []);
 
-  return { game, retry, proceed, lock, next };
+  return { game, retry, proceed, lock, next, dismiss };
 };

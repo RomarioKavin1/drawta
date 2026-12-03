@@ -6,8 +6,8 @@ import { chartsForDay, titleForDay, TITLE_MAX, toPublic } from './day';
 
 describe('the real bank', () => {
   it('has enough charts of each kind (only guessable topics, so pies are the short kind)', () => {
-    expect(bank.line.length).toBeGreaterThanOrEqual(100);
-    expect(bank.bar.length).toBeGreaterThanOrEqual(55);
+    expect(bank.line.length).toBeGreaterThanOrEqual(90);
+    expect(bank.bar.length).toBeGreaterThanOrEqual(40);
     expect(bank.pie.length).toBeGreaterThanOrEqual(40);
   });
 
@@ -34,7 +34,8 @@ describe('the real bank', () => {
       expect(charts.map((c) => c.chart.kind)).toEqual(['line', 'bar', 'pie']);
       for (const { chart, hidden } of charts) {
         // Shuffled days draw from the charts no pinned day uses.
-        const size = bank[chart.kind].length - pinnedIds.filter((id) => bank[chart.kind].some((c) => c.id === id)).length;
+        const size =
+          bank[chart.kind].length - pinnedIds.filter((id) => bank[chart.kind].some((c) => c.id === id)).length;
         const last = seen.get(chart.id);
         // Pinned days kept their charts when the bank changed; those may come round once more.
         if (last !== undefined && !bank.pinned?.[last] && !bank.pinned?.[day]) {

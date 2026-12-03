@@ -49,7 +49,7 @@ export const Leaderboard = () => {
                     ) : (
                       <span className="no-avatar" aria-hidden="true" />
                     )}
-                    <span>{r.username}</span>
+                    <span className="uname">{r.username}</span>
                     {(r.streak ?? 0) >= 2 && (
                       <span className="streak-badge" aria-label={`${r.streak}-day streak`}>
                         {r.streak}

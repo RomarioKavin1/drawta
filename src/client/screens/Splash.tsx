@@ -38,7 +38,14 @@ const PuffDefs = () => (
 /** A clay axis frame: rounded plum L with a light top edge. */
 const Axes = ({ ticks = false }: { ticks?: boolean }) => (
   <g filter="url(#clay-shadow)">
-    <path d="M7 5 V43 H57" stroke="url(#g-plum)" strokeWidth="3.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d="M7 5 V43 H57"
+      stroke="url(#g-plum)"
+      strokeWidth="3.6"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
     {ticks &&
       [13, 21, 29, 37].map((y) => (
         <path key={y} d={`M7 ${y} H10.5`} stroke="#4a3045" strokeWidth="2" strokeLinecap="round" />
@@ -80,13 +87,37 @@ const FIXTURES = [
     art: (
       <>
         <Axes ticks />
-        <path d="M14 34 L24 21 L34 27 L44 13" stroke="url(#g-coral)" strokeWidth="3.4" fill="none" strokeLinecap="round" strokeLinejoin="round" filter="url(#clay-shadow)" />
-        <path d="M44 13 L53 18" stroke="#694a60" strokeOpacity="0.55" strokeWidth="2.4" strokeLinecap="round" strokeDasharray="0.01 4.4" />
+        <path
+          d="M14 34 L24 21 L34 27 L44 13"
+          stroke="url(#g-coral)"
+          strokeWidth="3.4"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          filter="url(#clay-shadow)"
+        />
+        <path
+          d="M44 13 L53 18"
+          stroke="#694a60"
+          strokeOpacity="0.55"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeDasharray="0.01 4.4"
+        />
         <Bead x={14} y={34} />
         <Bead x={24} y={21} />
         <Bead x={34} y={27} />
         <Bead x={44} y={13} />
-        <circle cx="53" cy="18" r="3.2" fill="rgb(255 255 255 / 0.6)" stroke="#694a60" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="1.6 1.4" />
+        <circle
+          cx="53"
+          cy="18"
+          r="3.2"
+          fill="rgb(255 255 255 / 0.6)"
+          stroke="#694a60"
+          strokeOpacity="0.5"
+          strokeWidth="1"
+          strokeDasharray="1.6 1.4"
+        />
       </>
     ),
   },
@@ -98,7 +129,18 @@ const FIXTURES = [
         <ClayBar x={13} h={20} glaze="rose" />
         <ClayBar x={24} h={32} glaze="coral" />
         <ClayBar x={35} h={26} glaze="butter" />
-        <rect x="46" y="24" width="8.5" height="17" rx="2.6" fill="rgb(255 255 255 / 0.5)" stroke="#694a60" strokeOpacity="0.5" strokeWidth="1" strokeDasharray="2 1.6" />
+        <rect
+          x="46"
+          y="24"
+          width="8.5"
+          height="17"
+          rx="2.6"
+          fill="rgb(255 255 255 / 0.5)"
+          stroke="#694a60"
+          strokeOpacity="0.5"
+          strokeWidth="1"
+          strokeDasharray="2 1.6"
+        />
       </>
     ),
   },
@@ -112,7 +154,14 @@ const FIXTURES = [
           <path d={slice(300, 360, 19, 4.5)} fill="url(#r-mint)" />
         </g>
         {/* rim shine and the seam where the slices meet */}
-        <path d={`M${30 + 15.5 * Math.cos((-160 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-160 * Math.PI) / 180)} A15.5 15.5 0 0 1 ${30 + 15.5 * Math.cos((-95 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-95 * Math.PI) / 180)}`} stroke="#fff" strokeOpacity="0.55" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+        <path
+          d={`M${30 + 15.5 * Math.cos((-160 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-160 * Math.PI) / 180)} A15.5 15.5 0 0 1 ${30 + 15.5 * Math.cos((-95 * Math.PI) / 180)} ${25 + 15.5 * Math.sin((-95 * Math.PI) / 180)}`}
+          stroke="#fff"
+          strokeOpacity="0.55"
+          strokeWidth="1.6"
+          fill="none"
+          strokeLinecap="round"
+        />
         <path d={slice(225, 300, 19)} fill="none" stroke="#fff" strokeOpacity="0.5" strokeWidth="0.8" />
         <circle cx="30" cy="25" r="2.4" fill="url(#r-plum)" />
       </>
@@ -140,7 +189,7 @@ export const Splash = () => {
             <Wordmark />
           </h1>
         </header>
-        <p className="tagline">This post has ended. Today's charts are in the newest drawta post.</p>
+        <p className="tagline ended">This post has ended. Today's charts are in the newest drawta post.</p>
       </main>
     );
   }
@@ -182,7 +231,7 @@ export const Splash = () => {
       </ul>
       {data?.charts[0] && !data.played && !data.closed && <p className="hook">Today: {data.charts[0].title}</p>}
       <button type="button" className="primary play" onClick={(e) => requestExpandedMode(e.nativeEvent, 'game')}>
-        {data?.closed ? 'See the answers' : data?.played ? 'See your shelf' : 'Shape today\'s charts'}
+        {data?.closed ? 'See the answers' : data?.played ? 'See your shelf' : "Shape today's charts"}
       </button>
       {state.status === 'error' ? (
         <p className="splash-rail">

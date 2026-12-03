@@ -17,7 +17,11 @@ import { ErrorState, LoadingState, LoggedOutState } from './States';
 
 type Open = 'how-to' | 'about' | 'leaderboard' | 'previous' | null;
 
-const NAMES: Record<ChartKind, string> = { line: 'Line', bar: 'Bars', pie: 'Pie' };
+const NAMES: Record<ChartKind, string> = {
+  line: 'Line',
+  bar: 'Bars',
+  pie: 'Pie',
+};
 
 const close = (event: MouseEvent): void => {
   try {
@@ -28,7 +32,7 @@ const close = (event: MouseEvent): void => {
 };
 
 export const Game = () => {
-  const { game, retry, proceed, lock, next } = useGame();
+  const { game, retry, proceed, lock, next, dismiss } = useGame();
   const [open, setOpen] = useState<Open>(null);
   const { phase, day, round } = game;
   const kind = ROUNDS[round];
@@ -37,8 +41,8 @@ export const Game = () => {
   const inRound = phase === 'round' || phase === 'reveal';
 
   const screen = () => {
-    if (phase === 'error') return <ErrorState message={game.message ?? ''} onRetry={retry} />;
-    if (phase === 'logged-out') return <LoggedOutState onPlay={proceed} />;
+    if (phase === 'error') return <ErrorState message={game.message ?? ''} onRetry={game.final ? undefined : retry} />;
+    if (phase === 'logged-out') return <LoggedOutState />;
     if (phase === 'how-to') return <HowTo onStart={proceed} />;
     if (phase === 'round' && chart) {
       return (
@@ -48,6 +52,7 @@ export const Game = () => {
           locking={game.locking}
           message={game.message}
           onLock={(answer) => void lock(answer)}
+          onChange={dismiss}
         />
       );
     }

@@ -1,5 +1,5 @@
 import { showLoginPrompt } from '@devvit/web/client';
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { ROUNDS, type ChartKind, type DayResponse, type DaySummary, type RoundResult } from '../../shared/types';
 import { chartOf } from '../lib/gameState';
 import { settle, useMorph } from '../lib/useTween';
@@ -18,7 +18,11 @@ type ResultProps = {
   onPrevious: () => void;
 };
 
-const NAMES: Record<ChartKind, string> = { line: 'Line', bar: 'Bars', pie: 'Pie' };
+const NAMES: Record<ChartKind, string> = {
+  line: 'Line',
+  bar: 'Bars',
+  pie: 'Pie',
+};
 
 /** Time until the next daily post at 12:00 UTC. */
 const untilNext = (now: number): string => {
@@ -38,21 +42,39 @@ const useClock = (): number => {
   return now;
 };
 
-const GLAZE: Record<ChartKind, string> = { line: 'var(--celadon)', bar: 'var(--sky)', pie: 'var(--lilac)' };
+const GLAZE: Record<ChartKind, string> = {
+  line: 'var(--celadon)',
+  bar: 'var(--sky)',
+  pie: 'var(--lilac)',
+};
 
 type View = 'real' | 'yours';
 
-/** One fired piece, seen again: one answer at a time, hold the eye to lay the other one over it. */
+/** One fired piece, seen again: one answer at a time; tap the eye to lay the other over it, or hold it for a peek. */
 const Recap = ({ day, result }: { day: DayResponse; result: RoundResult }) => {
   const [view, setView] = useState<View>('real');
   const [peek, setPeek] = useState(false);
+  const press = useRef<{ at: number; was: boolean } | null>(null);
   const chart = chartOf(day, result.round);
   const morphed = useMorph(view === 'real' ? result.truth : result.answer, 700);
   if (!chart) return null;
   const shown = settle(result.round, morphed, chart.yMin, chart.yMax);
   const target = view === 'real' ? result.truth : result.answer;
   const other = target === result.truth ? result.answer : result.truth;
-  const hold = (on: boolean) => () => setPeek(on);
+  // A quick tap toggles the overlay (screen readers and switches only ever tap); a long press peeks and lets go.
+  const down = (): void => {
+    press.current = { at: Date.now(), was: peek };
+    setPeek(true);
+  };
+  const up = (): void => {
+    const p = press.current;
+    press.current = null;
+    if (p) setPeek(Date.now() - p.at < 300 ? !p.was : false);
+  };
+  const leave = (): void => {
+    if (press.current && Date.now() - press.current.at >= 300) setPeek(false);
+    press.current = null;
+  };
   return (
     <article
       className="recap"
@@ -87,25 +109,24 @@ const Recap = ({ day, result }: { day: DayResponse; result: RoundResult }) => {
           type="button"
           className="peek"
           aria-pressed={peek}
-          aria-label={view === 'real' ? 'Hold to lay your guess over it' : 'Hold to lay the real data over it'}
-          onPointerDown={hold(true)}
-          onPointerUp={hold(false)}
-          onPointerLeave={hold(false)}
-          onPointerCancel={hold(false)}
+          aria-label={view === 'real' ? 'Lay your guess over it' : 'Lay the real data over it'}
+          title="Tap to compare, or hold for a peek"
+          onPointerDown={down}
+          onPointerUp={up}
+          onPointerLeave={leave}
+          onPointerCancel={leave}
           onKeyDown={(e) => {
             if (e.key === ' ' || e.key === 'Enter') {
               e.preventDefault();
-              setPeek(true);
+              if (!e.repeat) setPeek((p) => !p);
             }
           }}
-          onKeyUp={hold(false)}
-          onBlur={hold(false)}
           onContextMenu={(e) => e.preventDefault()}
         >
           <EyeIcon />
         </button>
       </div>
-      <p className="recap-hint">Hold the eye to compare.</p>
+      <p className="recap-hint">Tap the eye to compare.</p>
     </article>
   );
 };
@@ -144,7 +165,7 @@ export const Result = ({ day, results, summary, onLeaderboard, onPrevious }: Res
           </li>
         </ol>
         <div className="full-time-facts">
-          {summary.beats !== null && (
+          {summary.beats !== null && summary.beats >= 1 && (
             <p className="beats">Closer than {Math.round(summary.beats)}% of players</p>
           )}
           {day.loggedIn ? (

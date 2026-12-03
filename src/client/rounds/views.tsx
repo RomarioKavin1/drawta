@@ -56,7 +56,10 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
   const { labels, hidden } = chart;
   const count = labels.length;
   const first = hidden[0] ?? count;
-  const at = (index: number, value: number) => ({ x: lineX(frame, count, index), y: yAt(frame, chart, value) });
+  const at = (index: number, value: number) => ({
+    x: lineX(frame, count, index),
+    y: yAt(frame, chart, value),
+  });
   const shown = chart.values.flatMap((v, i) => (v !== null ? [at(i, v)] : []));
   const joint = shown.slice(-1);
   const part = (vs: readonly (number | null)[]): string => {
@@ -89,9 +92,7 @@ export const LineView = ({ chart, size, values, ghost, crowd, svgProps, cursor }
       {crowd && <path className="crowd" d={part(crowd)} />}
       {ghost && <path className="ghost" d={part(ghost)} />}
       <path className="answer" d={part(values)} />
-      {cursor !== undefined && (
-        <line className="cursor" x1={cursorX} x2={cursorX} y1={frame.top} y2={frame.bottom} />
-      )}
+      {cursor !== undefined && <line className="cursor" x1={cursorX} x2={cursorX} y1={frame.top} y2={frame.bottom} />}
       {svgProps && values.every((v) => v === null) && joint[0] && (
         <g className="cue" transform={`translate(${joint[0].x},${joint[0].y})`}>
           <circle className="cue-ring" r={10} />
@@ -128,7 +129,14 @@ const BarYAxis = ({ chart, frame, part }: { chart: PublicChart; frame: Frame; pa
     return (
       <g key={v}>
         {frame.left <= 20 && (
-          <rect className="tick-tag" x={frame.left} y={y - 17} width={formatValue(v).length * 6.5 + 8} height={14} rx={7} />
+          <rect
+            className="tick-tag"
+            x={frame.left}
+            y={y - 17}
+            width={formatValue(v).length * 6.5 + 8}
+            height={14}
+            rx={7}
+          />
         )}
         <text
           className={frame.left > 20 ? undefined : 'tick-inside'}
@@ -142,10 +150,13 @@ const BarYAxis = ({ chart, frame, part }: { chart: PublicChart; frame: Frame; pa
     );
   });
 
-type BarViewProps = ViewProps & { handleProps?: (k: number) => SVGProps<SVGRectElement> };
+type BarViewProps = ViewProps & {
+  handleProps?: (k: number) => SVGProps<SVGRectElement>;
+};
 export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handleProps }: BarViewProps) => {
   const frame = barFrame(size);
-  const bands = barBands(frame, chart.labels.length, chart.hidden);
+  // Only a playable chart needs thumb-wide hidden bars; a finished one gives every label the same room.
+  const bands = barBands(frame, chart.labels.length, handleProps ? chart.hidden : []);
   const zero = yAt(frame, chart, clamp(0, chart.yMin, chart.yMax));
   return (
     <SvgFrame chart={chart} size={size} svgProps={svgProps}>
@@ -200,7 +211,11 @@ export const BarView = ({ chart, size, values, ghost, crowd, svgProps, handlePro
             )}
             {k >= 0 && mark(crowd?.[k], 'crowd')}
             {k >= 0 && mark(ghost?.[k], 'ghost')}
-            <text className="bar-label" transform={`translate(${mid + 4},${frame.bottom + 6}) rotate(-90)`} textAnchor="end">
+            <text
+              className="bar-label"
+              transform={`translate(${mid + 4},${frame.bottom + 6}) rotate(-90)`}
+              textAnchor="end"
+            >
               <title>{label}</title>
               {short(label)}
             </text>
@@ -224,7 +239,9 @@ const sheenArc = (frame: ReturnType<typeof pieFrame>, from: number, to: number):
   return `M${a.x},${a.y}A${s.r},${s.r} 0 ${large} 1 ${b.x},${b.y}`;
 };
 
-type PieViewProps = ViewProps & { handleProps?: (i: number) => SVGProps<SVGCircleElement> };
+type PieViewProps = ViewProps & {
+  handleProps?: (i: number) => SVGProps<SVGCircleElement>;
+};
 export const PieView = ({ chart, size, values, ghost, svgProps, handleProps }: PieViewProps) => {
   const frame = pieFrame(size);
   const slices = arcs(values.map((v) => v ?? 0));
@@ -271,7 +288,7 @@ export const PieLegend = ({ chart, values, ghost }: Omit<ViewProps, 'size' | 'sv
       <li key={i}>
         <span className="key">{i + 1}</span>
         <span className="name">{label}</span>
-        <strong className="num">{pct(values[i])}</strong>
+        <strong className="num">{pct(values[i] ?? undefined)}</strong>
         {ghost && (
           <span className="you num" aria-label={`your guess ${pct(ghost[i])}`}>
             {pct(ghost[i])}
