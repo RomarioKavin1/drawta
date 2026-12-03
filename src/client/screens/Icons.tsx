@@ -24,6 +24,28 @@ export const InfoIcon = (p: IconProps) => (
   </Svg>
 );
 
+/** d·r·a·w·t·a: the letters of "data" are glazed coral; a half-drawn line sits under the word. */
+const LETTERS = [...'drawta'];
+const DATA = new Set([0, 2, 4, 5]);
+export const Wordmark = ({ small }: { small?: boolean }) => (
+  <span className={small ? 'wordmark small' : 'wordmark'} role="img" aria-label="drawta">
+    <span className="letters" aria-hidden="true">
+      {LETTERS.map((ch, i) => (
+        <span key={i} className={DATA.has(i) ? 'glaze' : undefined}>
+          {ch}
+        </span>
+      ))}
+    </span>
+    {!small && (
+      <svg className="underline" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+        <path className="drawn" d="M3 8 C 14 3, 22 10, 34 6 S 52 3, 60 6" />
+        <path className="todo" d="M60 6 C 72 9, 84 2, 96 5 S 110 8, 117 4" />
+        <circle className="tip" cx="60" cy="6" r="2.6" />
+      </svg>
+    )}
+  </span>
+);
+
 export const EyeIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="M2.5 12c2.4-4.2 5.6-6.3 9.5-6.3s7.1 2.1 9.5 6.3c-2.4 4.2-5.6 6.3-9.5 6.3S4.9 16.2 2.5 12z" />

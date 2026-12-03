@@ -2,6 +2,7 @@ import { showLoginPrompt } from '@devvit/web/client';
 import { useEffect, useState, type CSSProperties } from 'react';
 import { ROUNDS, type ChartKind, type DayResponse, type DaySummary, type RoundResult } from '../../shared/types';
 import { chartOf } from '../lib/gameState';
+import { settle, useMorph } from '../lib/useTween';
 import { PieLegend, StaticView } from '../rounds/views';
 import { ChartBox } from './ChartArea';
 import { EyeIcon, Pots } from './Icons';
@@ -46,9 +47,11 @@ const Recap = ({ day, result }: { day: DayResponse; result: RoundResult }) => {
   const [view, setView] = useState<View>('real');
   const [peek, setPeek] = useState(false);
   const chart = chartOf(day, result.round);
+  const morphed = useMorph(view === 'real' ? result.truth : result.answer, 700);
   if (!chart) return null;
-  const shown = view === 'real' ? result.truth : result.answer;
-  const other = view === 'real' ? result.answer : result.truth;
+  const shown = settle(result.round, morphed, chart.yMin, chart.yMax);
+  const target = view === 'real' ? result.truth : result.answer;
+  const other = target === result.truth ? result.answer : result.truth;
   const hold = (on: boolean) => () => setPeek(on);
   return (
     <article

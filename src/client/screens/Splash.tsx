@@ -2,6 +2,7 @@ import { requestExpandedMode } from '@devvit/web/client';
 import { useEffect } from 'react';
 import { api } from '../lib/api';
 import { useLoad } from '../lib/useLoad';
+import { Wordmark } from './Icons';
 
 /** Small drawings of the three kinds of chart, half made. */
 const FIXTURES = [
@@ -53,7 +54,9 @@ export const Splash = () => {
   return (
     <main className="splash">
       <header className="splash-head">
-        <h1 className="wordmark">drawta</h1>
+        <h1>
+          <Wordmark />
+        </h1>
         <span className="plate day-pill">{data ? `Day ${data.day}` : 'Today'}</span>
       </header>
       <p className={data?.played ? 'tagline played' : 'tagline'}>

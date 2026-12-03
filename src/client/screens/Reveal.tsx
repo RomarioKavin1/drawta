@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { PublicChart, RoundResult } from '../../shared/types';
-import { lerp, useTween } from '../lib/useTween';
+import { lerp, settle, springEase, useTween } from '../lib/useTween';
 import { PieLegend, StaticView } from '../rounds/views';
 import { ChartBox, ChartHeader } from './ChartArea';
 
@@ -22,7 +22,7 @@ type RevealProps = { chart: PublicChart; result: RoundResult; last: boolean; onN
 /** Fired: the real numbers glaze over the player's clay, then the score tag is pressed in, then the crowd. */
 export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
   const { answer, truth, crowd, score, max, round } = result;
-  const tween = useTween(1200, 400);
+  const tween = useTween(1300, 400, springEase);
   const [skipped, setSkipped] = useState(false);
   const t = skipped ? 1 : tween;
   const done = t >= 1;
@@ -33,11 +33,11 @@ export const Reveal = ({ chart, result, last, onNext }: RevealProps) => {
     const id = window.setTimeout(() => setCrowdIn(true), reduced ? 0 : 700);
     return () => window.clearTimeout(id);
   }, [done, crowd]);
-  const values = lerp(answer, truth, t);
+  const values = settle(round, lerp(answer, truth, t), chart.yMin, chart.yMax);
   const mean = crowdIn && round !== 'pie' ? crowd?.mean : undefined;
   const crowdCloser = !!crowd && miss(crowd.mean, truth) < miss(answer, truth) * 0.6;
   return (
-    <section className={t <= 0 ? 'reveal waiting' : 'reveal'}>
+    <section className={['reveal', t <= 0 && 'waiting', done && 'landed'].filter(Boolean).join(' ')}>
       <ChartHeader chart={chart} source />
       <ChartBox kiln={!done} onTap={done ? undefined : () => setSkipped(true)}>
         {(size) => <StaticView chart={chart} size={size} values={values} ghost={answer} crowd={mean} />}

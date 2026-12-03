@@ -5,7 +5,7 @@ import { chartOf, summaryOf } from '../lib/gameState';
 import { useGame } from '../lib/useGame';
 import { About } from './About';
 import { HowTo } from './HowTo';
-import { ClayDefs, CloseIcon, HelpIcon, InfoIcon } from './Icons';
+import { ClayDefs, CloseIcon, HelpIcon, InfoIcon, Wordmark } from './Icons';
 import { Leaderboard } from './Leaderboard';
 import { Previous } from './Previous';
 import { Result } from './Result';
@@ -96,7 +96,8 @@ export const Game = () => {
           </ol>
         ) : (
           <span className="day-plate" style={{ flex: 1 }}>
-            {day ? `drawta · Day ${day.day}` : 'drawta'}
+            <Wordmark small />
+            {day && <span className="day-suffix"> · Day {day.day}</span>}
           </span>
         )}
         <button type="button" className="painted icon" aria-label="How to play" onClick={() => setOpen('how-to')}>
